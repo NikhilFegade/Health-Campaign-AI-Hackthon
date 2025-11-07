@@ -11,6 +11,7 @@ import Dashboard from "@/pages/Dashboard";
 import AISuggestions from "@/pages/AISuggestions";
 import DataIntegration from "@/pages/DataIntegration";
 import Campaigns from "@/pages/Campaigns";
+import CreateCampaign from "@/pages/CreateCampaign";
 import CCEConsole from "@/pages/CCEConsole";
 import Analytics from "@/pages/Analytics";
 import Reports from "@/pages/Reports";
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/suggestions" component={AISuggestions} />
       <Route path="/data-integration" component={DataIntegration} />
       <Route path="/campaigns" component={Campaigns} />
+      <Route path="/campaigns/new" component={CreateCampaign} />
       <Route path="/cce-console" component={CCEConsole} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/reports" component={Reports} />
@@ -49,7 +51,7 @@ function App() {
                   <div className="flex items-center gap-2">
                     <span className="material-icons text-primary">local_hospital</span>
                     <h1 className="text-lg font-semibold text-foreground">
-                      Health Campaign Management Portal
+                      HOPE - Health Outreach Portal for Excellence
                     </h1>
                   </div>
                 </div>
