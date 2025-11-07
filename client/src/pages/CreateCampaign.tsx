@@ -11,7 +11,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card } from "@/components/ui/card";
-import CampaignStepIndicator from "@/components/CampaignStepIndicator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import StageProgressIndicator from "@/components/StageProgressIndicator";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -179,7 +180,7 @@ export default function CreateCampaign() {
         </Button>
       </div>
 
-      <CampaignStepIndicator currentStage={currentStage} steps={steps} />
+      <StageProgressIndicator currentStage={currentStage} stages={steps} />
 
       <Card className="p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -308,6 +309,30 @@ export default function CreateCampaign() {
                   </div>
                 </div>
 
+                <div>
+                  <label className="text-sm font-medium mb-3 block">Geography/Region (Select Multiple) *</label>
+                  <div className="grid grid-cols-3 gap-3 p-4 border rounded-md">
+                    {["Lucknow", "Sitapur", "Hardoi", "Agra", "Kanpur", "Prayagraj"].map((district) => (
+                      <label key={district} className="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" className="w-4 h-4" data-testid={`checkbox-district-${district.toLowerCase()}`} />
+                        <span className="text-sm">{district}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium mb-3 block">Facility Type (Select Multiple)</label>
+                  <div className="grid grid-cols-4 gap-3 p-4 border rounded-md">
+                    {["CHC", "PHC", "DH", "Sub-Center"].map((facilityType) => (
+                      <label key={facilityType} className="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" className="w-4 h-4" data-testid={`checkbox-facility-${facilityType.toLowerCase().replace(' ', '-')}`} />
+                        <span className="text-sm">{facilityType}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="text-sm font-medium mb-2 block">Affected Facilities *</label>
@@ -350,6 +375,26 @@ export default function CreateCampaign() {
                     <li>Set up data collection forms</li>
                   </ul>
                 </div>
+                
+                <div>
+                  <label className="text-sm font-medium mb-3 block">Assign Call Operators/CCEs *</label>
+                  <div className="p-4 border rounded-md space-y-3">
+                    {[
+                      { name: "Anita Sharma", id: "CCE001", workload: "32 active calls" },
+                      { name: "Rajesh Kumar", id: "CCE002", workload: "28 active calls" },
+                      { name: "Priya Singh", id: "CCE003", workload: "35 active calls" }
+                    ].map((operator) => (
+                      <label key={operator.id} className="flex items-center gap-3 p-3 border rounded hover-elevate active-elevate-2 cursor-pointer">
+                        <input type="checkbox" className="w-4 h-4" data-testid={`checkbox-cce-${operator.id.toLowerCase()}`} />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">{operator.name}</p>
+                          <p className="text-xs text-muted-foreground">{operator.id} • {operator.workload}</p>
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
                 <div>
                   <label className="text-sm font-medium mb-2 block">Total Calls to Execute *</label>
                   <Input
@@ -466,55 +511,90 @@ export default function CreateCampaign() {
           {currentStage === 7 && (
             <>
               <h2 className="text-xl font-semibold mb-4">Report Sharing</h2>
-              <div className="space-y-4">
-                <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
-                  <h3 className="font-semibold text-orange-900 mb-2">Sharing Actions</h3>
-                  <div className="space-y-3 text-sm text-orange-700">
-                    <div className="flex items-start gap-2">
-                      <span className="material-icons text-sm mt-0.5">share</span>
-                      <div>
-                        <p className="font-medium">Share report with district nodal officers</p>
-                        <p className="text-orange-600 text-xs mt-0.5">Email distribution with executive summary to all {formData.affectedFacilities || "affected"} facility nodal officers</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="material-icons text-sm mt-0.5">send</span>
-                      <div>
-                        <p className="font-medium">Circulate to state program managers</p>
-                        <p className="text-orange-600 text-xs mt-0.5">Share comprehensive report with state-level program managers for {formData.domain} domain</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="material-icons text-sm mt-0.5">dashboard</span>
-                      <div>
-                        <p className="font-medium">Update mission dashboard</p>
-                        <p className="text-orange-600 text-xs mt-0.5">Publish key metrics and insights to state health mission monitoring dashboard</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="material-icons text-sm mt-0.5">archive</span>
-                      <div>
-                        <p className="font-medium">Archive for future reference</p>
-                        <p className="text-orange-600 text-xs mt-0.5">Store campaign data and reports in central repository for future analysis and benchmarking</p>
-                      </div>
+              <Tabs defaultValue="email" className="w-full">
+                <TabsList className="grid w-full grid-cols-4">
+                  <TabsTrigger value="email">Email/WhatsApp</TabsTrigger>
+                  <TabsTrigger value="managers">Program Managers</TabsTrigger>
+                  <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+                  <TabsTrigger value="archive">Archive</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="email" className="space-y-4">
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-md">
+                    <h3 className="font-semibold text-blue-900 mb-2">Email & WhatsApp Distribution</h3>
+                    <p className="text-sm text-blue-700 mb-3">
+                      Send executive summary to all {formData.affectedFacilities || 200} facility nodal officers
+                    </p>
+                    <div className="flex gap-2">
+                      <Button variant="default" data-testid="button-send-email">
+                        <span className="material-icons text-sm mr-1">email</span>
+                        Send Email Distribution
+                      </Button>
+                      <Button variant="default" className="bg-green-600 hover:bg-green-700" data-testid="button-send-whatsapp">
+                        <span className="material-icons text-sm mr-1">chat</span>
+                        Send WhatsApp Messages
+                      </Button>
                     </div>
                   </div>
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3 bg-white border rounded-md text-center">
-                    <p className="text-2xl font-bold text-orange-600">3-5</p>
-                    <p className="text-xs text-muted-foreground mt-1">Business days for distribution</p>
+                </TabsContent>
+
+                <TabsContent value="managers" className="space-y-4">
+                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-md">
+                    <h3 className="font-semibold text-purple-900 mb-2">State Program Managers</h3>
+                    <p className="text-sm text-purple-700 mb-3">
+                      Share comprehensive report with state-level program managers for {formData.domain || "selected"} domain
+                    </p>
+                    <div className="flex gap-2">
+                      <Button variant="default" data-testid="button-share-managers">
+                        <span className="material-icons text-sm mr-1">send</span>
+                        Share with Program Managers
+                      </Button>
+                      <Button variant="outline" data-testid="button-preview-report">
+                        <span className="material-icons text-sm mr-1">visibility</span>
+                        Preview Report
+                      </Button>
+                    </div>
                   </div>
-                  <div className="p-3 bg-white border rounded-md text-center">
-                    <p className="text-2xl font-bold text-orange-600">100%</p>
-                    <p className="text-xs text-muted-foreground mt-1">Stakeholder coverage</p>
+                </TabsContent>
+
+                <TabsContent value="dashboard" className="space-y-4">
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-md">
+                    <h3 className="font-semibold text-green-900 mb-2">Mission Dashboard</h3>
+                    <p className="text-sm text-green-700 mb-3">
+                      Publish key metrics and insights to state health mission monitoring dashboard (Available 24/7)
+                    </p>
+                    <div className="flex gap-2">
+                      <Button variant="default" data-testid="button-publish-dashboard">
+                        <span className="material-icons text-sm mr-1">dashboard</span>
+                        Publish to Dashboard
+                      </Button>
+                      <Button variant="outline" data-testid="button-view-dashboard">
+                        <span className="material-icons text-sm mr-1">open_in_new</span>
+                        View Current Dashboard
+                      </Button>
+                    </div>
                   </div>
-                  <div className="p-3 bg-white border rounded-md text-center">
-                    <p className="text-2xl font-bold text-orange-600">24/7</p>
-                    <p className="text-xs text-muted-foreground mt-1">Dashboard availability</p>
+                </TabsContent>
+
+                <TabsContent value="archive" className="space-y-4">
+                  <div className="p-4 bg-orange-50 border border-orange-200 rounded-md">
+                    <h3 className="font-semibold text-orange-900 mb-2">Archive & Repository</h3>
+                    <p className="text-sm text-orange-700 mb-3">
+                      Store campaign data and reports in central repository for future analysis and benchmarking
+                    </p>
+                    <div className="flex gap-2">
+                      <Button variant="default" data-testid="button-archive-report">
+                        <span className="material-icons text-sm mr-1">archive</span>
+                        Archive Report
+                      </Button>
+                      <Button variant="outline" data-testid="button-view-archive">
+                        <span className="material-icons text-sm mr-1">folder</span>
+                        Browse Archive
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </div>
+                </TabsContent>
+              </Tabs>
             </>
           )}
 

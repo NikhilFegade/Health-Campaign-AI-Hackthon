@@ -54,7 +54,7 @@ function App() {
                   <div className="flex items-center gap-2">
                     <span className="material-icons text-primary">local_hospital</span>
                     <h1 className="text-lg font-semibold text-foreground">
-                      Health Campaign Management Portal
+                      HOPE
                     </h1>
                   </div>
                 </div>

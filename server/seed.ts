@@ -291,6 +291,23 @@ export async function seedData() {
       callsCompleted: 98,
       totalCalls: 156,
     },
+    {
+      title: "NCD Screening Compliance",
+      domain: "National Program",
+      type: "Push",
+      status: "Completed",
+      currentStage: 8,
+      analyst: "Pradeep Kumar",
+      startDate: "Nov 5, 2024",
+      endDate: "Nov 28, 2024",
+      problemStatement: "Low screening rates for hypertension and diabetes at HWCs",
+      suggestedAction: "Push campaign to improve screening coverage",
+      affectedFacilities: 142,
+      dataSource: "NCD",
+      period: "Oct '24",
+      callsCompleted: 142,
+      totalCalls: 142,
+    },
   ];
 
   for (const campaign of campaigns) {
