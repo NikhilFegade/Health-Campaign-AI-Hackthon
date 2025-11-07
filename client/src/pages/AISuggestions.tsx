@@ -57,6 +57,20 @@ export default function AISuggestions() {
     });
   };
 
+  const handleModify = (suggestion: any) => {
+    const queryParams = new URLSearchParams({
+      title: suggestion.title,
+      domain: suggestion.domain,
+      type: suggestion.type,
+      problemStatement: suggestion.problemStatement,
+      suggestedAction: suggestion.suggestedAction,
+      affectedFacilities: suggestion.affectedFacilities.toString(),
+      dataSource: suggestion.dataSource,
+      period: suggestion.period,
+    });
+    setLocation(`/campaigns/new?${queryParams.toString()}`);
+  };
+
   const filteredSuggestions = suggestions.filter((s: any) => {
     if (s.status !== "pending") return false;
     if (filters.domain !== "all" && s.domain !== filters.domain) return false;
@@ -101,7 +115,7 @@ export default function AISuggestions() {
             dataSource={suggestion.dataSource}
             period={suggestion.period}
             onAccept={() => acceptMutation.mutate(suggestion.id)}
-            onModify={() => setLocation(`/campaigns/new?suggestionId=${suggestion.id}`)}
+            onModify={() => handleModify(suggestion)}
             onReject={() => rejectMutation.mutate(suggestion.id)}
           />
         ))}

@@ -26,6 +26,10 @@ export default function CCEConsole() {
     ? Math.round(completedCalls.reduce((sum: number, c: any) => sum + (c.actualDuration || 0), 0) / completedCalls.length / 60)
     : 0;
 
+  const { data: campaigns = [] } = useQuery({
+    queryKey: ["/api/campaigns"],
+  });
+
   const startCallMutation = useMutation({
     mutationFn: async (id: number) => {
       return await apiRequest("POST", `/api/calls/${id}/start`);
@@ -42,6 +46,41 @@ export default function CCEConsole() {
       (data as any).timerInterval = interval;
     },
   });
+
+  const getCampaignForCall = (call: any) => {
+    return campaigns.find((c: any) => c.id === call.campaignId);
+  };
+
+  const getSuggestedQuestions = (campaignType: string, campaign: any) => {
+    const baseQuestions = [
+      "Is your facility currently providing the service mentioned?",
+      "What are the main challenges you're facing in service delivery?",
+      "Do you have adequate staff and resources?",
+    ];
+
+    if (campaignType === "Push") {
+      return [
+        ...baseQuestions,
+        "Are you aware of the performance indicators for this service?",
+        "What support do you need to improve service delivery?",
+        "When can you start implementing improvements?",
+      ];
+    } else if (campaignType === "Pull") {
+      return [
+        ...baseQuestions,
+        "What specific data or reporting issues are you facing?",
+        "How can we help address the identified gaps?",
+        "Do you need additional training or resources?",
+      ];
+    } else {
+      return [
+        ...baseQuestions,
+        "What improvements have been made since last contact?",
+        "Are there any remaining challenges?",
+        "What additional support is needed for sustained improvement?",
+      ];
+    }
+  };
 
   const completeCallMutation = useMutation({
     mutationFn: async ({ id, outcome, notes }: { id: number; outcome: string; notes: string }) => {
@@ -154,7 +193,7 @@ export default function CCEConsole() {
       </Card>
 
       <Dialog open={!!activeCall} onOpenChange={(open) => !open && setActiveCall(null)}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-3xl">
           <DialogHeader>
             <DialogTitle>Active Call</DialogTitle>
             <DialogDescription>
@@ -163,13 +202,36 @@ export default function CCEConsole() {
           </DialogHeader>
 
           <div className="space-y-4">
-            <Card className="p-4 bg-blue-50 border-blue-200">
-              <h3 className="font-semibold mb-2">Call Script</h3>
-              <p className="text-sm text-muted-foreground">
-                "Hello, this is calling from the State Health Office regarding your facility's service delivery. 
-                We would like to understand the current status and any challenges you might be facing..."
-              </p>
-            </Card>
+            {activeCall && (
+              <>
+                <Card className="p-4 bg-purple-50 border-purple-200">
+                  <h3 className="font-semibold mb-1 text-purple-900">Campaign Context</h3>
+                  <p className="text-sm font-medium text-purple-800">
+                    {getCampaignForCall(activeCall)?.title || "Campaign"}
+                  </p>
+                  <p className="text-xs text-purple-600 mt-1">
+                    Type: {activeCall.campaignType} • Domain: {getCampaignForCall(activeCall)?.domain}
+                  </p>
+                </Card>
+
+                <Card className="p-4 bg-blue-50 border-blue-200">
+                  <h3 className="font-semibold mb-2">Call Script</h3>
+                  <p className="text-sm text-muted-foreground">
+                    "Hello, this is calling from the State Health Office regarding your facility's service delivery. 
+                    We would like to understand the current status and any challenges you might be facing..."
+                  </p>
+                </Card>
+
+                <Card className="p-4 bg-green-50 border-green-200">
+                  <h3 className="font-semibold mb-2 text-green-900">Suggested Questions</h3>
+                  <ul className="text-sm text-green-800 space-y-1 list-decimal list-inside">
+                    {getSuggestedQuestions(activeCall.campaignType, getCampaignForCall(activeCall)).map((q, idx) => (
+                      <li key={idx}>{q}</li>
+                    ))}
+                  </ul>
+                </Card>
+              </>
+            )}
 
             <div>
               <label className="text-sm font-medium mb-2 block">Call Notes</label>

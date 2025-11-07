@@ -36,7 +36,7 @@ export default function DomainStatusTable({ data, onViewDetails }: DomainStatusT
             <TableHead className="text-center font-semibold">Completed</TableHead>
             <TableHead className="text-center font-semibold">Aug '25</TableHead>
             <TableHead className="text-center font-semibold">Ongoing</TableHead>
-            <TableHead className="text-center font-semibold">Shared</TableHead>
+            <TableHead className="text-center font-semibold">Shared with Nodal</TableHead>
             <TableHead className="text-center font-semibold">Improved</TableHead>
             <TableHead className="text-center font-semibold">Unknown</TableHead>
             <TableHead className="text-right font-semibold">Actions</TableHead>

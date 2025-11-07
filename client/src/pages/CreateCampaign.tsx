@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
+import { useState, useEffect } from "react";
+import { useLocation, useRoute } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Card } from "@/components/ui/card";
 import CampaignStepIndicator from "@/components/CampaignStepIndicator";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -31,37 +31,77 @@ const analysts = ["Joy", "Pradeep", "Rachna", "Akhilesh", "Pratibha"];
 
 export default function CreateCampaign() {
   const [, setLocation] = useLocation();
+  const [, params] = useRoute("/campaigns/:id/edit");
   const { toast } = useToast();
+  const isEditMode = !!params?.id;
+  
+  // Get URL parameters for pre-population
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialFormData = {
+    title: urlParams.get('title') || "",
+    domain: urlParams.get('domain') || "",
+    type: urlParams.get('type') || "Push",
+    analyst: urlParams.get('analyst') || "",
+    problemStatement: urlParams.get('problemStatement') || "",
+    suggestedAction: urlParams.get('suggestedAction') || "",
+    affectedFacilities: urlParams.get('affectedFacilities') || "",
+    dataSource: urlParams.get('dataSource') || "HMIS",
+    period: urlParams.get('period') || "",
+    totalCalls: urlParams.get('totalCalls') || "",
+  };
+  
   const [currentStage, setCurrentStage] = useState(1);
-  const [formData, setFormData] = useState({
-    title: "",
-    domain: "",
-    type: "Push",
-    analyst: "",
-    problemStatement: "",
-    suggestedAction: "",
-    affectedFacilities: "",
-    dataSource: "HMIS",
-    period: "",
-    totalCalls: "",
+  const [formData, setFormData] = useState(initialFormData);
+  const [existingCampaign, setExistingCampaign] = useState<any>(null);
+
+  // Fetch existing campaign data in edit mode
+  const { data: campaigns = [] } = useQuery({
+    queryKey: ["/api/campaigns"],
+    enabled: isEditMode,
   });
+
+  // Load campaign data into form when in edit mode
+  useEffect(() => {
+    if (isEditMode && campaigns.length > 0) {
+      const campaign = campaigns.find((c: any) => c.id.toString() === params?.id);
+      if (campaign) {
+        setExistingCampaign(campaign);
+        setFormData({
+          title: campaign.title || "",
+          domain: campaign.domain || "",
+          type: campaign.type || "Push",
+          analyst: campaign.analyst || "",
+          problemStatement: campaign.problemStatement || "",
+          suggestedAction: campaign.suggestedAction || "",
+          affectedFacilities: campaign.affectedFacilities?.toString() || "",
+          dataSource: campaign.dataSource || "HMIS",
+          period: campaign.period || "",
+          totalCalls: campaign.totalCalls?.toString() || "",
+        });
+        setCurrentStage(campaign.currentStage || 1);
+      }
+    }
+  }, [isEditMode, campaigns, params?.id]);
 
   const createMutation = useMutation({
     mutationFn: async (data: any) => {
+      if (isEditMode) {
+        return await apiRequest("PUT", `/api/campaigns/${params?.id}`, data);
+      }
       return await apiRequest("POST", "/api/campaigns", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
       toast({
-        title: "Campaign created successfully",
-        description: "The campaign has been created and is ready for execution.",
+        title: isEditMode ? "Campaign updated successfully" : "Campaign created successfully",
+        description: isEditMode ? "The campaign has been updated." : "The campaign has been created and is ready for execution.",
       });
       setLocation("/campaigns");
     },
     onError: () => {
       toast({
-        title: "Error creating campaign",
-        description: "There was an error creating the campaign. Please try again.",
+        title: `Error ${isEditMode ? 'updating' : 'creating'} campaign`,
+        description: `There was an error ${isEditMode ? 'updating' : 'creating'} the campaign. Please try again.`,
         variant: "destructive",
       });
     },
@@ -84,19 +124,31 @@ export default function CreateCampaign() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    const today = new Date();
-    const endDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
-    
-    createMutation.mutate({
-      ...formData,
-      status: currentStage === 8 ? "Active" : "Draft",
-      currentStage,
-      affectedFacilities: parseInt(formData.affectedFacilities) || 0,
-      totalCalls: parseInt(formData.totalCalls) || parseInt(formData.affectedFacilities) || 0,
-      callsCompleted: 0,
-      startDate: today.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
-      endDate: endDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
-    });
+    if (isEditMode && existingCampaign) {
+      // When editing, preserve existing data and only update editable fields
+      createMutation.mutate({
+        ...existingCampaign,
+        ...formData,
+        currentStage,
+        affectedFacilities: parseInt(formData.affectedFacilities) || 0,
+        totalCalls: parseInt(formData.totalCalls) || parseInt(formData.affectedFacilities) || 0,
+      });
+    } else {
+      // When creating, set all new fields
+      const today = new Date();
+      const endDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
+      
+      createMutation.mutate({
+        ...formData,
+        status: currentStage === 8 ? "Active" : "Draft",
+        currentStage,
+        affectedFacilities: parseInt(formData.affectedFacilities) || 0,
+        totalCalls: parseInt(formData.totalCalls) || parseInt(formData.affectedFacilities) || 0,
+        callsCompleted: 0,
+        startDate: today.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+        endDate: endDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+      });
+    }
   };
 
   const steps = [
@@ -114,8 +166,8 @@ export default function CreateCampaign() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-semibold text-foreground">Create Campaign</h1>
-          <p className="text-muted-foreground mt-1">Define a new health campaign</p>
+          <h1 className="text-3xl font-semibold text-foreground">{isEditMode ? 'Edit Campaign' : 'Create Campaign'}</h1>
+          <p className="text-muted-foreground mt-1">{isEditMode ? 'Update campaign details' : 'Define a new health campaign'}</p>
         </div>
         <Button
           variant="outline"
@@ -284,19 +336,110 @@ export default function CreateCampaign() {
             </>
           )}
 
-          {currentStage >= 3 && (
-            <div className="text-center py-8">
-              <span className="material-icons text-6xl text-primary mb-4">check_circle</span>
-              <h3 className="text-lg font-semibold mb-2">Stage {currentStage}: {steps[currentStage - 1].title}</h3>
-              <p className="text-muted-foreground">
-                {currentStage === 3 && "Prepare resources and assign call operators"}
-                {currentStage === 4 && "Execute campaign and make calls to facilities"}
-                {currentStage === 5 && "Analyze call responses and identify patterns"}
-                {currentStage === 6 && "Generate comprehensive campaign report"}
-                {currentStage === 7 && "Share report with nodal officers"}
-                {currentStage === 8 && "Follow-up on improvements and impact"}
-              </p>
-            </div>
+          {currentStage === 3 && (
+            <>
+              <h2 className="text-xl font-semibold mb-4">Preparation of Campaign Execution</h2>
+              <div className="space-y-4">
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                  <h3 className="font-semibold text-blue-900 mb-2">Preparation Checklist</h3>
+                  <ul className="text-sm text-blue-700 space-y-1 list-disc list-inside">
+                    <li>Assign call operators based on campaign type ({formData.type})</li>
+                    <li>Prepare call scripts and question templates</li>
+                    <li>Upload facility list ({formData.affectedFacilities} facilities)</li>
+                    <li>Schedule call execution timeline</li>
+                    <li>Set up data collection forms</li>
+                  </ul>
+                </div>
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Total Calls to Execute *</label>
+                  <Input
+                    required
+                    type="number"
+                    placeholder="Number of calls"
+                    value={formData.totalCalls}
+                    onChange={(e) => setFormData({ ...formData, totalCalls: e.target.value })}
+                    data-testid="input-total-calls"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {currentStage === 4 && (
+            <>
+              <h2 className="text-xl font-semibold mb-4">Campaign Execution & Calling</h2>
+              <div className="text-center py-6">
+                <span className="material-icons text-6xl text-primary mb-4">phone_in_talk</span>
+                <h3 className="text-lg font-semibold mb-2">Ready for Call Execution</h3>
+                <p className="text-muted-foreground mb-4">
+                  Campaign will be activated for CCE operators to execute {formData.totalCalls || formData.affectedFacilities} calls.
+                  <br/>Monitor progress in CCE Console once campaign is created.
+                </p>
+              </div>
+            </>
+          )}
+
+          {currentStage === 5 && (
+            <>
+              <h2 className="text-xl font-semibold mb-4">Campaign Analysis</h2>
+              <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                <h3 className="font-semibold text-purple-900 mb-2">Analysis Steps</h3>
+                <ul className="text-sm text-purple-700 space-y-1 list-disc list-inside">
+                  <li>Review call outcomes and response patterns</li>
+                  <li>Classify root causes using AI/NLP</li>
+                  <li>Identify facilities showing improvement</li>
+                  <li>Calculate success metrics and completion rates</li>
+                  <li>Generate insights for reporting</li>
+                </ul>
+              </div>
+            </>
+          )}
+
+          {currentStage === 6 && (
+            <>
+              <h2 className="text-xl font-semibold mb-4">Campaign Reporting</h2>
+              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                <h3 className="font-semibold text-green-900 mb-2">Report Components</h3>
+                <ul className="text-sm text-green-700 space-y-1 list-disc list-inside">
+                  <li>Executive summary with key findings</li>
+                  <li>Before-after comparison visualizations</li>
+                  <li>Root cause analysis with evidence</li>
+                  <li>Facility-wise improvement status</li>
+                  <li>Recommendations for nodal officers</li>
+                </ul>
+              </div>
+            </>
+          )}
+
+          {currentStage === 7 && (
+            <>
+              <h2 className="text-xl font-semibold mb-4">Report Sharing</h2>
+              <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                <h3 className="font-semibold text-orange-900 mb-2">Sharing Actions</h3>
+                <ul className="text-sm text-orange-700 space-y-1 list-disc list-inside">
+                  <li>Share report with district nodal officers</li>
+                  <li>Circulate to state program managers</li>
+                  <li>Update mission dashboard</li>
+                  <li>Archive for future reference</li>
+                </ul>
+              </div>
+            </>
+          )}
+
+          {currentStage === 8 && (
+            <>
+              <h2 className="text-xl font-semibold mb-4">Follow-Up & Impact Assessment</h2>
+              <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                <h3 className="font-semibold text-indigo-900 mb-2">Follow-Up Activities</h3>
+                <ul className="text-sm text-indigo-700 space-y-1 list-disc list-inside">
+                  <li>Schedule follow-up calls (if needed)</li>
+                  <li>Track improvements over next reporting period</li>
+                  <li>Measure campaign impact against KPIs</li>
+                  <li>Document lessons learned</li>
+                  <li>Plan next steps or repeat campaigns</li>
+                </ul>
+              </div>
+            </>
           )}
 
           <div className="flex justify-between pt-6 border-t">
@@ -326,7 +469,7 @@ export default function CreateCampaign() {
                   disabled={createMutation.isPending}
                   data-testid="button-create"
                 >
-                  {createMutation.isPending ? "Creating..." : "Create Campaign"}
+                  {createMutation.isPending ? (isEditMode ? "Updating..." : "Creating...") : (isEditMode ? "Update Campaign" : "Create Campaign")}
                 </Button>
               )}
             </div>

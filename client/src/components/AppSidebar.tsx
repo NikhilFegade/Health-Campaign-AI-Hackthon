@@ -62,8 +62,8 @@ export function AppSidebar() {
             <span className="material-icons text-primary-foreground text-lg">local_hospital</span>
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-semibold text-sidebar-foreground truncate">HOPE</h2>
-            <p className="text-xs text-muted-foreground">Health Outreach Portal for Excellence</p>
+            <h2 className="text-sm font-semibold text-sidebar-foreground truncate">HCMP</h2>
+            <p className="text-xs text-muted-foreground">Health Campaign Management Portal</p>
           </div>
         </div>
       </SidebarHeader>
