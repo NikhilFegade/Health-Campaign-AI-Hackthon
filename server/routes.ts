@@ -274,6 +274,68 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Call Scripts
+  app.get("/api/call-scripts/:campaignId", async (req, res) => {
+    try {
+      const scripts = await storage.callScripts.list(parseInt(req.params.campaignId));
+      res.json(scripts);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.post("/api/call-scripts", async (req, res) => {
+    try {
+      const script = await storage.callScripts.create(req.body);
+      res.status(201).json(script);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  // CCE Analytics
+  app.get("/api/cce-analytics", async (_req, res) => {
+    try {
+      const analytics = await storage.cceAnalytics.list();
+      res.json(analytics);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.get("/api/cce-analytics/:campaignId", async (req, res) => {
+    try {
+      const analytics = await storage.cceAnalytics.getByCampaign(parseInt(req.params.campaignId));
+      if (!analytics) {
+        return res.status(404).json({ message: "Analytics not found for this campaign" });
+      }
+      res.json(analytics);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.post("/api/cce-analytics", async (req, res) => {
+    try {
+      const analytics = await storage.cceAnalytics.create(req.body);
+      res.status(201).json(analytics);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.patch("/api/cce-analytics/:campaignId", async (req, res) => {
+    try {
+      const analytics = await storage.cceAnalytics.update(parseInt(req.params.campaignId), req.body);
+      if (!analytics) {
+        return res.status(404).json({ message: "Analytics not found" });
+      }
+      res.json(analytics);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
