@@ -15,8 +15,9 @@ export default function CCEConsole() {
   const [activeCall, setActiveCall] = useState<any>(null);
   const [callDuration, setCallDuration] = useState(0);
   const [notes, setNotes] = useState("");
+  const [viewingScript, setViewingScript] = useState<any>(null);
 
-  const { data: calls = [] } = useQuery({
+  const { data: calls = [] } = useQuery<any[]>({
     queryKey: ["/api/calls"],
   });
 
@@ -26,7 +27,7 @@ export default function CCEConsole() {
     ? Math.round(completedCalls.reduce((sum: number, c: any) => sum + (c.actualDuration || 0), 0) / completedCalls.length / 60)
     : 0;
 
-  const { data: campaigns = [] } = useQuery({
+  const { data: campaigns = [] } = useQuery<any[]>({
     queryKey: ["/api/campaigns"],
   });
 
@@ -167,19 +168,57 @@ export default function CCEConsole() {
           </div>
         </div>
 
-        <div className="space-y-4">
-          {pendingCalls.slice(0, 10).map((call: any) => (
-            <CallQueueItem
-              key={call.id}
-              id={call.id.toString()}
-              facilityName={call.facilityName}
-              facilityType={call.facilityType}
-              district={call.district}
-              campaignType={call.campaignType || "Push"}
-              priority={call.priority}
-              expectedDuration={call.expectedDuration}
-              onStartCall={handleStartCall}
-            />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {pendingCalls.map((call: any) => (
+            <Card key={call.id} className="p-4 hover-elevate" data-testid={`card-call-${call.id}`}>
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-foreground">{call.facilityName}</h3>
+                    <p className="text-xs text-muted-foreground mt-0.5">{call.district} • {call.facilityType}</p>
+                  </div>
+                  <Badge variant="outline" className={
+                    call.priority === "High" ? "bg-red-50 text-red-700 border-red-200" :
+                    call.priority === "Medium" ? "bg-orange-50 text-orange-700 border-orange-200" :
+                    "bg-blue-50 text-blue-700 border-blue-200"
+                  }>
+                    {call.priority}
+                  </Badge>
+                </div>
+                
+                <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-1">
+                    <span className="material-icons text-sm">campaign</span>
+                    <span>{call.campaignType}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="material-icons text-sm">schedule</span>
+                    <span>{call.expectedDuration}m</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setViewingScript(call)}
+                    data-testid={`button-view-script-${call.id}`}
+                  >
+                    <span className="material-icons text-sm mr-1">description</span>
+                    View Script
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="default"
+                    onClick={() => handleStartCall(call.id.toString())}
+                    data-testid={`button-start-${call.id}`}
+                  >
+                    <span className="material-icons text-sm mr-1">phone</span>
+                    Start Call
+                  </Button>
+                </div>
+              </div>
+            </Card>
           ))}
         </div>
 
@@ -364,6 +403,67 @@ export default function CCEConsole() {
               onClick={() => handleCompleteCall("Completed")}
             >
               Complete Call
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!viewingScript} onOpenChange={(open) => !open && setViewingScript(null)}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Call Script</DialogTitle>
+            <DialogDescription>
+              {viewingScript?.facilityName} • {viewingScript?.campaignType} Campaign
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <Card className="p-4 bg-blue-50 border-blue-200">
+              <h3 className="font-semibold mb-2 text-blue-900">Introduction Script</h3>
+              <p className="text-sm text-blue-800">
+                "Hello, this is calling from the State Health Office regarding your facility's service delivery. 
+                We would like to understand the current status and any challenges you might be facing with {getCampaignForCall(viewingScript)?.domain || 'healthcare'} services."
+              </p>
+            </Card>
+
+            <Card className="p-4 bg-green-50 border-green-200">
+              <h3 className="font-semibold mb-2 text-green-900">Suggested Questions ({viewingScript?.campaignType})</h3>
+              <ul className="text-sm text-green-800 space-y-2 list-decimal list-inside">
+                {viewingScript && getSuggestedQuestions(viewingScript.campaignType, getCampaignForCall(viewingScript)).map((q: string, idx: number) => (
+                  <li key={idx}>{q}</li>
+                ))}
+              </ul>
+            </Card>
+
+            <Card className="p-4 bg-purple-50 border-purple-200">
+              <h3 className="font-semibold mb-2 text-purple-900">Key Points to Cover</h3>
+              <ul className="text-sm text-purple-800 space-y-1 list-disc list-inside">
+                <li>Current service availability and delivery status</li>
+                <li>Primary challenges or barriers faced</li>
+                <li>Resource gaps (HR, equipment, supplies)</li>
+                <li>Facility's commitment to improvement</li>
+                <li>Timeline for addressing identified issues</li>
+              </ul>
+            </Card>
+
+            <Card className="p-4 bg-orange-50 border-orange-200">
+              <h3 className="font-semibold mb-2 text-orange-900">Closing Script</h3>
+              <p className="text-sm text-orange-800">
+                "Thank you for your time and cooperation. We will follow up on the issues discussed and provide necessary support. 
+                Please feel free to reach out if you need immediate assistance."
+              </p>
+            </Card>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setViewingScript(null)}>
+              Close
+            </Button>
+            <Button onClick={() => {
+              setViewingScript(null);
+              handleStartCall(viewingScript?.id.toString());
+            }}>
+              Start Call Now
             </Button>
           </DialogFooter>
         </DialogContent>
