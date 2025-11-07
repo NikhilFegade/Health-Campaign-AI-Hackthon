@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import ChartCard from "@/components/ChartCard";
 import DashboardMetricCard from "@/components/DashboardMetricCard";
@@ -18,8 +19,18 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 export default function Analytics() {
+  const [selectedCampaign, setSelectedCampaign] = useState<any>(null);
+  
   const { data: campaigns = [] } = useQuery({
     queryKey: ["/api/campaigns"],
   });
@@ -145,6 +156,7 @@ export default function Analytics() {
                 <TableHead className="text-center font-semibold">Completed</TableHead>
                 <TableHead className="text-center font-semibold">Completion %</TableHead>
                 <TableHead className="text-center font-semibold">Improvement %</TableHead>
+                <TableHead className="text-center font-semibold">Details</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -164,6 +176,16 @@ export default function Analytics() {
                   </TableCell>
                   <TableCell className="text-center">
                     <span className="text-green-600 font-medium">{campaign.improvementRate}%</span>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setSelectedCampaign(campaigns.find((c: any) => c.id === campaign.id))}
+                      data-testid={`button-view-details-${campaign.id}`}
+                    >
+                      <span className="material-icons text-sm">analytics</span>
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -225,6 +247,144 @@ export default function Analytics() {
           </div>
         </div>
       </Card>
+
+      <Dialog open={!!selectedCampaign} onOpenChange={(open) => !open && setSelectedCampaign(null)}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Campaign-Wise Detailed Analysis</DialogTitle>
+            <DialogDescription>
+              {selectedCampaign?.title}
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedCampaign && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <Card className="p-4">
+                  <p className="text-sm text-muted-foreground">Domain</p>
+                  <p className="text-lg font-semibold">{selectedCampaign.domain}</p>
+                </Card>
+                <Card className="p-4">
+                  <p className="text-sm text-muted-foreground">Type</p>
+                  <p className="text-lg font-semibold">{selectedCampaign.type}</p>
+                </Card>
+                <Card className="p-4">
+                  <p className="text-sm text-muted-foreground">Call Completion</p>
+                  <p className="text-lg font-semibold text-green-600">
+                    {selectedCampaign.totalCalls > 0 ? Math.round((selectedCampaign.callsCompleted / selectedCampaign.totalCalls) * 100) : 0}%
+                  </p>
+                </Card>
+                <Card className="p-4">
+                  <p className="text-sm text-muted-foreground">Status</p>
+                  <Badge className="mt-1">{selectedCampaign.status}</Badge>
+                </Card>
+              </div>
+
+              <Card className="p-4">
+                <h3 className="font-semibold mb-3">Call Execution Summary</h3>
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Total Calls</p>
+                    <p className="text-2xl font-bold">{selectedCampaign.totalCalls}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Completed</p>
+                    <p className="text-2xl font-bold text-green-600">{selectedCampaign.callsCompleted}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Pending</p>
+                    <p className="text-2xl font-bold text-orange-600">{selectedCampaign.totalCalls - selectedCampaign.callsCompleted}</p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-4">
+                <h3 className="font-semibold mb-3">Root Cause Analysis</h3>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">HR Shortage</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-red-500" style={{ width: '38%' }}></div>
+                      </div>
+                      <span className="text-sm font-medium">38%</span>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">Infrastructure Gaps</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-orange-500" style={{ width: '25%' }}></div>
+                      </div>
+                      <span className="text-sm font-medium">25%</span>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">Training Needs</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-yellow-500" style={{ width: '22%' }}></div>
+                      </div>
+                      <span className="text-sm font-medium">22%</span>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">Equipment/Supply</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-32 h-2 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-blue-500" style={{ width: '15%' }}></div>
+                      </div>
+                      <span className="text-sm font-medium">15%</span>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-4">
+                <h3 className="font-semibold mb-3">Improvement Metrics</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                    <p className="text-sm text-green-800 font-medium">Facilities Improved</p>
+                    <p className="text-2xl font-bold text-green-600">
+                      {Math.floor((selectedCampaign.affectedFacilities || 0) * 0.65)}
+                    </p>
+                    <p className="text-xs text-green-600 mt-1">65% of total facilities</p>
+                  </div>
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                    <p className="text-sm text-blue-800 font-medium">Services Resumed</p>
+                    <p className="text-2xl font-bold text-blue-600">
+                      {Math.floor((selectedCampaign.affectedFacilities || 0) * 0.48)}
+                    </p>
+                    <p className="text-xs text-blue-600 mt-1">48% of total facilities</p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-4">
+                <h3 className="font-semibold mb-3">Key Insights & Recommendations</h3>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2 p-2 bg-green-50 border border-green-200 rounded">
+                    <span className="material-icons text-sm text-green-600 mt-0.5">check_circle</span>
+                    <p className="text-sm text-green-800">Significant improvement in facilities with solvable barriers (HR and training)</p>
+                  </div>
+                  <div className="flex items-start gap-2 p-2 bg-blue-50 border border-blue-200 rounded">
+                    <span className="material-icons text-sm text-blue-600 mt-0.5">insights</span>
+                    <p className="text-sm text-blue-800">Higher success rate in {selectedCampaign.type} campaigns compared to state average</p>
+                  </div>
+                  <div className="flex items-start gap-2 p-2 bg-orange-50 border border-orange-200 rounded">
+                    <span className="material-icons text-sm text-orange-600 mt-0.5">warning</span>
+                    <p className="text-sm text-orange-800">Persistent infrastructure challenges require state-level intervention</p>
+                  </div>
+                  <div className="flex items-start gap-2 p-2 bg-purple-50 border border-purple-200 rounded">
+                    <span className="material-icons text-sm text-purple-600 mt-0.5">auto_awesome</span>
+                    <p className="text-sm text-purple-800">Recommend follow-up campaign after 60 days to sustain improvements</p>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

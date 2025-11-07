@@ -73,9 +73,25 @@ export default function AISuggestions() {
 
   const filteredSuggestions = suggestions.filter((s: any) => {
     if (s.status !== "pending") return false;
-    if (filters.domain !== "all" && s.domain !== filters.domain) return false;
-    if (filters.type !== "all" && s.type.toLowerCase() !== filters.type) return false;
+    
+    // Domain filter - convert domain to lowercase with hyphens for comparison
+    const domainFilterValue = filters.domain;
+    if (domainFilterValue !== "all") {
+      const campaignDomainNormalized = s.domain.toLowerCase().replace(/\s+/g, '-');
+      if (campaignDomainNormalized !== domainFilterValue) return false;
+    }
+    
+    // Type filter
+    if (filters.type !== "all") {
+      const typeFilterValue = filters.type.toLowerCase();
+      const campaignTypeNormalized = s.type.toLowerCase().replace(/-/g, '');
+      const filterTypeNormalized = typeFilterValue.replace(/-/g, '');
+      if (campaignTypeNormalized !== filterTypeNormalized) return false;
+    }
+    
+    // Search filter
     if (filters.search && !s.title.toLowerCase().includes(filters.search.toLowerCase())) return false;
+    
     return true;
   });
 

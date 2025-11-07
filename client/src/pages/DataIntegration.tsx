@@ -115,6 +115,39 @@ export default function DataIntegration() {
         </div>
       </Card>
 
+      <Card className="p-6 bg-blue-50 border-blue-200">
+        <div className="flex items-start gap-4">
+          <span className="material-icons text-3xl text-blue-600">auto_awesome</span>
+          <div className="flex-1">
+            <h3 className="text-lg font-semibold text-blue-900 mb-2">AI Campaign Suggestions</h3>
+            <p className="text-sm text-blue-700 mb-3">
+              Upload data files to generate AI-powered campaign suggestions based on identified gaps and patterns.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div className="flex items-start gap-2">
+                <span className="material-icons text-sm text-blue-600 mt-0.5">check</span>
+                <p className="text-blue-800">AI analyzes uploaded data to identify service delivery gaps</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="material-icons text-sm text-blue-600 mt-0.5">check</span>
+                <p className="text-blue-800">Automatically suggests targeted campaigns for improvement</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="material-icons text-sm text-blue-600 mt-0.5">check</span>
+                <p className="text-blue-800">Prioritizes facilities and districts with highest impact potential</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="material-icons text-sm text-blue-600 mt-0.5">check</span>
+                <p className="text-blue-800">Generates pre-filled campaign templates ready for execution</p>
+              </div>
+            </div>
+            <p className="text-sm text-blue-600 mt-3 font-medium">
+              Upload data from any source above to see new AI suggestions appear in the AI Suggestions section
+            </p>
+          </div>
+        </div>
+      </Card>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {dataSources.map((source) => (
           <div key={source.name} className="space-y-2">

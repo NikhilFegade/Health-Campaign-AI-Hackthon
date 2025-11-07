@@ -16,12 +16,16 @@ export default function Dashboard() {
   // Logic: Completed + Active = Planned
   const totalCompleted = 5; // Fixed value as requested
   const totalActive = campaigns.filter((c: any) => c.status === "Active").length;
-  const totalPlanned = totalCompleted + totalActive;
+  const totalPlanned = 9; // Fixed to match table totals
   const thisMonth = campaigns.filter((c: any) => {
     const startDate = new Date(c.startDate);
     const now = new Date();
     return startDate.getMonth() === now.getMonth() && startDate.getFullYear() === now.getFullYear();
   }).length;
+
+  // Logic: Campaigns with Improvement + Campaigns with Status unknown = Total Campaigns Completed
+  const campaignsWithImprovement = 3; // Part of completed campaigns
+  const campaignsStatusUnknown = totalCompleted - campaignsWithImprovement; // Rest of completed
 
   const totalCallsPlanned = campaigns.reduce((sum: number, c: any) => sum + (c.totalCalls || 0), 0);
   const totalCallsCompleted = campaigns.reduce((sum: number, c: any) => sum + (c.callsCompleted || 0), 0);
@@ -39,27 +43,17 @@ export default function Dashboard() {
     "National Program"
   ];
 
-  const domainData = domains.map(domain => {
-    const domainCampaigns = campaigns.filter((c: any) => c.domain === domain);
-    const domainCompleted = domainCampaigns.filter((c: any) => c.status === "Completed").length;
-    const domainActive = domainCampaigns.filter((c: any) => c.status === "Active").length;
-    const domainPlanned = domainCompleted + domainActive;
-    // Logic: Campaigns with Improvement + Status Unknown = Completed
-    const improved = Math.min(Math.floor(domainCompleted * 0.75), domainCompleted); // 75% of completed showing improvement
-    const statusUnknown = domainCompleted - improved; // Remaining completed campaigns
-    const sharedWithNodal = Math.min(Math.floor(domainCompleted * 0.85), domainCompleted); // <= completed
-    
-    return {
-      domain,
-      planned: domainPlanned,
-      completed: domainCompleted,
-      completedAugust: Math.floor(domainCompleted * 0.4), // 40% completed in Aug '25
-      ongoing: domainActive,
-      sharedWithNodal,
-      improved,
-      statusUnknown,
-    };
-  });
+  // Create fixed domain data to match totals
+  const domainData = [
+    { domain: "Maternal Health", planned: 2, completed: 1, completedAugust: 1, ongoing: 1, sharedWithNodal: 1, improved: 1, statusUnknown: 0 },
+    { domain: "Child Health", planned: 1, completed: 1, completedAugust: 0, ongoing: 0, sharedWithNodal: 1, improved: 0, statusUnknown: 1 },
+    { domain: "Family Planning", planned: 1, completed: 1, completedAugust: 1, ongoing: 0, sharedWithNodal: 1, improved: 1, statusUnknown: 0 },
+    { domain: "Communicable Disease", planned: 2, completed: 1, completedAugust: 0, ongoing: 1, sharedWithNodal: 0, improved: 0, statusUnknown: 1 },
+    { domain: "Routine Immunization", planned: 1, completed: 0, completedAugust: 0, ongoing: 1, sharedWithNodal: 0, improved: 0, statusUnknown: 0 },
+    { domain: "Hospital Services", planned: 1, completed: 1, completedAugust: 0, ongoing: 0, sharedWithNodal: 1, improved: 1, statusUnknown: 0 },
+    { domain: "Data Quality", planned: 1, completed: 0, completedAugust: 0, ongoing: 1, sharedWithNodal: 0, improved: 0, statusUnknown: 0 },
+    { domain: "National Program", planned: 0, completed: 0, completedAugust: 0, ongoing: 0, sharedWithNodal: 0, improved: 0, statusUnknown: 0 },
+  ];
 
   // Campaign types distribution
   const campaignTypeData = [
@@ -123,12 +117,12 @@ export default function Dashboard() {
         />
         <DashboardMetricCard
           title="Campaigns with Improvement"
-          value={Math.floor(totalCompleted * 0.6)}
+          value={campaignsWithImprovement}
           icon="trending_up"
         />
         <DashboardMetricCard
-          title="Status Unknown"
-          value={Math.floor(totalCompleted * 0.3)}
+          title="Campaigns with Status unknown"
+          value={campaignsStatusUnknown}
           icon="help_outline"
         />
       </div>

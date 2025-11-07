@@ -382,15 +382,49 @@ export default function CreateCampaign() {
           {currentStage === 5 && (
             <>
               <h2 className="text-xl font-semibold mb-4">Campaign Analysis</h2>
-              <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                <h3 className="font-semibold text-purple-900 mb-2">Analysis Steps</h3>
-                <ul className="text-sm text-purple-700 space-y-1 list-disc list-inside">
-                  <li>Review call outcomes and response patterns</li>
-                  <li>Classify root causes using AI/NLP</li>
-                  <li>Identify facilities showing improvement</li>
-                  <li>Calculate success metrics and completion rates</li>
-                  <li>Generate insights for reporting</li>
-                </ul>
+              <div className="space-y-4">
+                <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                  <h3 className="font-semibold text-purple-900 mb-2">Analysis Steps</h3>
+                  <ul className="text-sm text-purple-700 space-y-1 list-disc list-inside">
+                    <li>Review call outcomes and response patterns</li>
+                    <li>Classify root causes using AI/NLP</li>
+                    <li>Identify facilities showing improvement</li>
+                    <li>Calculate success metrics and completion rates</li>
+                    <li>Generate insights for reporting</li>
+                  </ul>
+                </div>
+
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                  <h3 className="font-semibold text-blue-900 mb-3">AI-Suggested Analysis for {formData.domain}</h3>
+                  <div className="space-y-2 text-sm text-blue-700">
+                    <div className="flex items-start gap-2">
+                      <span className="material-icons text-sm mt-0.5">auto_awesome</span>
+                      <div>
+                        <p className="font-medium">Root Cause Patterns Detected:</p>
+                        <p className="text-blue-600 mt-1">
+                          {formData.domain === "Maternal Health" && "HR shortage (38%), Infrastructure gaps (25%), Awareness issues (22%), Equipment unavailability (15%)"}
+                          {formData.domain === "Child Health" && "Vaccine supply chain (32%), Cold chain issues (28%), Staff training gaps (23%), Community resistance (17%)"}
+                          {formData.domain === "Family Planning" && "Training needs (42%), Reporting gaps (31%), HR issues (18%), Supply constraints (9%)"}
+                          {formData.domain === "Hospital Services" && "Equipment malfunction (35%), Staff shortage (30%), Outsourcing issues (20%), Budget constraints (15%)"}
+                          {formData.domain === "Communicable Disease" && "Testing capacity (40%), Reporting delays (28%), Diagnostic equipment (18%), Awareness gaps (14%)"}
+                          {formData.domain === "Routine Immunization" && "Vaccine availability (35%), Cold chain failures (30%), Dropout tracking (20%), Community mobilization (15%)"}
+                          {formData.domain === "Data Quality" && "Data entry errors (45%), System training (25%), Validation gaps (18%), Connectivity issues (12%)"}
+                          {formData.domain === "National Program" && "Program awareness (38%), Screening protocols (27%), Referral linkages (20%), Community engagement (15%)"}
+                          {!formData.domain && "Select a domain to view AI-suggested root cause patterns"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2 mt-3">
+                      <span className="material-icons text-sm mt-0.5">trending_up</span>
+                      <div>
+                        <p className="font-medium">Expected Improvement Areas:</p>
+                        <p className="text-blue-600 mt-1">
+                          Facilities with adequate resources show 60-75% improvement rate. Priority actions should focus on facilities with solvable barriers.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </>
           )}
@@ -398,15 +432,33 @@ export default function CreateCampaign() {
           {currentStage === 6 && (
             <>
               <h2 className="text-xl font-semibold mb-4">Campaign Reporting</h2>
-              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                <h3 className="font-semibold text-green-900 mb-2">Report Components</h3>
-                <ul className="text-sm text-green-700 space-y-1 list-disc list-inside">
-                  <li>Executive summary with key findings</li>
-                  <li>Before-after comparison visualizations</li>
-                  <li>Root cause analysis with evidence</li>
-                  <li>Facility-wise improvement status</li>
-                  <li>Recommendations for nodal officers</li>
-                </ul>
+              <div className="space-y-4">
+                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                  <h3 className="font-semibold text-green-900 mb-2">Report Components</h3>
+                  <ul className="text-sm text-green-700 space-y-2 list-disc list-inside">
+                    <li><strong>Executive Summary with Key Findings:</strong> High-level overview of campaign outcomes, call completion rate, and primary insights for leadership review</li>
+                    <li><strong>Before-After Comparison Visualizations:</strong> Charts showing service delivery metrics before intervention vs. current status across affected facilities</li>
+                    <li><strong>Root Cause Analysis with Evidence:</strong> Categorized barriers identified through calls with supporting data and facility-specific examples</li>
+                    <li><strong>Facility-wise Improvement Status:</strong> Detailed table listing each facility's progress, challenges addressed, and remaining gaps</li>
+                    <li><strong>Recommendations for Nodal Officers:</strong> Actionable next steps, resource allocation suggestions, and timeline for follow-up interventions</li>
+                  </ul>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-3 bg-white border rounded-md">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="material-icons text-sm text-green-600">assessment</span>
+                      <p className="text-sm font-medium">Report Format</p>
+                    </div>
+                    <p className="text-xs text-muted-foreground">PDF report with interactive dashboards</p>
+                  </div>
+                  <div className="p-3 bg-white border rounded-md">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="material-icons text-sm text-green-600">schedule</span>
+                      <p className="text-sm font-medium">Generation Time</p>
+                    </div>
+                    <p className="text-xs text-muted-foreground">Auto-generated within 24 hours of completion</p>
+                  </div>
+                </div>
               </div>
             </>
           )}
@@ -414,14 +466,54 @@ export default function CreateCampaign() {
           {currentStage === 7 && (
             <>
               <h2 className="text-xl font-semibold mb-4">Report Sharing</h2>
-              <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
-                <h3 className="font-semibold text-orange-900 mb-2">Sharing Actions</h3>
-                <ul className="text-sm text-orange-700 space-y-1 list-disc list-inside">
-                  <li>Share report with district nodal officers</li>
-                  <li>Circulate to state program managers</li>
-                  <li>Update mission dashboard</li>
-                  <li>Archive for future reference</li>
-                </ul>
+              <div className="space-y-4">
+                <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                  <h3 className="font-semibold text-orange-900 mb-2">Sharing Actions</h3>
+                  <div className="space-y-3 text-sm text-orange-700">
+                    <div className="flex items-start gap-2">
+                      <span className="material-icons text-sm mt-0.5">share</span>
+                      <div>
+                        <p className="font-medium">Share report with district nodal officers</p>
+                        <p className="text-orange-600 text-xs mt-0.5">Email distribution with executive summary to all {formData.affectedFacilities || "affected"} facility nodal officers</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="material-icons text-sm mt-0.5">send</span>
+                      <div>
+                        <p className="font-medium">Circulate to state program managers</p>
+                        <p className="text-orange-600 text-xs mt-0.5">Share comprehensive report with state-level program managers for {formData.domain} domain</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="material-icons text-sm mt-0.5">dashboard</span>
+                      <div>
+                        <p className="font-medium">Update mission dashboard</p>
+                        <p className="text-orange-600 text-xs mt-0.5">Publish key metrics and insights to state health mission monitoring dashboard</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="material-icons text-sm mt-0.5">archive</span>
+                      <div>
+                        <p className="font-medium">Archive for future reference</p>
+                        <p className="text-orange-600 text-xs mt-0.5">Store campaign data and reports in central repository for future analysis and benchmarking</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-3 bg-white border rounded-md text-center">
+                    <p className="text-2xl font-bold text-orange-600">3-5</p>
+                    <p className="text-xs text-muted-foreground mt-1">Business days for distribution</p>
+                  </div>
+                  <div className="p-3 bg-white border rounded-md text-center">
+                    <p className="text-2xl font-bold text-orange-600">100%</p>
+                    <p className="text-xs text-muted-foreground mt-1">Stakeholder coverage</p>
+                  </div>
+                  <div className="p-3 bg-white border rounded-md text-center">
+                    <p className="text-2xl font-bold text-orange-600">24/7</p>
+                    <p className="text-xs text-muted-foreground mt-1">Dashboard availability</p>
+                  </div>
+                </div>
               </div>
             </>
           )}

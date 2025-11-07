@@ -230,6 +230,109 @@ export default function CCEConsole() {
                     ))}
                   </ul>
                 </Card>
+
+                <Card className="p-4 bg-yellow-50 border-yellow-200">
+                  <h3 className="font-semibold mb-3 text-yellow-900">Quick Response Options</h3>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-sm font-medium text-yellow-800 mb-2">Service Status:</p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Service Currently Active. ")}
+                          data-testid="option-service-active"
+                        >
+                          ✓ Active
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Service Not Available. ")}
+                          data-testid="option-service-not-available"
+                        >
+                          ✗ Not Available
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Service Temporarily Suspended. ")}
+                          data-testid="option-service-suspended"
+                        >
+                          ⏸ Suspended
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <p className="text-sm font-medium text-yellow-800 mb-2">Primary Barrier:</p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "HR Shortage. ")}
+                          data-testid="option-hr-shortage"
+                        >
+                          HR Shortage
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Equipment Issues. ")}
+                          data-testid="option-equipment"
+                        >
+                          Equipment
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Training Needed. ")}
+                          data-testid="option-training"
+                        >
+                          Training
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Supply Constraints. ")}
+                          data-testid="option-supply"
+                        >
+                          Supply
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-medium text-yellow-800 mb-2">Facility Commitment:</p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Facility Committed to Improvement. ")}
+                          data-testid="option-committed"
+                        >
+                          ✓ Committed
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Facility Needs Support. ")}
+                          data-testid="option-needs-support"
+                        >
+                          ⚠ Needs Support
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setNotes(notes + "Follow-up Required. ")}
+                          data-testid="option-followup"
+                        >
+                          → Follow-up
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
               </>
             )}
 
