@@ -16,6 +16,7 @@ import CampaignDetails from "@/pages/CampaignDetails";
 import CCEConsole from "@/pages/CCEConsole";
 import Analytics from "@/pages/Analytics";
 import Reports from "@/pages/Reports";
+import MasterModule from "@/pages/MasterModule";
 
 function Router() {
   return (
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/cce-console" component={CCEConsole} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/reports" component={Reports} />
+      <Route path="/master" component={MasterModule} />
       <Route component={NotFound} />
     </Switch>
   );

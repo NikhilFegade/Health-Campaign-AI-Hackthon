@@ -30,12 +30,22 @@ import {
 
 export default function Analytics() {
   const [selectedCampaign, setSelectedCampaign] = useState<any>(null);
+  const [domainFilter, setDomainFilter] = useState<string>("all");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
   
-  const { data: campaigns = [] } = useQuery({
+  const { data: campaigns = [] } = useQuery<any[]>({
     queryKey: ["/api/campaigns"],
   });
 
-  const completedCampaigns = campaigns.filter((c: any) => c.status === "Completed");
+  let completedCampaigns = campaigns.filter((c: any) => c.status === "Completed");
+  
+  // Apply filters
+  if (domainFilter !== "all") {
+    completedCampaigns = completedCampaigns.filter((c: any) => c.domain === domainFilter);
+  }
+  if (typeFilter !== "all") {
+    completedCampaigns = completedCampaigns.filter((c: any) => c.type === typeFilter);
+  }
   
   // Calculate metrics
   const totalCampaigns = campaigns.length;
@@ -88,7 +98,31 @@ export default function Analytics() {
           <h1 className="text-3xl font-semibold text-foreground">Analytics</h1>
           <p className="text-muted-foreground mt-1">Campaign performance and insights</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Select value={domainFilter} onValueChange={setDomainFilter}>
+            <SelectTrigger className="w-[200px]" data-testid="select-domain-filter">
+              <SelectValue placeholder="Filter by Domain" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Domains</SelectItem>
+              {[...new Set(campaigns.map((c: any) => c.domain))].map((domain: any) => (
+                <SelectItem key={domain} value={domain}>{domain}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select value={typeFilter} onValueChange={setTypeFilter}>
+            <SelectTrigger className="w-[180px]" data-testid="select-type-filter">
+              <SelectValue placeholder="Filter by Type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Types</SelectItem>
+              <SelectItem value="Push">Push</SelectItem>
+              <SelectItem value="Pull">Pull</SelectItem>
+              <SelectItem value="Follow-up">Follow-up</SelectItem>
+            </SelectContent>
+          </Select>
+
           <Select defaultValue="all-time">
             <SelectTrigger className="w-[180px]" data-testid="select-time-range">
               <SelectValue />

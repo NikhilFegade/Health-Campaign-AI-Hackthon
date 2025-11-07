@@ -49,6 +49,11 @@ const menuItems = [
     url: "/reports",
     icon: "description",
   },
+  {
+    title: "Master Module",
+    url: "/master",
+    icon: "settings",
+  },
 ];
 
 export function AppSidebar() {
