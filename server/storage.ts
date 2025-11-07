@@ -5,6 +5,10 @@ import type {
   InsertAISuggestion,
   Call,
   InsertCall,
+  CallScript,
+  InsertCallScript,
+  CCEAnalytics,
+  InsertCCEAnalytics,
   Report,
   InsertReport,
   DataUpload,
@@ -31,6 +35,18 @@ export interface IStorage {
     create(data: InsertCall): Promise<Call>;
     update(id: number, data: Partial<InsertCall>): Promise<Call | undefined>;
   };
+  callScripts: {
+    list(campaignId: number): Promise<CallScript[]>;
+    get(id: number): Promise<CallScript | undefined>;
+    create(data: InsertCallScript): Promise<CallScript>;
+    update(id: number, data: Partial<InsertCallScript>): Promise<CallScript | undefined>;
+  };
+  cceAnalytics: {
+    list(): Promise<CCEAnalytics[]>;
+    getByCampaign(campaignId: number): Promise<CCEAnalytics | undefined>;
+    create(data: InsertCCEAnalytics): Promise<CCEAnalytics>;
+    update(campaignId: number, data: Partial<InsertCCEAnalytics>): Promise<CCEAnalytics | undefined>;
+  };
   reports: {
     list(): Promise<Report[]>;
     get(id: number): Promise<Report | undefined>;
@@ -47,12 +63,16 @@ class MemStorage implements IStorage {
   private campaignsData: Campaign[] = [];
   private aiSuggestionsData: AISuggestion[] = [];
   private callsData: Call[] = [];
+  private callScriptsData: CallScript[] = [];
+  private cceAnalyticsData: CCEAnalytics[] = [];
   private reportsData: Report[] = [];
   private dataUploadsData: DataUpload[] = [];
   
   private campaignIdCounter = 1;
   private suggestionIdCounter = 1;
   private callIdCounter = 1;
+  private scriptIdCounter = 1;
+  private analyticsIdCounter = 1;
   private reportIdCounter = 1;
   private uploadIdCounter = 1;
 
@@ -146,10 +166,12 @@ class MemStorage implements IStorage {
       const call: Call = {
         ...data,
         status: data.status ?? "pending",
+        assignedTo: data.assignedTo ?? null,
         actualDuration: data.actualDuration ?? null,
         startTime: data.startTime ?? null,
         endTime: data.endTime ?? null,
         outcome: data.outcome ?? null,
+        resolutionCode: data.resolutionCode ?? null,
         notes: data.notes ?? null,
         responses: data.responses ?? null,
         id: this.callIdCounter++,
@@ -168,6 +190,74 @@ class MemStorage implements IStorage {
         ...data,
       };
       return this.callsData[index];
+    },
+  };
+
+  callScripts = {
+    list: async (campaignId: number): Promise<CallScript[]> =>
+      this.callScriptsData.filter(s => s.campaignId === campaignId),
+    
+    get: async (id: number): Promise<CallScript | undefined> =>
+      this.callScriptsData.find(s => s.id === id),
+    
+    create: async (data: InsertCallScript): Promise<CallScript> => {
+      const script: CallScript = {
+        ...data,
+        required: data.required ?? true,
+        options: (data.options ?? null) as string[] | null,
+        helpText: data.helpText ?? null,
+        id: this.scriptIdCounter++,
+        createdAt: new Date(),
+      };
+      this.callScriptsData.push(script);
+      return script;
+    },
+    
+    update: async (id: number, data: Partial<InsertCallScript>): Promise<CallScript | undefined> => {
+      const index = this.callScriptsData.findIndex(s => s.id === id);
+      if (index === -1) return undefined;
+      
+      this.callScriptsData[index] = {
+        ...this.callScriptsData[index],
+        ...data,
+      } as CallScript;
+      return this.callScriptsData[index];
+    },
+  };
+
+  cceAnalytics = {
+    list: async (): Promise<CCEAnalytics[]> => this.cceAnalyticsData,
+    
+    getByCampaign: async (campaignId: number): Promise<CCEAnalytics | undefined> =>
+      this.cceAnalyticsData.find(a => a.campaignId === campaignId),
+    
+    create: async (data: InsertCCEAnalytics): Promise<CCEAnalytics> => {
+      const analytics: CCEAnalytics = {
+        ...data,
+        totalCalls: data.totalCalls ?? 0,
+        completedCalls: data.completedCalls ?? 0,
+        averageHandleTime: data.averageHandleTime ?? 0,
+        resolutionRate: data.resolutionRate ?? 0,
+        escalationCount: data.escalationCount ?? 0,
+        districtBreakdown: data.districtBreakdown ?? null,
+        aiInsights: (data.aiInsights ?? null) as { topIssues: string[]; coachingTips: string[]; recommendedActions: string[]; confidence: number; } | null,
+        id: this.analyticsIdCounter++,
+        lastUpdated: new Date(),
+      };
+      this.cceAnalyticsData.push(analytics);
+      return analytics;
+    },
+    
+    update: async (campaignId: number, data: Partial<InsertCCEAnalytics>): Promise<CCEAnalytics | undefined> => {
+      const index = this.cceAnalyticsData.findIndex(a => a.campaignId === campaignId);
+      if (index === -1) return undefined;
+      
+      this.cceAnalyticsData[index] = {
+        ...this.cceAnalyticsData[index],
+        ...data,
+        lastUpdated: new Date(),
+      } as CCEAnalytics;
+      return this.cceAnalyticsData[index];
     },
   };
 

@@ -61,11 +61,13 @@ export const calls = pgTable("calls", {
   district: text("district").notNull(),
   priority: text("priority").notNull(), // High, Medium, Low
   status: text("status").notNull().default("pending"), // pending, in-progress, completed, failed
+  assignedTo: text("assigned_to"), // CCE operator name
   expectedDuration: text("expected_duration").notNull(),
   actualDuration: integer("actual_duration"), // in seconds
   startTime: timestamp("start_time"),
   endTime: timestamp("end_time"),
-  outcome: text("outcome"),
+  outcome: text("outcome"), // Completed, Pending, Failed, No Answer, Callback Required
+  resolutionCode: text("resolution_code"), // Issue Resolved, Escalated, Information Provided, etc.
   notes: text("notes"),
   responses: json("responses").$type<Record<string, any>>(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -77,6 +79,50 @@ export const insertCallSchema = createInsertSchema(calls).omit({
 });
 export type InsertCall = z.infer<typeof insertCallSchema>;
 export type Call = typeof calls.$inferSelect;
+
+export const callScripts = pgTable("call_scripts", {
+  id: serial("id").primaryKey(),
+  campaignId: integer("campaign_id").notNull(),
+  questionOrder: integer("question_order").notNull(),
+  questionText: text("question_text").notNull(),
+  responseType: text("response_type").notNull(), // text, number, single-choice, multi-choice, yes-no
+  options: json("options").$type<string[]>(), // For choice-based questions
+  required: boolean("required").notNull().default(true),
+  helpText: text("help_text"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertCallScriptSchema = createInsertSchema(callScripts).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertCallScript = z.infer<typeof insertCallScriptSchema>;
+export type CallScript = typeof callScripts.$inferSelect;
+
+export const cceAnalytics = pgTable("cce_analytics", {
+  id: serial("id").primaryKey(),
+  campaignId: integer("campaign_id").notNull(),
+  totalCalls: integer("total_calls").notNull().default(0),
+  completedCalls: integer("completed_calls").notNull().default(0),
+  averageHandleTime: integer("average_handle_time").default(0), // in seconds
+  resolutionRate: integer("resolution_rate").default(0), // percentage
+  escalationCount: integer("escalation_count").default(0),
+  districtBreakdown: json("district_breakdown").$type<Record<string, any>>(),
+  aiInsights: json("ai_insights").$type<{
+    topIssues: string[];
+    coachingTips: string[];
+    recommendedActions: string[];
+    confidence: number;
+  }>(),
+  lastUpdated: timestamp("last_updated").defaultNow().notNull(),
+});
+
+export const insertCCEAnalyticsSchema = createInsertSchema(cceAnalytics).omit({
+  id: true,
+  lastUpdated: true,
+});
+export type InsertCCEAnalytics = z.infer<typeof insertCCEAnalyticsSchema>;
+export type CCEAnalytics = typeof cceAnalytics.$inferSelect;
 
 export const reports = pgTable("reports", {
   id: serial("id").primaryKey(),

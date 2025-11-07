@@ -398,7 +398,150 @@ export async function seedData() {
   ];
 
   for (const report of reports) {
-    await storage.reports.create(report);
+    await storage.reports.create(report as any);
+  }
+
+  // Seed Call Scripts (for Active campaigns)
+  const callScripts = [
+    // Campaign 1: Immunization Coverage Gap
+    { campaignId: 1, questionOrder: 1, questionText: "Are you currently providing immunization services at your facility?", responseType: "yes-no", required: true },
+    { campaignId: 1, questionOrder: 2, questionText: "What is the main reason for immunization dropout in your catchment area?", responseType: "single-choice", options: ["Awareness Gap", "Vaccine Availability", "Cold Chain Issues", "Staff Shortage", "Other"], required: true },
+    { campaignId: 1, questionOrder: 3, questionText: "How many ANMs are currently posted at your facility?", responseType: "number", required: true },
+    { campaignId: 1, questionOrder: 4, questionText: "Do you conduct regular outreach sessions?", responseType: "yes-no", required: true },
+    { campaignId: 1, questionOrder: 5, questionText: "Any additional support needed?", responseType: "text", required: false },
+    
+    // Campaign 3: USG Service Gap
+    { campaignId: 3, questionOrder: 1, questionText: "Is there a USG machine available at your facility?", responseType: "yes-no", required: true },
+    { campaignId: 3, questionOrder: 2, questionText: "If yes, is it currently functional?", responseType: "yes-no", required: false },
+    { campaignId: 3, questionOrder: 3, questionText: "Do you have trained staff for USG operation?", responseType: "yes-no", required: true },
+    { campaignId: 3, questionOrder: 4, questionText: "What is the main barrier to providing USG services?", responseType: "single-choice", options: ["No Machine", "Machine Not Working", "No Trained Staff", "High Patient Load", "Other"], required: true },
+    
+    // Campaign 4: Maternal Health Screening
+    { campaignId: 4, questionOrder: 1, questionText: "How many ANC registrations did you have last month?", responseType: "number", required: true },
+    { campaignId: 4, questionOrder: 2, questionText: "Are you conducting high-risk pregnancy screenings?", responseType: "yes-no", required: true },
+    { campaignId: 4, questionOrder: 3, questionText: "What challenges do you face in ANC service delivery?", responseType: "multi-choice", options: ["Staff Shortage", "Equipment Unavailable", "Patient Compliance", "Transportation Issues", "Other"], required: true },
+  ];
+
+  for (const script of callScripts) {
+    await storage.callScripts.create(script as any);
+  }
+
+  // Seed CCE Analytics (for Completed campaigns)
+  const cceAnalytics = [
+    {
+      campaignId: 2,
+      totalCalls: 320,
+      completedCalls: 298,
+      averageHandleTime: 840, // 14 minutes
+      resolutionRate: 88,
+      escalationCount: 12,
+      districtBreakdown: {
+        "Lucknow": { total: 65, completed: 62, avgTime: 820 },
+        "Sitapur": { total: 58, completed: 54, avgTime: 900 },
+        "Hardoi": { total: 52, completed: 48, avgTime: 780 },
+        "Agra": { total: 48, completed: 45, avgTime: 850 },
+        "Kanpur": { total: 55, completed: 52, avgTime: 860 },
+        "Prayagraj": { total: 42, completed: 37, avgTime: 920 },
+      },
+      aiInsights: {
+        topIssues: ["Training gaps identified in 45% of facilities", "Supply chain delays affecting 30% of locations", "Staff shortage reported in 25% of CHCs"],
+        coachingTips: ["Emphasize importance of follow-up documentation", "Use structured questionnaire for consistency", "Schedule calls during facility low-traffic hours"],
+        recommendedActions: ["Conduct targeted training for 145 facilities", "Coordinate with logistics team for supply chain improvement", "Initiate HR assessment for 80 CHCs"],
+        confidence: 87
+      }
+    },
+    {
+      campaignId: 5,
+      totalCalls: 245,
+      completedCalls: 218,
+      averageHandleTime: 720, // 12 minutes
+      resolutionRate: 92,
+      escalationCount: 8,
+      districtBreakdown: {
+        "Lucknow": { total: 52, completed: 48, avgTime: 700 },
+        "Sitapur": { total: 45, completed: 41, avgTime: 750 },
+        "Hardoi": { total: 38, completed: 35, avgTime: 680 },
+        "Agra": { total: 42, completed: 38, avgTime: 740 },
+        "Kanpur": { total: 40, completed: 36, avgTime: 710 },
+        "Prayagraj": { total: 28, completed: 20, avgTime: 790 },
+      },
+      aiInsights: {
+        topIssues: ["Data entry errors in 35% of facilities", "Reporting delays from 28% of PHCs", "System access issues for 15% of users"],
+        coachingTips: ["Provide step-by-step guidance for data validation", "Follow up within 48 hours for pending actions", "Maintain call logs for quality assurance"],
+        recommendedActions: ["Organize refresher training on data reporting", "Deploy IT support team for system issues", "Implement automated validation checks"],
+        confidence: 92
+      }
+    },
+    {
+      campaignId: 6,
+      totalCalls: 189,
+      completedCalls: 165,
+      averageHandleTime: 900, // 15 minutes
+      resolutionRate: 85,
+      escalationCount: 15,
+      districtBreakdown: {
+        "Lucknow": { total: 38, completed: 35, avgTime: 880 },
+        "Sitapur": { total: 32, completed: 28, avgTime: 920 },
+        "Hardoi": { total: 29, completed: 24, avgTime: 950 },
+        "Agra": { total: 35, completed: 30, avgTime: 870 },
+        "Kanpur": { total: 33, completed: 28, avgTime: 910 },
+        "Prayagraj": { total: 22, completed: 20, avgTime: 860 },
+      },
+      aiInsights: {
+        topIssues: ["Institutional delivery reporting inconsistencies in 40% of facilities", "Missing data fields in 32% of submissions", "Late reporting from 22% of facilities"],
+        coachingTips: ["Clarify reporting deadlines during calls", "Use examples to explain complex metrics", "Record key action points for follow-up"],
+        recommendedActions: ["Standardize reporting formats across districts", "Set up automated reminder system", "Conduct monthly review meetings with facility MOICs"],
+        confidence: 85
+      }
+    },
+    {
+      campaignId: 7,
+      totalCalls: 142,
+      completedCalls: 128,
+      averageHandleTime: 960, // 16 minutes
+      resolutionRate: 78,
+      escalationCount: 18,
+      districtBreakdown: {
+        "Lucknow": { total: 28, completed: 26, avgTime: 940 },
+        "Sitapur": { total: 24, completed: 21, avgTime: 980 },
+        "Hardoi": { total: 22, completed: 19, avgTime: 1020 },
+        "Agra": { total: 26, completed: 23, avgTime: 950 },
+        "Kanpur": { total: 25, completed: 22, avgTime: 960 },
+        "Prayagraj": { total: 17, completed: 17, avgTime: 920 },
+      },
+      aiInsights: {
+        topIssues: ["SNCU bed utilization below optimal in 48% of facilities", "Referral system gaps noted in 38% of districts", "Equipment maintenance issues in 25% of SNCUs"],
+        coachingTips: ["Document specific bed occupancy patterns", "Probe for referral pathway bottlenecks", "Escalate equipment issues immediately"],
+        recommendedActions: ["Strengthen referral linkages with district hospitals", "Conduct SNCU equipment audit", "Increase community awareness about SNCU services"],
+        confidence: 78
+      }
+    },
+    {
+      campaignId: 8,
+      totalCalls: 156,
+      completedCalls: 142,
+      averageHandleTime: 810, // 13.5 minutes
+      resolutionRate: 90,
+      escalationCount: 9,
+      districtBreakdown: {
+        "Lucknow": { total: 32, completed: 30, avgTime: 790 },
+        "Sitapur": { total: 28, completed: 26, avgTime: 820 },
+        "Hardoi": { total: 24, completed: 22, avgTime: 840 },
+        "Agra": { total: 26, completed: 24, avgTime: 800 },
+        "Kanpur": { total: 28, completed: 25, avgTime: 810 },
+        "Prayagraj": { total: 18, completed: 15, avgTime: 850 },
+      },
+      aiInsights: {
+        topIssues: ["IFA supply shortage in 42% of facilities", "Counseling quality needs improvement in 35% of locations", "Anemia screening gaps in 28% of PHCs"],
+        coachingTips: ["Emphasize importance of caregiver counseling", "Verify IFA stock availability during calls", "Document specific barriers to screening"],
+        recommendedActions: ["Expedite IFA supply to affected facilities", "Conduct counseling skill workshops for ANMs", "Implement systematic anemia screening protocol"],
+        confidence: 90
+      }
+    },
+  ];
+
+  for (const analytics of cceAnalytics) {
+    await storage.cceAnalytics.create(analytics as any);
   }
 
   console.log("✓ Seed data initialized");
