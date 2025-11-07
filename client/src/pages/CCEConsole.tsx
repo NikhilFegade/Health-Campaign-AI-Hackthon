@@ -1,48 +1,87 @@
+import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import CallQueueItem from "@/components/CallQueueItem";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import DashboardMetricCard from "@/components/DashboardMetricCard";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export default function CCEConsole() {
-  // TODO: remove mock functionality
-  const callQueue = [
-    {
-      id: "1",
-      facilityName: "District Hospital Lucknow",
-      facilityType: "CHC",
-      district: "Lucknow",
-      campaignType: "Push" as const,
-      priority: "High" as const,
-      expectedDuration: "15 min",
+  const { toast } = useToast();
+  const [activeCall, setActiveCall] = useState<any>(null);
+  const [callDuration, setCallDuration] = useState(0);
+  const [notes, setNotes] = useState("");
+
+  const { data: calls = [] } = useQuery({
+    queryKey: ["/api/calls"],
+  });
+
+  const pendingCalls = calls.filter((c: any) => c.status === "pending");
+  const completedCalls = calls.filter((c: any) => c.status === "completed");
+  const avgDuration = completedCalls.length > 0
+    ? Math.round(completedCalls.reduce((sum: number, c: any) => sum + (c.actualDuration || 0), 0) / completedCalls.length / 60)
+    : 0;
+
+  const startCallMutation = useMutation({
+    mutationFn: async (id: number) => {
+      return await apiRequest("POST", `/api/calls/${id}/start`);
     },
-    {
-      id: "2",
-      facilityName: "Primary Health Centre Gomti Nagar",
-      facilityType: "PHC",
-      district: "Lucknow",
-      campaignType: "Follow-up" as const,
-      priority: "Medium" as const,
-      expectedDuration: "10 min",
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/calls"] });
+      setActiveCall(data);
+      setCallDuration(0);
+      
+      const interval = setInterval(() => {
+        setCallDuration(prev => prev + 1);
+      }, 1000);
+      
+      (data as any).timerInterval = interval;
     },
-    {
-      id: "3",
-      facilityName: "Community Health Center Alambagh",
-      facilityType: "CHC",
-      district: "Lucknow",
-      campaignType: "Pull" as const,
-      priority: "Low" as const,
-      expectedDuration: "12 min",
+  });
+
+  const completeCallMutation = useMutation({
+    mutationFn: async ({ id, outcome, notes }: { id: number; outcome: string; notes: string }) => {
+      return await apiRequest("POST", `/api/calls/${id}/complete`, { outcome, notes, responses: {} });
     },
-    {
-      id: "4",
-      facilityName: "PHC Hazratganj",
-      facilityType: "PHC",
-      district: "Lucknow",
-      campaignType: "Push" as const,
-      priority: "High" as const,
-      expectedDuration: "14 min",
+    onSuccess: () => {
+      if (activeCall?.timerInterval) {
+        clearInterval(activeCall.timerInterval);
+      }
+      queryClient.invalidateQueries({ queryKey: ["/api/calls"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
+      setActiveCall(null);
+      setCallDuration(0);
+      setNotes("");
+      toast({
+        title: "Call completed",
+        description: "Call has been logged successfully",
+      });
     },
-  ];
+  });
+
+  const handleStartCall = (id: string) => {
+    startCallMutation.mutate(parseInt(id));
+  };
+
+  const handleCompleteCall = (outcome: string) => {
+    if (activeCall) {
+      completeCallMutation.mutate({
+        id: activeCall.id,
+        outcome,
+        notes,
+      });
+    }
+  };
+
+  const formatDuration = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
 
   return (
     <div className="space-y-6">
@@ -54,23 +93,23 @@ export default function CCEConsole() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <DashboardMetricCard
           title="Today's Calls"
-          value="24"
+          value={calls.length}
           icon="phone"
         />
         <DashboardMetricCard
           title="Completed"
-          value="12"
+          value={completedCalls.length}
           icon="check_circle"
-          trend={{ value: "50%", isPositive: true }}
+          trend={{ value: `${calls.length > 0 ? Math.round((completedCalls.length / calls.length) * 100) : 0}%`, isPositive: true }}
         />
         <DashboardMetricCard
           title="In Queue"
-          value="12"
+          value={pendingCalls.length}
           icon="pending"
         />
         <DashboardMetricCard
           title="Avg Duration"
-          value="13m"
+          value={`${avgDuration}m`}
           icon="schedule"
         />
       </div>
@@ -84,21 +123,86 @@ export default function CCEConsole() {
           <div className="flex gap-2">
             <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
               <span className="material-icons text-sm mr-1">priority_high</span>
-              2 High Priority
+              {pendingCalls.filter((c: any) => c.priority === "High").length} High Priority
             </Badge>
           </div>
         </div>
 
         <div className="space-y-4">
-          {callQueue.map((call) => (
+          {pendingCalls.slice(0, 10).map((call: any) => (
             <CallQueueItem
               key={call.id}
-              {...call}
-              onStartCall={(id) => console.log('Start call:', id)}
+              id={call.id.toString()}
+              facilityName={call.facilityName}
+              facilityType={call.facilityType}
+              district={call.district}
+              campaignType={call.campaignType || "Push"}
+              priority={call.priority}
+              expectedDuration={call.expectedDuration}
+              onStartCall={handleStartCall}
             />
           ))}
         </div>
+
+        {pendingCalls.length === 0 && (
+          <div className="text-center py-12">
+            <span className="material-icons text-6xl text-muted-foreground mb-4">check_circle</span>
+            <h3 className="text-lg font-medium text-foreground mb-2">All calls completed!</h3>
+            <p className="text-muted-foreground">Great work! No pending calls in the queue.</p>
+          </div>
+        )}
       </Card>
+
+      <Dialog open={!!activeCall} onOpenChange={(open) => !open && setActiveCall(null)}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Active Call</DialogTitle>
+            <DialogDescription>
+              {activeCall?.facilityName} • {formatDuration(callDuration)}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <Card className="p-4 bg-blue-50 border-blue-200">
+              <h3 className="font-semibold mb-2">Call Script</h3>
+              <p className="text-sm text-muted-foreground">
+                "Hello, this is calling from the State Health Office regarding your facility's service delivery. 
+                We would like to understand the current status and any challenges you might be facing..."
+              </p>
+            </Card>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Call Notes</label>
+              <Textarea
+                placeholder="Enter call notes and responses..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                rows={4}
+              />
+            </div>
+          </div>
+
+          <DialogFooter className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => handleCompleteCall("No Answer")}
+            >
+              No Answer
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => handleCompleteCall("Busy")}
+            >
+              Busy
+            </Button>
+            <Button
+              onClick={() => handleCompleteCall("Completed")}
+            >
+              Complete Call
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Card className="p-6">
         <div className="flex items-start gap-4">

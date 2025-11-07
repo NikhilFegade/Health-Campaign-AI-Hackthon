@@ -31,7 +31,7 @@ export default function ChartCard({ title, type, data, dataKey = "value", nameKe
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+              label={({ name, value, percent }) => `${value} (${(percent * 100).toFixed(0)}%)`}
               outerRadius={100}
               fill="#8884d8"
               dataKey={dataKey}
@@ -40,8 +40,8 @@ export default function ChartCard({ title, type, data, dataKey = "value", nameKe
                 <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
               ))}
             </Pie>
-            <Tooltip />
-            <Legend />
+            <Tooltip formatter={(value: number) => [`${value}`, 'Count']} />
+            <Legend formatter={(value, entry: any) => `${value}: ${entry.payload.value}`} />
           </PieChart>
         )}
       </ResponsiveContainer>

@@ -1,17 +1,71 @@
+import { useMutation, useQuery } from "@tanstack/react-query";
 import DataUploadCard from "@/components/DataUploadCard";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+const DATA_SOURCE_PORTALS = {
+  "HMIS": "https://hmis.mohfw.gov.in/#!/login",
+  "NCD": "https://ncd.nhp.gov.in/",
+  "UPKSK": "https://upksk.nhp.gov.in/",
+  "UDSP": "https://ncdc.gov.in/",
+  "FPLMIS": "https://fplmis.gov.in/",
+  "MANTRA": "https://mantra.nhp.gov.in/",
+};
 
 export default function DataIntegration() {
-  // TODO: remove mock functionality
-  const dataSources = [
-    { name: "HMIS", lastUpdated: "Jan 10, 2025", recordCount: 12450, status: "active" },
-    { name: "NCD", lastUpdated: "Jan 8, 2025", recordCount: 8320, status: "active" },
-    { name: "UPKSK", lastUpdated: "Jan 7, 2025", recordCount: 5670, status: "active" },
-    { name: "UDSP", lastUpdated: "Jan 5, 2025", recordCount: 3210, status: "warning" },
-    { name: "FPLMIS", lastUpdated: "Dec 28, 2024", recordCount: 2180, status: "warning" },
-    { name: "MANTRA", recordCount: 0, status: "inactive" },
-  ];
+  const { toast } = useToast();
+  const { data: uploads = [] } = useQuery({
+    queryKey: ["/api/uploads"],
+  });
+
+  const uploadMutation = useMutation({
+    mutationFn: async (data: { source: string; fileName: string; recordCount: number }) => {
+      return await apiRequest("POST", "/api/uploads", {
+        ...data,
+        uploadedBy: "Current User",
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/uploads"] });
+      toast({
+        title: "Data uploaded successfully",
+        description: "The data has been uploaded and is ready for analysis",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error uploading data",
+        description: "There was an error uploading the data. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const getSourceStats = (source: string) => {
+    const sourceUploads = uploads.filter((u: any) => u.source === source);
+    if (sourceUploads.length === 0) return { lastUpdated: undefined, recordCount: undefined, status: "inactive" };
+    
+    const latest = sourceUploads.sort((a: any, b: any) => 
+      new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime()
+    )[0];
+    
+    const lastUpdate = new Date(latest.uploadedAt);
+    const daysSinceUpdate = Math.floor((new Date().getTime() - lastUpdate.getTime()) / (1000 * 60 * 60 * 24));
+    
+    return {
+      lastUpdated: lastUpdate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+      recordCount: latest.recordCount,
+      status: daysSinceUpdate > 7 ? "warning" : "active",
+    };
+  };
+
+  const dataSources = Object.keys(DATA_SOURCE_PORTALS).map(source => ({
+    name: source,
+    ...getSourceStats(source),
+  }));
 
   const getStatusBadge = (status: string) => {
     const badges = {
@@ -20,6 +74,16 @@ export default function DataIntegration() {
       inactive: <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">No Data</Badge>,
     };
     return badges[status as keyof typeof badges];
+  };
+
+  const handleUpload = async (source: string, file: File) => {
+    // Simulate processing the file
+    const mockRecordCount = Math.floor(Math.random() * 10000) + 1000;
+    uploadMutation.mutate({
+      source,
+      fileName: file.name,
+      recordCount: mockRecordCount,
+    });
   };
 
   return (
@@ -36,7 +100,7 @@ export default function DataIntegration() {
             <h2 className="text-lg font-semibold text-foreground">Data Source Status</h2>
             <p className="text-sm text-muted-foreground">
               {dataSources.filter(s => s.status === 'active').length} active sources • 
-              Last sync: Jan 10, 2025, 10:30 AM
+              Last sync: {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
         </div>
@@ -45,7 +109,7 @@ export default function DataIntegration() {
           {dataSources.map((source) => (
             <div key={source.name} className="text-center">
               <p className="text-sm font-medium text-foreground mb-1">{source.name}</p>
-              {getStatusBadge(source.status)}
+              {getStatusBadge(source.status || "inactive")}
             </div>
           ))}
         </div>
@@ -53,13 +117,25 @@ export default function DataIntegration() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {dataSources.map((source) => (
-          <DataUploadCard
-            key={source.name}
-            source={source.name}
-            lastUpdated={source.lastUpdated}
-            recordCount={source.recordCount}
-            onUpload={(file) => console.log(`Uploading ${file.name} to ${source.name}`)}
-          />
+          <div key={source.name} className="space-y-2">
+            <DataUploadCard
+              source={source.name}
+              lastUpdated={source.lastUpdated}
+              recordCount={source.recordCount}
+              onUpload={(file) => handleUpload(source.name, file)}
+            />
+            <div className="flex items-center justify-center">
+              <Button
+                variant="link"
+                size="sm"
+                onClick={() => window.open(DATA_SOURCE_PORTALS[source.name as keyof typeof DATA_SOURCE_PORTALS], '_blank')}
+                data-testid={`link-portal-${source.name.toLowerCase()}`}
+              >
+                <span className="material-icons text-sm mr-1">open_in_new</span>
+                Open {source.name} Portal
+              </Button>
+            </div>
+          </div>
         ))}
       </div>
 

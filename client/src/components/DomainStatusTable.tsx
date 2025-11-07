@@ -83,6 +83,35 @@ export default function DomainStatusTable({ data, onViewDetails }: DomainStatusT
               </TableCell>
             </TableRow>
           ))}
+          <TableRow className="bg-muted/50 font-semibold">
+            <TableCell>Total</TableCell>
+            <TableCell className="text-center">{data.reduce((sum, row) => sum + row.planned, 0)}</TableCell>
+            <TableCell className="text-center">
+              <Badge variant="secondary">{data.reduce((sum, row) => sum + row.completed, 0)}</Badge>
+            </TableCell>
+            <TableCell className="text-center">{data.reduce((sum, row) => sum + row.completedAugust, 0)}</TableCell>
+            <TableCell className="text-center">
+              {data.reduce((sum, row) => sum + row.ongoing, 0) > 0 ? (
+                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                  {data.reduce((sum, row) => sum + row.ongoing, 0)}
+                </Badge>
+              ) : (
+                <span className="text-muted-foreground">{data.reduce((sum, row) => sum + row.ongoing, 0)}</span>
+              )}
+            </TableCell>
+            <TableCell className="text-center">{data.reduce((sum, row) => sum + row.sharedWithNodal, 0)}</TableCell>
+            <TableCell className="text-center">
+              <span className="text-green-600 font-medium">{data.reduce((sum, row) => sum + row.improved, 0)}</span>
+            </TableCell>
+            <TableCell className="text-center">
+              {data.reduce((sum, row) => sum + row.statusUnknown, 0) > 0 ? (
+                <span className="text-orange-600">{data.reduce((sum, row) => sum + row.statusUnknown, 0)}</span>
+              ) : (
+                <span className="text-muted-foreground">{data.reduce((sum, row) => sum + row.statusUnknown, 0)}</span>
+              )}
+            </TableCell>
+            <TableCell></TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     </div>
