@@ -1,0 +1,209 @@
+AI-Powered Health Campaign Management Portal
+Document purpose
+This document provides a full system architecture diagram (textual/ASCII), module-wise workflow, data model outlines, API surface, AI/ML pipeline design, UI flows, security & deployment considerations, MVP scope, and a phased roadmap to implement the portal described in the problem statement.
+________________________________________
+1. High-level summary
+The Portal centralizes disparate health systems (HMIS, UPKSK, UDSP, NCD, FPLMIS, MANTRA, etc.), performs automated analysis to identify campaign opportunities (Push/Pull/Follow-up), helps design campaigns, assigns & manages calling operations, analyzes responses, auto-generates reports, disseminates outcomes, and triggers follow-ups — all powered by AI modules (anomaly detection, forecasting, clustering, LLM summarization).
+________________________________________
+2. ASCII System Architecture Diagram
+                               +-----------------------------+
+                               |  External Health Systems    |
+                               | (HMIS, NCD, UDSP, MANTRA,  |
+                               |  FPLMIS, UPKSK, CSVs, APIs) |
+                               +-------------+---------------+
+                                             |
+            (1) Ingest / ETL                 |  Secure API / SFTP / DB
+                                             |
+                            +----------------v-----------------+
+                            |        Data Integration Layer     |
+                            |  - Connectors, Ingest ETL jobs    |
+                            |  - Schema mapping & harmonization |
+                            +----------------+------------------+
+                                             |
+                                             |  Cleaned, Harmonized Data
+                                             v
+    +----------------------+    +------------+-------------+    +---------------------+
+    |  Storage Layer       |<-->|  ML / AI Processing Layer |<-->|  Metadata & Catalog  |
+    |  - Data Lake (S3)    |    |  - Anomaly Detection      |    |  - Data Dictionary   |
+    |  - Data Warehouse    |    |  - Forecasting           |    |  - Lineage tracking  |
+    +----------------------+    |  - Clustering/Root cause |    +---------------------+
+                                |  - LLM summarization      |
+                                +------------+-------------+
+                                             |
+                    Processed insights / campaign suggestions
+                                             v
+    +--------------------------------+   +---------------------------------+
+    |  Application Layer (Portal)    |   |  Campaign Execution Services    |
+    |  - Frontend: React / Tailwind  |   |  - Call Assignment Engine       |
+    |  - Backend: FastAPI / Django   |   |  - Call / SMS / WhatsApp API    |
+    |  - Auth & RBAC                 |   |  - CCE Console + Scripts        |
+    +----------------+---------------+   +---------------+-----------------+
+                     |                                     |
+      Reports, Dashboards |                                     |  Call results / responses
+                     v                                     v
+    +----------------+-------------------------------+-----------------------------+
+    |  Visualization & Reporting (Dashboards/Exports) | Notification & Communication |
+    |  - Dashboards (Plotly/Superset/PowerBI)        |  - Email/SMS/WhatsApp/Push    |
+    |  - Automated PDF/Word reports (LLM-driven)     |  - Program Nodal distribution |
+    +------------------------------------------------+-----------------------------+
+                                             |
+                                             v
+                                 +-----------------------------+
+                                 |  Monitoring & Audit Logs     |
+                                 |  - Model drift, usage logs   |
+                                 |  - Security & Audit trail    |
+                                 +-----------------------------+
+________________________________________
+3. Module-wise Workflow (detailed)
+Module A: Data Integration
+•	Responsibilities: Pull/harmonize data from HMIS, UPKSK, UDSP, NCD, FPLMIS, MANTRA, CSV, Excel uploads, and manual inputs.
+•	Subcomponents:
+o	Connectors (REST, SOAP, SFTP, DB connectors)
+o	ETL Orchestration (Airflow / Prefect)
+o	Schema mapping engine (field mapping + transformation rules)
+o	Data quality checks (completeness, ranges, duplicates)
+•	Outputs: Harmonized tables and time-series ready for ML.
+Module B: Analytics & AI Engine
+•	Responsibilities: Create evidence-based insights for campaign identification and design.
+•	Subcomponents:
+o	Anomaly Detection (statistical + ML): flags sudden drops/increases in indicators.
+o	Trend & Forecasting (ARIMA, Prophet, or ML regressors): short-term forecasts for indicators.
+o	Clustering & Root-cause (unsupervised): cluster facilities/districts by multi-dimensional risk features.
+o	Causal / Correlational analysis: cross-validate suspected drivers (supply stockouts vs. utilization drop).
+o	LLM / NLG for summary: auto-generate problem statement, suggested interventions, and executive summary.
+•	Outputs: Ranked campaign suggestions (with confidence scores) and suggested call questions.
+Module C: Campaign Management
+•	Responsibilities: Create, edit, approve, schedule, and track campaigns.
+•	Features:
+o	Campaign templates (Push/Pull/Follow-up)
+o	Auto-suggestions (from AI Engine) with explainability snippets
+o	Stakeholder approval workflow (Analyst → Program Manager → State Nodal)
+o	Assign geographies, facility lists, and CCE teams
+o	Versioning & audit trail
+Module D: CCE & Call Execution
+•	Responsibilities: Assign calls, present CCE with smart scripts, collect responses.
+•	Features:
+o	CCE dashboard with daily call lists
+o	Dynamic scripts generated from campaign (NLP-tuned question wording)
+o	Call logging (duration, result codes, notes), upload of attachments (photos, documents)
+o	IVR / outbound call integration (Asterisk / Twilio / local provider)
+•	Data feed: Real-time responses flow back into AI Engine for immediate analysis.
+Module E: Campaign Analysis & Reporting
+•	Responsibilities: Analyze call responses and combine with source data to produce actionable reports.
+•	Features:
+o	NLP classification of verbatim responses (categorize root causes)
+o	Sentiment/urgency tagging for issues
+o	Auto-generated structured report (LLM) + executive summary and recommended actions
+o	Visualizations (before-after comparisons, maps, facility-level gap heatmaps)
+Module F: Dissemination & Follow-up
+•	Responsibilities: Share reports, track action items, schedule follow-ups.
+•	Features:
+o	Multi-channel dissemination (email, SMS, in-portal notifications)
+o	Action-tracking board for nodal officers
+o	Trigger rules for follow-up campaigns based on KPIs / elapsed time / lack of action
+Module G: Monitoring & Governance
+•	Responsibilities: Security, audit, model monitoring, data privacy, and performance monitoring.
+•	Features:
+o	RBAC & SSO integration
+o	Audit logs and change history
+o	Model drift alerts & retraining pipelines
+o	Data retention & anonymization tools
+________________________________________
+4. Data Model (simplified)
+•	Entities:
+o	facility (id, name, district, state, lat, lon, type)
+o	indicator (id, name, unit, source)
+o	timeseries (facility_id, indicator_id, date, value)
+o	campaign (id, title, type, created_by, start_date, end_date, status)
+o	call (id, campaign_id, facility_id, cce_id, timestamp, outcome, notes)
+o	response (call_id, question_id, answer_text, structured_answer)
+o	report (campaign_id, created_at, pdf_url, summary_text)
+o	action_item (id, report_id, assigned_to, due_date, status, notes)
+________________________________________
+5. API surface (sample endpoints)
+•	POST /api/ingest/upload — upload CSV/Excel
+•	POST /api/connectors/register — register external data source
+•	GET /api/campaigns/suggest — returns AI-suggested campaigns (filters: period, state)
+•	POST /api/campaigns — create campaign
+•	GET /api/campaigns/{id} — fetch campaign details
+•	POST /api/campaigns/{id}/assign — assign CCEs & regions
+•	POST /api/campaigns/{id}/calls — bulk upload call outcomes
+•	GET /api/campaigns/{id}/report — generate or fetch report
+•	POST /api/feedback — submit follow-up findings
+________________________________________
+6. AI / ML Design Details
+•	Feature engineering: rolling averages, YoY/YoM changes, seasonality flags, stockout flags, workforce availability, facility accessibility.
+•	Models:
+o	Anomaly detection: Isolation Forest / Robust Z-score + rule-based thresholds.
+o	Forecasting: Prophet / LightGBM for cross-sectional forecasting with holidays & seasonality.
+o	Clustering: K-Means / HDBSCAN for facility segmentation.
+o	NLP: transformer-based classification for call text; LLM (GPT-*) for narrative generation.
+•	Explainability: SHAP for tabular model explanations; per-campaign explanation card showing top drivers.
+•	Training / Retraining: Scheduled retrain monthly or when drift detected.
+________________________________________
+7. UX / UI Flows (module-level)
+1.	Analyst home: Suggested campaigns list (AI ranked) → Click to open recommendation card → Accept / Modify / Reject.
+2.	Campaign builder: Template selection → Auto-fill questions → Assign nodes & CCEs → Submit for approval.
+3.	CCE Console: Daily call queue → Script + quick answer widgets → Attach media → Mark call complete.
+4.	Manager dashboard: Live KPIs, call completion % by district, open action items.
+5.	Nodal Officer view: High-level summary, recommended actions, download report button.
+________________________________________
+8. Security, Privacy & Compliance
+•	Authentication: OAuth2 / SAML for government SSO. 2FA for sensitive roles.
+•	Authorization: Role-Based Access Control (Analyst, CCE, Manager, Nodal Officer).
+•	Data Privacy: PII minimization, field-level encryption for phone numbers, secure keys via KMS.
+•	Audit & Logging: Immutable logs for campaign approvals, edits, and report dissemination.
+•	Hosting: Government-approved cloud (NIC / GovCloud) or on-premises as per policy.
+________________________________________
+9. Deployment & Infra
+•	Containers: Docker images for services.
+•	Orchestration: Kubernetes for scale and HA.
+•	CI/CD: GitHub Actions / GitLabCI for pipelines.
+•	Storage: S3-compatible Data Lake; Postgres for transactional data; ElasticSearch for search & analytics.
+•	Monitoring: Prometheus + Grafana; Datadog for logs & alerts.
+________________________________________
+10. MVP scope (90-day plan)
+Goal: Deliver an operational portal that can run one full campaign end-to-end.
+Must-have features: 1. Data ingestion for 3 primary sources (HMIS, NCD, manual upload). 2. Basic anomaly detection and AI-suggested campaigns. 3. Campaign creation & approval workflow. 4. CCE console for call execution and response capture. 5. Auto-generated PDF report (template) using LLM summarization. 6. RBAC and basic audit logging.
+Stretch features: - IVR/telephony integration, geospatial maps, advanced forecasting.
+________________________________________
+11. Acceptance Criteria & KPIs
+•	Operational: Portal ingests nightly feeds from 3 sources successfully (>= 95% success)
+•	Performance: Campaign creation to first call < 24 hours (MVP: < 72 hours)
+•	Quality: Automated campaign suggestions have precision >= 70% (measured via analyst feedback)
+•	Impact: Increase evidence-based campaign rate by 60% and reduce manual collation time by 80%
+________________________________________
+12. Example module sequence (textual sequence diagram)
+1.	ETL job pulls HMIS → writes to Data Lake
+2.	AI Engine runs anomaly detection → Suggests campaign
+3.	Analyst reviews suggestion → clicks “Create Campaign”
+4.	System auto-generates questions → Campaign submitted for approval
+5.	Approved campaign assigned → CCE receives call queue
+6.	CCE completes calls → Responses saved
+7.	NLP classifies responses → Report auto-generated
+8.	Report shared → Actions assigned → Follow-up triggered on schedule
+________________________________________
+13. Operational Considerations
+•	Data access governance: secure legal & MoU sign-offs for each data source.
+•	Training: Onboard analysts and CCEs with role-driven training modules.
+•	Maintenance: Dedicated SRE & Data Science team for model ops and data correctness.
+________________________________________
+14. Roadmap (6–12 months)
+•	Months 0–2: Discovery, data access agreements, prototype connectors
+•	Months 3–5: Build MVP (ingestion, AI suggestions, campaign flow, CCE console, reporting)
+•	Months 6–9: Add forecasting, IVR integration, multi-lingual support, expanded connectors
+•	Months 10–12: Scale across states, improve model accuracy, advanced optimization for resource allocation
+________________________________________
+15. Appendices
+A. Sample Calling Script Template
+•	Greeting
+•	Purpose: Brief about the campaign
+•	Q1: Structured question 1
+•	Q2: Structured question 2
+•	Observation: Free text
+•	Closure & thank you
+B. Suggested Tech Vendors & Tools (examples)
+•	Telephony: Twilio / Asterisk / Local provider
+•	ML orchestration: Airflow / Prefect
+•	LLM: OpenAI / Azure OpenAI / Local Llama3 (private)
+•	Visualization: Superset / Plotly / PowerBI

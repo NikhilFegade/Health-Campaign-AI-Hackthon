@@ -1,0 +1,31 @@
+	Objective is to build a Campaign Management Portal which can have few AI features							Summary status of analysis conducted by Data Analyst under HOPE								
+	Features							#	Domain	Planned	Completed	Completed in August-25	Ongoing	Shared with program nodal	Improved	Status not known*
+1	Login ID & Password	4 level- Admin, Data Analyst, CCE/Call Operator/KF, JD/SPO 			Scope: 5-6 Steps, Requirements to be fixed,  			1	Maternal Health	24	24	1	0	18	20	4
+2	6 Modules (Admin)							2	Child Health	3	3	0	0	3	1	2
+2.1	Dashboard	"8 Cards- Total Campaigns Planned, Total Campaigns Completed, Total Campaigns Active, Total Campaigns Completed This Month, Total Calls Planned, Total Calls completed, Total completed campaigns where improvement observed, 
+Table- Domain wise (8) Status of campaigns, Bar- Campaign Types (Push, Pull, Followup), Pie Showing Data Source (HMIS, NCD, RCH, FPLMIS)
+Few Shortcuts links (Create campaign, active calls, view analytics, access reports)"	Interactive 8-domain campaign summary table showing Planned, Completed, Completed in August-25, Ongoing, Shared with program nodal, Improved, and Status not known columns for Maternal Health, Child Health, Family Planning, Communicable/Non Communicable disease, Routine Immunization, Hospital services, Data Quality, and National Program					3	Family Planning	18	18	1	0	16	14	4
+2.2	Data Integration	HMIS/NCD, Manual (CSV, Excel)	AI Suggestions/recommendation Tab--> AI-powered campaign suggestion system using OpenAI for identifying campaign opportunities based on data analysis and trends---> Create this as a Campaign--> Edit--> AI Based Campaign Creation		Data integration interface for uploading CSV/Excel files from HMIS, UPKSK, UDSP, NCD, FPLMIS, MANTRA systems			4	Communicable / Non Communicable disease	19	18	2	1	14	10	8
+2.3	Campaigns	Filters- Status (All/Active/Completed/Draft/Planning), Domain (8), Types (Push/ Pull/ Follow-Up), Data Analyst Name (All, Joy, Pradeep, Rachna)	Campaign creation and management interface with templates for Push/Pull/Follow-up campaign types					5	Routine Immunization	3	3	0	0	2	1	2
+	•Campaign Requisition & Identification	New Campaign Creation (Manual)- Status (All/Active/Completed/Draft/Planning), Domain, Types (Push/ Pull/ Follow-Up), Data Analysts Name/Campaign Owner, Data Sources (HMIS/NCD etc), Geography (Districts Name), Target Nodal Officers (CMO/MoIC/CMS/CS), Data Timeperiod (From to To) and progress metrics, Excel, Problem 	"Campaign detail pages showing status, domain, timeline, assigned team, and progress metrics
+Basic anomaly detection visualization highlighting data drops or spikes in health indicators"					6	Hospital services	36	34	2	2	23	13	21
+	•Campaign Design	Prepare a suggested campaign questions script	Admin/Data Analyst will approve to move it to preparation for execution					7	Data Quality	1	1	0	0	1	1	0
+								8	National Program	1	1	0	0	1	0	1
+	•Preparation of Campaign Execution	CCE Assign...no of calls							Total	105	102	6	3	78	60	42
+	•Campaign Execution & Calling															
+	•Campaign Analysis															
+	•Campaign Reporting															
+	•Report sharing to concerned officials for actions	AI-generated campaign insights and recommendations with explanatory cards														
+	•Follow-ups for Improvement Assessment	Campaign approval workflow system for Analyst → Program Manager → State Nodal approval chain														
+		Simple reporting dashboard with campaign performance charts and domain-wise breakdowns														
+		Search and filter functionality across all campaigns by domain, status, date range														
+		Professional healthcare-themed UI with clean data visualization using charts and graphs														
+																
+																
+																
+																
+																
+																
+																
+																
+																

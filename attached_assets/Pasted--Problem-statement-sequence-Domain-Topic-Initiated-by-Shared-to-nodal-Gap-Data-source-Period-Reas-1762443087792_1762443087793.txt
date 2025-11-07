@@ -1,0 +1,785 @@
+#	Problem statement sequence	Domain	Topic	Initiated by	Shared to nodal	Gap	Data source (Period)	Reasons identified	Status after follow-up calls	Further action to be taken	Lead Data Analyst	Status of analysis	Time Period	Current Status	Remark
+1	1	Maternal Health	Pattern of institutional delivery and reasons for poor reporting on delivery (Apr-Jul 2023)	Self	No	Out of 970 CHC, 199 CHCs, did not report any delivery during Apr-Jul 2023	HMIS, April-July, 2023	1. Facilities conducted deliveries, however not updated on HMIS (N=114)	114 CHCs have uploaded delivery data on HMIS after calls from HOPE executives	1. Five CHCs were not mapped on HMIS, however, they were conducting deliveries. These need to be mapped on HMIS.	1. Data Analyst1 (A4198923)- It was 1st used case, excel based calling was done.	Complete	HMIS- (Jun'2024 To Sep'2024)	Out of 942 CHC, 64 CHCs, did not report any delivery during Jun-Sept 2024	"Out of 64 CHC's , 6 CHC's are newly identified
+(With reference of previous analysis)."
+								2. Inactive facilities (No services provided, N=35)		2. MOICs of around 50 CHCs were not aware about HOPE platform and therefore, did not respond to call appropriately. A letter may be issued to MOICs for formally aware about HOPE. These CHCs are still not reporting deliveries.	Akhilesh (A7438397)				
+								3. Facilities not responded properly (Not answered/ busy in meeting, N=50)		3. Data from all CHCs was reanalysed for Nov-23 to Jan-24, showing that 95 CHCs aren't conducting deliveries. Out of these, 12 have reporting issues.					
+2		Maternal Health	Identification of severely anaemic PW during ANC at PHC and SC	Self/ UPTSU	Yes	More than 90% of facilities (PHC and SC) across 159 blocks did not identify any severe anaemic PW in FY 2022-23	HMIS, Apr 2022- Mar 2023	1. Non-reporting/ Irregular reporting of severe anaemia in HMIS by facilities while they identify severe anaemic PWs (N=48)	1.Reporting of severe anaemia by SC/PHC improved in 38 blocks where reporting was an issue. More than 90% facilities from these blocks started reporting severely anaemic PW in HMIS after follow-up calls	1. A letter to 54 MOICs where reporting did not improve despite follow-up.	Durgesh (A7527190)	Complete	HMIS- (FY 2023-24)	More than 90% of facilities (PHC and SC) across 198 blocks did not identify any severe anaemic PW in FY 2023-24	Out of 198 blocks, 88 blocks are newly identified (With reference of previous analysis).
+								2. Lack of knowledge/skill for severe anaemia identification among ANMs in some blocks (N=9)		2. Often the district/facility-in-charge are not taking the calls from HOPE centre seriously/considering a genuine call. Hence a letter to be issued to CMOs about HOPE and their further communication to facilities					
+								3. Nearby heigher facility (N=6)							
+								4. Facilities not responded properly (Not answered/ busy in meeting, N=96)							
+3		Data Quality	Improving lower facility-level data reporting after revisions in HMIS	Self/ UPTSU	yes	In 23 districts, less than 90% of the facilities have uploaded data on the HMIS portal in each of the months between for April and August 2023	HMIS, April-August, 2023	1. Unavailability of HMIS formats in Hindi at all the level	Data uploading on HMIS improved in all the 23 districts. More than 90% facilities started uploading data in HMIS	No further action needed.	Excel based calling	Complete	24-Oct		
+								2. Lack of understanding among facility staff for new data elements		At present, of those facilities registered in HMIS, 98% are uploading the data					
+4		Hospital services	Distribution and reasons for inactive PHCs	Director PHC	Yes	44 PHC’s are inactive in 20 districts as on Aug-2023	HMIS, August, 2023	1.  Status was not updated (N=19)	19 PHC's have updated the status as "Active" as on 15th Sep-2023	 25 PHC were under construction and in the process of getting activated. Further follow-up letter was send	Ved (A5035748)	Complete	UPKSK (07th Nov "2024)	26 PHCs out of 4450 are Inactive	6 PHCs are newly added and status is inactive
+								2.  Under construction/handover pending (N=25)							
+5		Communicable / Non Communicable disease	Elisa testing for dengue	GM(National Program) and SSO	Yes	32 districts have conducted ELISA tests less than state average during May-October 2023 when dengue cases were on rise	UDSP, May-October, 2023	1. Delayed/No data uploading (N=19)	31 Districts have uploaded pending data on UDSP portal after calling till 11-11-2023	Request sent to GM (NP) to discuss with Bhadohi CMO to understand and solve the issue raised by HOPE data analyst. The GM has discussed with CMO and issue resolved.	Prarthana (A8509351)	Complete	UDSP- (12 April '2024 to 20 Sept '2024)	"34 Districts have conducted ELISA tests less than state average during 12 Apr-20 Sept2024
+Avg=35 (Against Total Sample Tested)
+Avg=17 (Against per 100000 Population )"	20 district are same old data
+								2. HR unavailability (N=4)							
+								3. Machine unavailable (N=1)							
+								4. Less patient (N=2)							
+								5. Not responded properly (N=6)							
+6		Communicable / Non Communicable disease	Typhoid testing at districts	GM(National Program) and SSO	Yes	27 districts had low sample tested	UDSP, May 2023-January, 2024	1. Test Conducted but not update on UDSP portal (N=5)	26 districts started uploading data on UDSP portal.	Further call to be made to CMO/DSO of Shamli district for not performing/ updating test cases on UDSP portal.	Prarthana (A8509351)	Complete	UDSP- (15 Jan '2024 to 30 Sept '2024)		9 District are same as old data
+								2. HR Unavailability (N=1)							
+								3. Less typhoid Cases (N=2)							
+								4. Facilities not responded properly ( Not answered/ busy in meeting, N=19)							
+7		Family planning	Family planning services at PHCs	Self/ UPTSU	Yes	Out of 4204, 379 PHCs are not providing FP services (temporary method)	HMIS, January-December, 2023	1. Reporting Issue in PHC's (108 PHC)	327 PHC's started providing services/ reporting on HMIS portal after calls from HOPE executives	"Need to further analyse:
+1. Antra dropout
+2. Relationship between availability of MO and administration of antra 1st dose at PHC’s"	Pratibha (A6321527)	Complete	HMIS- (Sep '2024 -August'2025)	Out of 3746 ,120 PHCs not providing FP Services (temporary method)	69 PHCs not mapped in HMIS
+								2. PHCs not functional/ Semi Functional/Newly added (183 PHC)							
+								3. HR Unavailability (36 PHC)							
+								4. PHCs merged in CHCs (3 PHC)							
+								5. Nearby Higher Facilities (3 PHC)							
+								6. MOICs not responded properly (Not answered/ busy in meeting) CNR (46 PHC)							
+8		Hospital services	Availability and service provisioning of USG at CHCs	Self/ UPTSU	No	43 CHC's not providing USG (in-house) services	HMIS, April, December, 2023 & CARE data from UPKSK for Availability of USG machine	1. Reporting issue (6 CHC)	178 CHC's have started providing services/ reporting on HMIS portal and 17 CHC's have started coupon system after calls from HOPE executives	Need to ensure availability of functional USG machine for starting In-house USG services at 7 CHC's	Ved (A5035748)	Complete	"HMIS- (Jan ""2024 to Sept '2024,
+UPKSK- (07th Nov,2024)"	"467 CHCs out of 942 CHCs are not providing USG services neither Inhouse nor Outsource. Bifurcation are as follows:-
+
+1) 24 CHCs are having USG machine
+2) 443 CHCs are not having USG machine"	15 CHC are newly identified and not providing USG Services
+								2. HR not available (21 CHC)							
+								3. Machine not available/functional (7 CHC)							
+								4. Both HR and machine not available/not functional (8 CHC)							
+								5. Nearby Higher Facility (1 CHC)							
+						760 CHC's not providing USG (outsourced) services		1. Reporting Issue (655 CHC)							
+								2. Inactive CHCs/Newly Added CHCs (5 CHC)							
+								3. HR not available (6 CHC)							
+								4. Coupon System not implemented (94 CHC)							
+9		Maternal Health	Functionality of FRU-CHC	Self/ UPTSU	Yes	"Out of 324 FRU-CHC's, 57 are non-functional
+1. 8 CHC-FRU's are having both HR but not functional"	HMIS, April2023-February, 2024	1. Data on Ehrms is not updated (4 CHC)	Out of 57 non-functional CHC-FRU, 5 CHC-FRU's are now functional after calls from HOPE executives	A letter to be issue to 5 CHC's where reporting did not improve despite follow-up	Shubhanshu (A4989737)	Complete	HMIS- (Oct' 2024- Aug' 2025)	Out of 330 FRU-CHC's, 27 CHC FRU's are non-functional:	Out of 27 non-functional CHC FRUs, 5 are newly identified (with reference of previous analysis)
+								2. HR available but facilities are not functional (No C- Section deliveries were performed, 1 CHC)						Out of 27 non-functional CHC FRUs, no CHC FRU's are having both HR.	2 CHC FRU is newly identified as non-functional identified (with reference of previous analysis)
+								3. Facilities are functional (C-section deliveries are performed) but data not reporting on HMIS Portal (3 CHC)							
+						2. 32 CHC-FRU's are not having both HR		1. HR not available (25)						Out of 27 non-functional CHC FRUs, 14 are not having both HR.	Out of 14 non-functional CHC-FRU's, 2 is newly non-functional identified (with reference of previous analysis)
+								2. HR available but facilities are not functional (No C- Section deliveries were performed, 4 CHC)							
+								3. Nearby higher facilities available (1 CHC)							
+								4. Facilities are functional (C-section deliveries are performed) but data not reporting on HMIS Portal (2 CHC)							
+						3. 17 CHC-FRU's are having only 1 HR but not functional		1. HR not available, data on Ehrms is not updated (6 CHC)						Out of 27 non-functional CHC FRUs, 13 CHC-FRU's are having only 1 HR either anesthetist or gynecologist and not functional	Out of 13 non-functional CHC-FRU's, 3 is newly non-functional identified(with reference of previous analysis)
+								2. HR not available , data on Ehrms is updated and C-section deliveries are referred in nearby higher facilities (7 CHC)							
+								3. HR available but facilities are not functional (No C- Section deliveries were performed, 2 CHC)							
+								4. Facilities are functional (C-section deliveries are performed) but data not reporting on HMIS Portal (2 CHC)							
+10		Maternal Health	Corticosteroid administration against preterm birth	Self/ UPTSU	No	102 CHC's are having 30+ pre-term birth but corticosteroid was not given	HMIS, April2023-February, 2024	Understanding issues (lack of knowledge about concerned HMIS data element)-76 CHC's	33 CHC’s have started reporting on HMIS	"1. Need to plan training on concerned HMIS data element in 45 blocks
+2. Follow ups on 5 blocks for reporting and 4 blocks for not responded properly"	Akhilesh (A7438397)	Complete	HMIS- (Oct'2024 to Aug'2025)	82 CHC's are having 30+ pre-term birth but corticosteroid was not given	"Out of 83 CHC's , 51 CHC's are newly identified
+(With reference of previous analysis)."
+								Reporting issues -9 CHC's							
+								Reporting staff not available -13 CHC's							
+								Not responded properly (Not answered/ busy in meeting) -4 CHC's							
+11		Family planning		Self/ UPTSU	yes	111 PHC and 23 CHC's in 107 blocks are conducting deliveries but not providing PPIUCD insertion	HMIS, April2023-February, 2024	Reporting issues (providing PPIUCD but not reported in HMIS) -75	26 facilities in 25 blocks reported PPIUCD cases in April data. These were the missing reporting of previous month	"1. Tracking of 69 facilities which have conducted the services, however not reported on HMIS to ensure reporting from May 2024 onwards.
+2. Training of providers to start the services at 31 facilities through program nodal.
+3. Need to analyse PPIUCD uptake at high load delivery points"	Pratibha (A6321527)	Complete	HMIS- (Oct' 2024- Aug' 2025)	Out of 1,907 facilities (882 CHCs and 1,025 PHCs), 154 facilities (10 CHCs and 144 PHCs) across 117 blocks are conducting more than 3 deliveries in a month but are not providing PPIUCD insertion services	92 facilities ( 19 CHCs & 69 PHCs)not mapped in HMIS
+								Not providing PPIUCD services (Training/ HR issues) -48							
+								Not responded properly (Not answered/ busy in meeting) -11							
+12		Maternal Health	Pattern of Inconsistent FRU-CHC in UP	Self/ UPTSU	Yes	Out of 151 inconsistent CHC FRUs, 38 CHC FRUs are having both HR (Anesthetist & Gynecologist)	HMIS, April2023-February, 2024	HR (Anesthetist and Gynecologist) not available and data not updated on e-HRMS Portal -13	18 CHCs (out of 38 facilities) found to be performing C-section (>=5) in the month of Mar/ Apr 2024 based on HMIS data	"Need to track consistency in next 6 months for 18 CHCs
+Follow up required for:
+1. Update HR information on eHrms portal (5 CHC)
+2. Other issues (4 CHC)
+3. Not functional FRU CHC's (<5 C-Section) in the month of Apr-24"	Shubhanshu (A4989737)	Complete	HMIS- (Oct' 2024- Aug' 2025)	"Out of 330 CHC FRUs, 180 inconsistent (facilities are performing C-section deliveries as per guidelines in <=5 months out of 11 months) CHC FRUs are identified.
+
+Out of 180 inconsistent CHC FRUs, 38 CHC FRUs are having both HR (Anesthetist & Gynecologist)"	"Out of 180 inconsistent CHC FRUs, 79 are newly identified (with reference of previous analysis)
+
+Out of 38 Inconsistent CHC FRUs, 12 are newly identified (with reference of previous analysis"
+								C-Section performed in nearby higher facility -7							
+								HR (Anesthetist and Gynecologist) available on call, if required -7							
+								Others (Shortage of space/ lack of awareness/ lack of infrastructure/ lack of practical training/ not responded properly/ Dr. was on leave) -11							
+13		Communicable / Non Communicable disease	Coverage of hypertension screening across 108 aspirational blocks (April 2023 to March2024)	GM(National Program) and SSO	Yes	36 Block having >= 50% subcenters reported screening zero for Hypertension	NCD portal, April 2023 to March2024	CHO not posted on every subcenters -25	Not tracked	"1. A letter will be issued from PS sir regarding ANM training and login credentials related issues so that on time screening and data entry on NCD portal can be done properly.
+2. NCD guidelines for E-Kwach use will be shared shortly to instruct ANM for screening if CHO is not available."	Prarthana (A8509351)	Complete			
+								Id not provided CHOs/ANM -6							
+								Mapping Issue of subcentres in NCD portal -2							
+								Call not received/Not proper response -3							
+14		Hospital services	Coverage of registration and counselling services of adolescents at DH-AFHC clinics under RKSK	Self/ UPTSU	No	"1. 32 DH-AFHC out of 108 have not provided Counselling to all registered Adolescents
+2. 39 DH-AFHC out of 108 have not registered any Adolescents"	HMIS, April 2023 to March 2024	Reporting Issue (DH for councelling -22, DH for registration -4)	Not tracked	"1. Letter with guidelines of AFHC clinics should be shared with all CMS
+2. Options of Virtual Counselling should be made available"	Ved (A5035748)	Complete	HMIS- (Oct '2023 to Sept '2024)	"1. 27 DH-AFHC out of 108 have not provided Counselling to all registered Adolescents
+2. 32 DH-AFHC out of 108 have not registered any Adolescents"	"1. 9 DH are newly added- DH-AFHC where not all registered Adolescents received counselling
+
+2. 1 DH is newly added- DH-AFHC not registered any Adolescents for Counselling"
+								Counsellor not available (DH for councelling -9, DH for registration -11)							
+								Not responded properly (DH for councelling -1)							
+								AFHC not available (DH for registration -24)							
+15		Hospital services	Seeking information about the list of proposed Gram Panchayats for the establishment of Sub-centers sanctioned in FY2023-24	Director MCH	Yes	"1. 28 Districts not provided any information about Gram Panchayat list for establishment of sub-centers (Letter as well as soft-copy)
+2. 34 Districts not provided any information about Gram Panchayat list for establishment. Of sub-centers. (soft-copy)"	17th May 2024	Not required	"1. 8 district Provided soft and hard copy
+2. 25 district Provided soft copy"	Letter from DGFW will be send to reaming CMO’s seeking data as soon as possible	Akhilesh (A7438397)	Complete			
+16		Child Health	Functionality of NBSUs	Self/ UPTSU	Yes	Out of 420 designated NBSU's, 113 NBSU are inactive	FBNC, April-December, 2023	Facility is functional - 26	8 facilities are now functional and 6 facilities are started reporting on FBNC portal, as on 15 may-24	Need to further analyse the comparison of SNCU’s Bed Occupancy Rate from FBNC Portal and CCTV Observation	Durgesh (A7527190)	Complete			
+						101 Inactive NBSUs where doctors data is not available		Facility is not functional -63							
+								Call not connected/received/no proper response received - 12							
+						12 Inactive NBSUs where doctors data was available		Facility is functional -5							
+								Facility is not functional -3							
+								Call not connected/received/no proper response received -4							
+17		Maternal Health	Analyzing factors for Non-functional CHC-FRU (<5) despite adequate HR (Anesthetist and Gynecologist)	GM MH	Yes	125 CHC-FRUs are not functional (<5 C-Section) despite availability of HR -April	HMIS (Apr-24)	Less C-Section performed as HR (Anesthetist or Gynecologist) was not available due to leave - 25	Not tracked	GM sir planned one-to-one review on zoom meeting with all the CMO, ACMO and MOICs for giving immediate instructions on the basis of report	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C section performed as data reporting time period was only for 20 days in April month - 23							
+								Data reporting issue on HMIS Portal in April month - 14							
+								Less C section performed due to irregularity of HR in CHC - 11							
+								Less C section performed due to unavailability of HR (Anesthetist or Gynecologist)/Staff/ASHA worker - 11							
+								HR (Anesthetist and Gynecologist) unavailable on call, if required - 9							
+								Less C Section performed as District hospital is nearby and people prefer to go there - 7							
+								Not responded (CNR/Switched off) - 7							
+								Less C section performed due to infrastructure and equipment issue - 6							
+								HR (Anesthetist or Gynecologist) showing no interest in performing C-section - 5							
+								Less C sections performed (due to C section started recently/due to an incident)) - 2							
+								Less C section performed as CHC was converted in FRU in April month - 1							
+								Less C section performed as gynecologist dr. is male - 1							
+								Less C section performed as Gynecologist dr. was on training - 1							
+								Less C section performed due to intervention of private hospital - 1							
+								Non FRU CHC - 1							
+18		Hospital services	Seeking information about the rented building and signed MOU for establishment of new sub centers at gram panchayat level	Director MCH	Yes	524 blocks did not provide information about the rented buildings and signed MoU for the establishment of SCs at Gram Panchayat Level	Data received from district Govt. Officials (letters)	Not required	"Block provided information - 454
+Call not received/Call not connected/Number switched off/Not responded properly -70"	AD MCH, director MCH and GM CP personaly called CMO's of all the remaining blocks to get the information	Ved (A5035748)	Complete			
+19		Family planning	Analysis for PPIUCD Uptake at High load delivery points (May-2024)	GM FP	Yes	98 Facilities out of 288 high load (≥ 100) delivery points across CHCs & PHCs with PPIUCD uptake rates surpassing 70% (N=48), dropping below 10% (N=26), and instances of PPIUCD uptake without delivery (N=24) in May’24	HMIS - May'24	"PPIUCD uptake falling bellow 10%
+• MOs of 3 facilities have informed that there is lack of Commodities/Staff nurse is on maternity leave
+• MOs of 22 facilities have informed that their data was incorrectly fed into the HMIS Portal.
+• 1 Facility MO not received call.
+PPIUCD uptake rates exceeding 70%
+• MOs of 25 facilities informed that they have trained staff and regular counseling sessions.
+• 23 facilities have informed that their data was incorrectly fed into the HMIS Portal
+PPIUCD uptake while no deliveries
+• 19 facilities have informed that their data was incorrectly fed into the HMIS Portal.
+• there was no response from the 5 facilities due to no. not available/wrong number."	Not tracked	GM family planning has focused all the facilities who had changed the data of PPIUCD intake after calling from HOPE	Pratibha (A6321527)	Complete	HMIS- (Aug '2025)	120 Facilities out of 643 high load (≥ 100) delivery points across CHCs & PHCs with PPIUCD uptake rates surpassing 70% (N=81), dropping below 10% (N=39), and instances of PPIUCD uptake without delivery (N=09) in Aug’25	92 facilities ( 19 CHCs & 69 PHCs)not mapped in HMIS
+20		Child Health	Comparison of SNCU’s Bed Occupancy Rate from FBNC Portal and CCTV Observation	GM CH	Yes	"• 4 SNCUs were found overloaded (More than 10 days, Bed Vacant=0) on CCTV monitoring
+• 2 patients were admitted on single bed at 7 SNCUs found in CCTV monitoring
+• 10 Facilities (9 NBSU & 1 SNCU) are not being monitored
+• 7 Facilities have camera orientation issue"	"FBNC portal: April 2023 to March2024
+CCTV CRM: 25May2024 to 11June2024"	Not required	Not tracked	"1. Orienting cameras of facilities where <6 beds were visible in such a way that >6 beds get visible. (7 Identified facilities)
+2. Installing cameras in DCH and SH where NBSUs or SNCUs are available"	Durgesh (A7527190)	Complete			
+21		Maternal Health	Analyzing factors for Non-functional FRUs (<5 and >=1) despite adequate HR (Anesthetist and Gynecologist)- May '2024	GM MH	Yes	• 105 non-functional FRU (>=1 & <5 C-section) out 421 FRU have been identified despite adequate HR (Anesthetist & Gynecologist) during May 2024	HMIS (May-24)	HR (Anesthetist and Gynecologist) available on call, if required - 5	Not tracked	GM sir has planned one-to-one review on zoom meeting with all the CMO, ACMO and MOICs for giving immediate instructions on the basis of report	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								HR (Anesthetist or Gynecologist) showing no interest in performing C-section - 1							
+								Less C-section has been performed as C section cases are not coming after an incident happened - 2							
+								Less C-section performed as gynecologist dr. is male and denied to do C section cases, also ask for money from patients - 1							
+								Less C-section performed as gynecologist dr. is male and preferred for female dr. - 2							
+								Less C-section performed as gynecologist dr. was on training - 2							
+								Less C-section performed due to ASHA worker takes people to other hospitals - 3							
+								Less C-section performed due to HR (Anesthetist or Gynecologist) not trained/lack of confidence - 6							
+								Less C section performed due to unavailability of HR (Anesthetist or Gynecologist)/Staff/ASHA worker - 17							
+								Less C section performed due to irregularity of HR in CHC - 15							
+								Less C Section performed as HR (Anesthetist or Gynecologist) busy in other duty (i.e. election duty/attending medico legal cases 376/Kayakalp assessment) -3							
+								Less C-Section performed as HR (Anesthetist or Gynecologist)/Staff was not available due to leave - 22							
+								Less C section performed as C section deliveries cases are less in CHC - 5							
+								Less C section performed as C section started recently and patients are less due to heat wave - 1							
+								Less C Section performed as District hospital/Private Hospital is nearby and people prefer to go there - 3							
+								Less C section performed due to construction work was in under process in May month - 2							
+								Less C section performed due to infrastructure and equipment issue - 3							
+								Less C-Section performed as FRU not able to handle serious health cases (i.e. 2nd or 3rd C section/ventilator related cases etc.) - 2							
+								Less C section performed as CHC was converted in FRU in April month - 1							
+								Data reporting issue on HMIS Portal in May month - 1							
+								Not responded (CNR/Switched off) - 8							
+22		Family planning	Relationship between availability of MO and administration of antra 1st dose at PHC’s	GM FP	Yes	106 PHCs out of 2488 PHCs are not providing first dose of Antara but subsequent doses were provided.	"• HMIS: Dec-2023 to June-2024
+• UPKSK: 10-July-2024"	Data reporting issue (Manav sampda/HMIS portal) -15	Not tracked	Analysis was shared with GM-Family Planning for further action.	Akhilesh (A7438397)	Complete	HMIS- (Sept'2024 to March'2025)	"
+262 PHCs out of 3747 PHCs are not providing first dose of Antara but subsequent doses were provided."	Out of 262 PHC's , 224 PHC's are newly identified (With reference of previous analysis).
+								Fully/partially HR available (MO/ Staff nurse)- 45							
+								Lack of knowledge/training about updation of antara doses -35							
+								Lack of counseling -3							
+								Lack of infrastructure/newly constructed PHC -3							
+								Not responded (Call not received/switched off/other) -5						12 PHCs out of 3747 PHCs are providing only first dose of Antara in absence of MO and subsequent doses are not given	"Out of 12 PHC's , 10 PHC's are newly identified
+(With reference of previous analysis)."
+						31 PHCs out of 2488 PHCs are providing only first dose of Antara in absence of MO.		Data reporting issue (Manav sampda/HMIS portal) -17							
+								Antara Dose administered in Arogya Camp -4							
+								Lack of training (staff nurse/operator) -3							
+								On call doctor available -6							
+								Call not received -1							
+23		Communicable / Non Communicable disease	Coverage of HIV screening for pregnant women	Self/ UPTSU	yes	"• 59 blocks having less than 70% HIV screening
+• 2 blocks having 0 HIV screening for PW"	UP- Health Dashboard (HMIS): Dec-2023 to May-2024	Lack of HIV kit and buffers (chemicals used in HIV tests) -34	Not tracked	Summary of call responses is shared to GM-Communicable Diseases and GM-Maternal Health for further action	Prarthana (A8509351)	Complete	UP Health Dashboard (HMIS)- (April '2023-Sept '2024)	11 blocks having less than 70% HIV screening for PW	7 Blcoks are same in last 61 Blocks
+								Reporting issue -16							
+								Unavailability of HR (ANM/lab technician) -3							
+								Call not received/not responded properly -8							
+24		Family planning	Analysis of Service provisioning of PAIUCD (Post Abortion Intra Uterine Contraceptive Device) against MTP (Medical Termination of Pregnancy) services at CHCs during January to June’2024	GM FP	yes	Facilities with low PAIUCD services. (N=19)	"• HMIS: Jan-2024 to June-2024
+• UPKSK: 10-July-2024"	Prefer another contraceptive -13	Not tracked	Analysis was shared with GM-FP for further action	Pratibha (A6321527)	Complete	"HMIS- (Jan '2025 Jun-2025)
+UPKSK- (17-07-25)"	"Status of PAIUCD at CHCs (conducting 4 or more abortions in a month)
+No. of CHCs conducting MTPs 110
+No. of CHCs with low PAIUCD services. (N=23)
+No. of CHCs with high PAIUCD services. (N=3)"	21 CHCs not mapped in HMIS
+								Lack of MTP trained doctor/new joining -2							
+								Data reporting issue in HMIS portal -4							
+						Facilities with high PAIUCD services. (N=1)		Cases are being referred from other PHCs -1							
+25		Maternal Health	Analyzing factors for Non-functional FRUs (<5) despite adequate HR (Anesthetist and Gynecologist)- June'2024	GM MH	yes	• 136 non-functional FRU’s (including 0 and <5 C-section) out of 421 FRU have been identified despite adequate HR (Anesthetist & Gynecologist) during June 2024	HMIS: May-2024 and June-2024	Human Resource related issues -66	Not tracked	GM-MH planned one-to-one review on zoom meeting with all the CMO, ACMO and MOICs for giving immediate instructions based on report	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Behavioural issues -31							
+								Infrastructure related issues -9							
+								Lack of training -3							
+								Payment related issues -1							
+								Nearby higher facility -4							
+								Data Reporting -2							
+								No Response -20							
+26	14	Hospital services	X-ray services at CHC and DH	Self/ UPTSU	yes	• 43 facilities (2 DH + 41 CHC) have been identified for not providing X-Ray services despite having functional X-Ray machine and X-Ray technician.	"• HMIS: April-2023 to June-2024
+• UPKSK: 04-July-2024"	Machine not installed/machine not functional -10	1 CHC started providing services	Analysis has been shared with Joint Director-CHC for further action	Ved (A5035748)	Complete	"HMIS- (March 2025 to May '2025),
+UPKSK- (08th July '2025)"	33 facilities (1 DH + 32 CHC) have been identified for not providing X-Ray services despite having functional X-Ray machine and X-Ray technician.	Newly Added Facilities- 29 CHCs
+								X-Ray services newly started/machine installed recently -10	4 CHC started providing services						
+								Lack of technician/untrained technician -7							
+								Reporting issue -7	2 CHC's started reporting						
+								Call not received -7							
+								DH: No X-Ray cases reported -1	Started reported						
+								DH: Referred to other facility -1							
+27		Maternal Health	Facilities (SC, PHC, CHC & DH) reported zero data on HMIS portal for PW and PNC beneficiaries receiving free diet, medicine, and diagnostics under JSSK while having deliveries	GM MH	yes	• 620 blocks with rural facilities reported 0 data under JSSK while having deliveries	HMIS (Apr-23 to Mar-24)	Lack of Awareness on HMIS and JSSK data noted but orientation provided on JSSK indicators - 327	1628 Facilities {PHC (386), SC (1147), CHC (94), DH (1)} out of 4253 rural facilities have started filling data	Analysis has been shared with GM MH for further action	Shubhanshu (A4989737)	Complete	HMIS- (April' 2024- Sept' 2024)	"Total No. of Delivery points- 5479
+
+1) No. of Facilities are not providing medicine services under JSSK programme- 1983
+(PHC- 504, SC- 1409, CHC- 57, SH- 11, MC- 2)"	Out of 1983 facilities, 250 facilities are newly identified which is reported zero data of free medicine services under JSSK Programme.
+								Work overload/ Lack of HR (Computer Operator/BPM/Staff) -13							
+								Infrastructure issue (No delivery point as building damaged/Road damaged/Building revanuation/newly upgraded CHC) & Internet Issue -6						"
+2) No. of Facilities are not providing diet services under JSSK programme- 3902
+(PHC- 939, SC- 2854, CHC- 88, SH- 19, MC- 2)"	Out of 3902 facilities, 374 facilities are newly identified which is reported zero data of free diet services under JSSK Programme.
+								Data updation done at nearby higher facility -4							
+								MOIC contested the accuracy of data -20							
+								Data review mechanism is ineffective -19							
+								Not responded properly (Call not received/No. Busy/Not reachable/No. unavailable etc.) -301							
+						• 139 urban facilities reported 0 data under JSSK while having deliveries		Lack of Awareness on HMIS and JSSK data noted but orientation provided on JSSK indicators - 47	42 Facilities {CHC (1), PHC (38), DH (3)} out of 139 urban facilities have started filling data.						
+								Work overload/Lack of HR (Computer Operator/Staff) -17						"3) No. of Facilities are not providing diagnostics services under JSSK programme- 2334
+(PHC- 564, SC- 1676, CHC- 76, SH- 15, DH- 1, MC- 2)"	Out of 2334 facilities, 278 facilities are newly identified which is reported zero data of free diagnostics services under JSSK Programme.
+								MOIC contested the accuracy of data -11							
+								Not responded properly (Call not received/No. Busy/Not reachable/No. unavailable etc.) -64							
+28		RI	Adminstration of Vitamin k1 (birth dose)	Self/ UPTSU	No	28 CHCs out of 943 CHCs not providing Vitamin K birth dose	HMIS data (April 2023 to March 2024)	Lack of awareness about updation of Vit K on HMIS Portal -6	Not tracked	Further follow up analysis will be planned in October-24, to analyse the 6-month data of FY 2024-25	Akhilesh (A7438397)	Complete	HMIS- (April'2024 to March'2025)	12 CHCs out of 972 CHCs not providing Vitamin K birth dose	"Out of 12 CHC's , 5 CHC's are newly identified
+(With reference of previous analysis)."
+								Unavailability of cold chain -4							
+								Due to work overload / Shortage of HR (MO/Staff/Operator) -3							
+								Lack of Vaccine (Vit K) -5							
+								Responsibility not assigned -5							
+								Data Updated from nearby facility -1							
+								MOIC contested the accuracy of data -1							
+								Not responded (CNR/Switched off/other) -3							
+						37 CHCs out of 943 CHCs providing (>=1&<50) Vitamin K birth dose against live birth	HMIS data (April 2023 to March 2024)	Lack of awareness about updation of Vit K on HMIS Portal -11						13 CHCs out of 972 CHCs providing (>=1&<50) Vitamin K birth dose against live birth	"Out of 13 CHC's , 10 CHC's are newly identified
+(With reference of previous analysis)."
+								Due to work overload / Shortage of HR (MO/Staff/Operator) -3							
+								Unavailability of cold chain -1							
+								Responsibility not assigned -2							
+								Lack of Vaccine (Vit K) -6							
+								MOIC contested the accuracy of data -3							
+								Data review mechanism is ineffective -7							
+								Not responded (CNR/Switched off/other) -4						Mantra Dashboard data not available	
+						8 CHCs out of 943 CHCs providing (>=1&<50) Vitamin K birth dose against live birth on HMIS & Mantra	HMIS & Mantra data (April 2023 to March 2024)	Lack of awareness about updation of Vit K on HMIS Portal (BPM/MOIC newly appointed) -2							
+								Due to work overload / Shortage of HR (MO/Staff/Operator) -3							
+								Lack of Vaccine (Vit K) -1							
+								Data review mechanism is ineffective -2							
+29		Maternal Health	Analyzing factors for Non-functional FRUs (<5) despite adequate HR (Anesthetist and Gynecologist)- May'2024 to July'2024	GM MH	yes	• 91 non-functional FRU’s (including 0 and <5 C-section) out of 421 FRU have been identified despite adequate HR (Anesthetist & Gynecologist) during July 2024	HMIS (Jul-2024)	HR-Less C section performed due to unavailability of HR (Anesthetist or Gynecologist)/Surgeon/Staff/ASHA worker) -26	Not tracked	Analysis was shared with GM-MH for further actions	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								HR- Less C Section performed as HR (Anesthetist or Gynecologist)/Surgeon/ Staff) was not available due to leave -12							
+								HR -Less C section performed due to irregularity of HR (Anesthetist or Gynecologist) in CHC -5							
+								HR-Less C section performed as Gynecologist dr was on training -2							
+								Behavioural-Less C section performed as C section deliveries cases are less but commited to perform C-section as per guideline -4							
+								Behavioural-HR (Anesthetist or Gynecologist) showing no interest in performing C section -3							
+								Behavioural-Less C Section performed as HR (Anesthetist or Gynecologist) busy in VIP duty/emergency duty/sterilization camp -3							
+								Behavioural-Less C section performed as Gynecologist dr. is male and patients preferred for female dr -2							
+								Behavioural-Less C section has been performed as cases are not coming after an incident happened -2							
+								Behavioural-Less C section performed due to ASHA worker/Staff takes people to other hospitals -3							
+								Infrastructure-Less C section performed due to infrastructure/equipment/electricity/road issue -7							
+								Infrastructure-Less C section performed as CHC was created in FRU March month -1							
+								Training-Less C section performed due to HR (Anesthetist or Gynecologist) not trained/lack of confidence -1							
+								Nearby higher facility-Less C section performed as CHC referred the cases in District/Private Hospital -2							
+								Nearby higher facility-Less C Section performed at CHC as deliveries performed in MCH wing -1							
+								Data Reporting-Data reporting issue on HMIS portal in July month -6							
+								No Response-Not properly responded (CNR/Switched off) -10							
+30		Family planning	Family Planning Services (temporary methods) at PHCs - Follow up campaign	Self/ UPTSU	yes	"138 PHCs out of 379 PHCs (which have not provided Family Planning services temporary methods) or not reported during Jan’23 to Dec’23 are still found either not reporting or not providing Family Planning services during Aug’23 to Jul’24
+--> 19 PHCs still have no HR & not providing any FP services to be called in next campaign
+--> 90- Facilities ensured to improve services/update the data.
+--> 21- Call not received/incorrect information.
+--> 8- Facilities not providing FP services while having availability of HR"	HMIS data (Aug’23 to Jul’24)	90 facilities:-Lack of awareness -28	Not tracked	Analysis was shared with GM-FP for further actions	Pratibha (A6321527)	Complete	HMIS- (Sep '2024 -August'2025)	Out of 3746 ,120 PHCs not providing FP Services (temporary method)	69 PHCs not mapped in HMIS
+								90 facilities:-Data Review mechanism is not stablished -18							
+								90 facilities:-Regular HR Unavailability -34							
+								90 facilities:-Facility started providing services recently -2							
+								90 facilities:-Lack of Commodities/ No Beneficiaries visiting facility -4							
+								90 facilities:-Call not received -4							
+								21 facilities:-Lack of awareness -8							
+								21 facilities:-Data Review mechanism is not stablished -5							
+								21 facilities:-Non Functional -2							
+								21 facilities:-Lack of Commodities -5							
+								21 facilities:-PHC merged in CHC -1							
+								8 facilities:-Lack of awareness -6							
+								8 facilities:-Call not received -2							
+31		Communicable / Non Communicable disease	Status of screening for hypertension and diabetes of 108 aspirational blocks	GM(National Program) and SSO	yes	39 blocks having <=7% reporting of hypertension and diabetes screening against total population (age 30+)	NCD portal (April 2024- August 2024)	Lack of CHO -3	Not tracked	Analysis has been shared with Joint Director-NCD (Non-Communicable Disease) for further action.	Prarthana (A8509351)	Complete	NCD Portal (April '2024- Sept '2024)	30 blocks having <=7% reporting of hypertension and diabetes screening against total population (age 30+)	9 Blocks are same as last data
+								Already updating data on E-Kawach -18							
+								Reporting Issue -8							
+								CHO was on strike -4							
+								Call not received/Not proper response -6							
+32		Family planning	Availability of commodities and gaps in stock on FPLMIS Portal at District Hospitals (Female and Combined Hospital)	GM FP	yes	9 DWH/DCH identified out of 89 having low commodity stock (≤ 5 commodities)	"• FPLMIS 14 Sep’2024
+• UPKSK 14 Sep’2024"	Data Review mechanism is not established /Lack of awareness -6	Not tracked	Analysis has been shared with General Manager-FP (Family Planning) for further action.	Pratibha (A6321527)	Complete	FPLMIS Current stock(31-09-25)	14 DH & SH (Female & combined) identified out of 84 Facilities having <=5 commodities	
+								Indent has been placed -1							
+								All services are not available due to unavailability of HR (Gynecologist) -1							
+								CMS identified facility type as DMH instead of DCH -1							
+33	30	Family planning	Availability of commodities and gaps in stock on FPLMIS Portal at District Warehouse (DWH)	GM FP	yes	18 DWH identified out of 75 DWH having < 9 commodities	"• FPLMIS 14 Sep’2024
+• UPKSK 14 Sep’2024"	Availability of all commodities & data updated on FPLMIS portal -1	Not tracked	Analysis has been shared with General Manager-FP (Family Planning) for further action.	Pratibha (A6321527)	Complete	FPLMIS Current stock(31-09-25)	14 DWH identified out of 75 DWH having < 9 commodities	
+								Indent place but stock not received -7							
+								Indents placed only on demand of sub-store -3							
+								No need for Tubal Rings due to lack of Laparoscopic Surgeons -7							
+34		Child Health	Diagnosis and treatment of Diarrhea among children (0-5 years) across blocks in UP	Self/ UPTSU	Yes (GM-CH)	• 126 blocks were identified where no diarrhea cases were reported.	"• HMIS: April-2024 to August-2024
+• UPKSK: 23-September-2024"	Lack of HR -6	Not tracked	Analysis has been shared with GM Child Health for further necessary action	Durgesh (A7527190)	Complete	HMIS- (May '2024 to Sept '2024)	101 blocks are identified where no diarrhea cases are reported.	Out of 101 blocks, 7 are newly identified (With reference of previous analysis)
+								Lack of awareness about HMIS data element related to diarrhea -32							
+								Negligence of Staff -29							
+								No diarrhoea cases were reported -20							
+								Call not received/Improper response received -39							
+						• 24 blocks were identified where treatment was less than number of cases.		Lack of awareness about HMIS data element related to diarrhea -4						28 blocks are identified where treatment was less than number of cases.	Out of 28 blocks, 7 are newly identified (With reference of previous analysis)
+								Contested the accuracy of data -5							
+								Call not received/Improper response received -15							
+35		Maternal Health	Analyzing factors for Non-functional FRU (including 0 and <5 C-section) despite adequate HR (Anesthetist and Gynecologist) for Aug '2024 data with follow up of May '2024 to July '2024 data.	GM MH	Yes	• 81 non-functional FRU’s (including 0 and <5 C-section) out of 421 FRU have been identified.	• HMIS: May-2024 to Aug-2024	Less C-sections performed due to unavailability, leave, irregularity of HR (Anesthetist, Gynecologist/Surgeon, OT technician) or HR was on training -47	Not tracked	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR disinterest or busy in other duties, patient preference for female doctors -8							
+								Less C-sections performed due to infrastructure/equipment/ electricity related issues -5							
+								Less C-sections performed due to cases being referred to District or Private Hospitals and patients prefer to go in higher facilities -7							
+								Data reporting issue on HMIS portal in Aug month -2							
+								Not properly responded (CNR/Switched off) -12							
+36		Family planning	Availability of family planning commodities & gaps in stock on FPLMIS Portal at CHCs	GM FP	Yes	• 87 CHCs out of 871 CHCs were identified with <=5 commodities based on the current stock data on FPLMIS Portal	"• FPLMIS: 08 October 2024
+• UPKSK: 08 October 2024"	Indent placed but stock not received - 18	Not tracked	Analysis has been shared with General Manager- FP (Family Planning) for further actions	Akhilesh (A7438397)	Complete	FPLMIS Current stock (31-08-2025)	"• 68 CHCs out of 975 CHCs were identified with <=5 commodities based on the current stock data on FPLMIS Portal
+
+• 52 out of 975 CHCs are not mapped with UPKSK."	Out of 68 CHCs, 52 are newly identified (with reference of previous analysis) May' 2025.
+								Due to unavailability of HR (PHARMACIST) - 4							
+								Data review mechanism is ineffective / Lack of awareness - 49							
+								Call not received / Not responded properly - 16							
+37		Family planning	Non-functional DH & SH (Female & combined Hospitals) listed on FPLMIS Portal	GM FP	Yes	• 12 DH/SH identified as Non-functional on FPLMIS Portal as of report downloaded on October 1, 2024	"• FPLMIS portal :- 1 April 2024- 30 September 2024
+• UPKSK:- 11 October 2024"	ID Password Issue - 8	Not tracked	Analysis has been shared with General Manager- FP (Family Planning) for further actions	Pratibha (A6321527)	Complete	FPLMIS- (Sep' 2025)	• 2 DH/SH identified as Non-functional on FPLMIS Portal as of report downloaded on September 1, 2025	
+								Not providing any FP services - 1							
+								Stock available for all required services - 2							
+								Converted to Medical College - 1							
+38		Communicable / Non Communicable disease	Status of CBAC (Community Based Assessment Checklist) Forms Submitted by ASHAs for the 30+ Population (July to September 2024)	Joint Director-NCD	Yes	• 116 blocks were identified where only 50% of ASHA were filling CBAC forms	• e-Kavach: July 2024- September 2024	CBAC is filled by ASHA only where CHO-were posted.	Not tracked	Analysis has been shared with Joint Director-NCD (Non-Communicable Disease) for further action	Prarthana (A8509351)	Complete	• e-Kavach: July 2024- December 2024		
+								Challenges faced by ASHAs in filling CBAC forms: Lack of mobile phones, network issues, technical difficulties, and training gaps							
+								Training not provided to ASHAs on e-Kawach portal							
+								Reporting issue							
+								e-Kavach mobile application installation issue in ASHAs mobile							
+								Other (Data updation on progress/low literacy or older age ASHA workers)							
+								Not properly responded (CNR/Switched off/ in meetings)							
+39		Hospital services	OPD - Service Delivery in CHCs and PHCs	Self/ UPTSU	Yes	• 189 facilities (4 CHCs + 185 PHCs) have provided OPD services less than average (770 for CHC and 687 for PHC) per Medical Officer (MO).	"• HMIS: - April 2024 - July 2024
+• UPKSK: - August 2024"	Lack of HR - 73	Not tracked	Analysis has been shared with Director PHC for further action	Ved (A5035748)	Complete	"HMIS - Aug 2024 to Nov 2024
+UPKSK - 16th Jan 2025"	"1. 115 facilities (1 CHC + 114 PHCs) have been identified for providing OPD below average per MO.
+2. 20 facilities (1 CHC + 19 PHCs) have been identified for not providing OPD despite having MO"	"1. 41 PHCs are newly identified for providing OPD below average per MO.
+2. 9 PHCs are newly identified for not providing OPD services despite having MO."
+								Located in a remote location - 22							
+								Nearby higher facilities - 10							
+								MOIC is committed to updating data on the HMIS - 44							
+								OPD services provided through Jan Arogya Mandir - 4							
+								MO attached with another facility - 4							
+								Call not received/Not responded properly/Number not found - 32							
+						• 32 facilities (3 CHCs + 29 PHCs) have not provided OPD services despite having Medical Officer (MO).		MOIC is committed to updating data on the HMIS - 15							
+								Unavailability of HR - 7							
+								The building is dilapidated - 2							
+								Building under construction - 1							
+								Call not received/Not responded properly/Number not found - 7							
+40		Hospital services	Diagnostic Services (Lab Tests) at non-FRU CHCs	Self/ UPTSU	Yes	• 45 non-FRU CHCs have not provided Lab Tests	• HMIS: - April 2024 - September 2024	MOIC committed to update lab test data on HMIS - 9	Not tracked	Analysis has been shared with JD CHC for further action	Ved (A5035748)	Complete	"HMIS - Jun 2024 to Nov 2024
+UPKSK - 16th Jan 2025"	36 non-FRU CHCs have been identified for not providing any Lab Tests	1 non-FRU CHC is newly identified for not providing any Lab Tests
+								Unavailability of Data Entry Operator - 1							
+								Unavailability of Lab Technician - 10							
+								Non-Functional (Under Construction)/ Space constraint - 6							
+								Only OPD services are available - 2							
+								LT undergoing training/ recently joined - 3							
+								Call not received/Number not found/ not cooperative - 14							
+41		Maternal Health	Analyzing factors for Non-functional FRUs (<5) for Oct '2024 despite adequate HR (Anesthetist and Gynecologist) in line with previous responses received in the month of May-Aug '2024	GM MH	Yes	• 65 non-functional FRU’s (<5 C-section) out of 421 FRU have been identified	"• HMIS: 21st September- 20th October-2024
+• UPKSK: 7th November 2024"	HR Issue: Fewer C-sections were performed, potentially due to the unavailability, leave, or irregular attendance of critical human resources (e.g., anesthetists, gynecologists, surgeons, OT technicians), or because the personnel were engaged in training. - 37	Not tracked	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Behavior Issue: Fewer C-sections were performed due to a combination of factors, including low case volume, hesitancy to perform multiple procedures on the same patient, lack of interest among healthcare staff or their engagement in other duties, and patients' preference for female doctors. - 12							
+								Less C-sections performed due to infrastructure/equipment related issues. - 5							
+								Less C-sections performed due higher facility is nearby and patients prefer to go there. - 5							
+								Data reporting issue on HMIS portal in Oct month. - 1							
+								Not properly responded (CNR/Switched off) - 5							
+42		Family planning	Non-functional CHCs listed on FPLMIS Portal (neither indented nor issued any commodity during Apr’24 to Oct’24)	GM FP	Yes	• 56 CHC identified Non-functional on FPLMIS Portal	"• FPLMIS Portal: - 1 April - 31 October 2024 (report downloaded on 02 November 2024)
+• UPKSK: - 2 November 2024"	FPLMIS portal related issues (logging credentials/ portal not responding) - 20	Not tracked	Analysis has been shared with General Manager- FP (Family Planning) for further action.	Pratibha (A6321527)	Complete	FPLMIS(1 Sep' 2025)	• 32 CHCs identified as Non-functional on FPLMIS Portal as of report downloaded on December 1, 2024	
+								Lack of awareness (orientation provided on the process) - 14							
+								Pharmacist not available -3							
+								Not provided any FP services - 1							
+								Facility merged with other facility - 2							
+								Stock available for all required services - 7							
+								Not responded (CNR/Switched off/other) - 9							
+43		Maternal Health	Analyzing factors for Non-functional FRUs (<5) for Nov '2024 despite adequate HR (Anesthetist and Gynecologist) in line with previous responses received in the month of May-Oct '2024	GM MH	Yes	• 78 non-functional FRU’s (<5 C-section) out of 421 FRU have been identified	• HMIS: May-2024 to Nov-2024	"Less C-sections performed due to unavailability, leave, irregularity
+of HR (Anesthetist, Gynecologist/Surgeon, OT technician/Emoc trained doctor.) or HR was on training - 43"	Monthly Followups	"General Manager-MH (Maternal Health) planned one-to-one review on zoom
+meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report."	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								"Less C-sections performed due to low case volume, HR busy in Court case/sterilization camp, patient preference for female doctors, an incident happened, CHC referred the risky cases,
+ASHA/ANM takes people to SC/Pvt. Hospital, patients relatives are not cooperative - 15"							
+								Less C-sections performed due to infrastructure/equipment related issues - 4							
+								Less C-sections performed due to higher facility is nearby and patients prefer to go there - 1							
+								Data reporting issue on HMIS portal in Nov ‘2024 month - 6							
+								Not properly responded (CNR/Switched off) - 9							
+44		Maternal Health	Identification of PHCs where Blood transfusion during complicated deliveries and C-Section deliveries are either reporting or performed during April ‘2024 to Nov ‘2024	Director PHC	Yes	"• 3 PHC’s are identified with C-Section deliveries and
+• 20 PHC’s are identified with Blood transfusion during complicated deliveries either reporting or performed"	"• HMIS: Apr-2024 to Nov-2024
+•UPKSK: 19th Dec-24"	• Calling done by Director PHC to CMOs for 23 PHCs to understand the reason	2 PHC’s have improved the status of data (Blood transfusion during complicated deliveries) after giving instruction to CMO and one to one review with CMOs of 21 District.	Director PHC did one-to-one review on call with all the CMO and giving immediate instructions on the basis of report	Shubhanshu (A4989737)	Complete	Dec '2024 to Aug '2025	"1 PHC is identified with C-Section deliveries and
+Blood transfusion indicator is removed from HMIS"	
+45		Communicable / Non Communicable disease	Status of Screening for Hypertension and Diabetes of 108 Aspirational Block from April 2024 to November 2024	JD-NCD	Yes	"• 49 Block having less than 50% reporting Hypertension and Diabetes screening against
+age (30+) population"	"• NCD: Apr-2024 to Nov-2024
+• E-Kawach: Oct-2024 to Nov-2024"	Less screening performed due Lack of CHO’s -13	Monthly Followups	Shared report with JD-NCD for further action	Prarthana (A8509351)	Complete	"• NCD: Apr-2024 to Nov-2024
+• E-Kawach: Oct-2024 to Dec-2025"	46 Block having less than 50% reporting Hypertension and Diabetes screening against	"Montly tracking Analysis
+in December-46"
+								Lack of awareness - 3						age (30+) population	
+								Reporting Issue -11							
+								E-Kavach Portal Data Update Issue - 4							
+								Lack of training - 2							
+								Other (involvement in other campaigns) -4							
+								Not properly responded (CNR/Switched off) -12							
+46		Family planning	Non-functional facilities listed on FPLMIS Portal for PHC & UPHC	GM FP	Yes	• 638 PHCs out of 4504 PHCs not indent any commodities during April 2024 to October 2024	• FPLMIS: Apr-2024 to Oct-2024	Unavailability of HR(Pharmacist) - 18	Not tracked	Analysis was shared with GM-Family Planning for further action	Akhilesh (A7438397)	Complete	FPLMIS (1 September '2025)	"• 383 PHCs out of 3750 PHCs not indented any commodities during April 2025 to August 2025
+
+• 212 out of 3750 CHCs are not mapped with UPKSK."	Out of 383 PHCs, 131 are newly identified (with reference of previous analysis) September' 2025.
+								Lack of awareness about FPLMIS Portal - 339							
+								Data Review Mechanism -17							
+								Stock available for all required services -71							
+								Unavailability of ID and Password/Lack of training on FPLMIS portal/Due to technical or internet issue -114							
+								No Response -79							
+47		Hospital services	Examining service provisioning at CHCs and its association with NQAS certification	Self/ UPTSU	no	• 41 NQAS certified CHCs have been identified whose data for various health services (Major Operations, Minor Operations, X-Ray, Ultrasound and Total Deliveries) do not align with the indicators specified by the Principal Secretary (Health).	• HMIS: April 2024 - October 2024	CMO committed to update the data on the HMIS - 15	Not tracked		Ved (A5035748)	Complete			
+								No Surgeon available - 5							
+								No Surgeon and no Ultrasound machine are available - 4							
+								No Ultrasound machine available - 3							
+								No Surgeon, no Radiologist and no Technician are available - 1							
+								Inadequate Response/Call not received - 13							
+48		Hospital services	Seeking information regarding establishment of 5000 SC’s	GM-CP	Yes	• 69 districts have not updated information about the identified building and the procurement process for newly established 5000 SC’s from GOUP	• Data received from GM Community Process	Budget Issue - 1	Not tracked		Durgesh (A7527190)	Complete			
+								Lack of Knowledge of filling the form; Provided the contact information of Balram Tiwari SPMU - 1							
+								Form already filled - 2							
+								District is not listed in the letter - 3							
+								Link shared through WhatsApp : Committed to fill the form - 36							
+								Call not received/Switched off/Busy in meeting/Switched off - 26							
+49		Maternal Health	Analyzing factors for Non-functional FRUs (<5 C-Section for CHC & <10 C-Section for DH/SH) despite adequate HR (Anesthetist and Gynecologist) in line with previous responses received in the month of April-Nov '2024	GM MH	Yes	• 63 non-functional FRU’s (<5 C-Section for CHC & <10 C-Section for DH/SH) out of 421 FRU have been identified	• HMIS: Dec-2024	Less C-sections performed due to unavailability, leave, irregularity of HR (Anesthetist, Gynecologist/Surgeon, OT technician/staff) or HR was on training - 34	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR busy in sterilization camp, HR showing no interest in C-Section, patient preference for female doctors, HR not attending emergency cases, ASHA/ANM takes people to SC/Pvt. Hospital -12							
+								Less C-sections performed due to infrastructure/equipment related issues - 3							
+								Less C-section performed as patients preferred to go to District/Private Hospital - 2							
+								Data reporting issue on HMIS portal in Dec' 2024 month - 2							
+								Not responded properly (CNR/Switched off) - 10							
+50		Maternal Health	Full course coverage of IFA tablets among pregnant women in relation to ANC services at healthcare facilities	GM MH	Yes	• 47 facilities identified with no distribution/reporting of full course of IFA 180 tablets while having services of new ANC registration and 4 or more ANC checkups of Pregnant Women.	"• HMIS: Apr-24 to Dec-24
+• UPKSK: 15 January 2025"	Lack of HR (Computer Operator) - 2	Not tracked	Analysis was shared with General Manager-MH (Maternal Health) for further action.	Shubhanshu (A4989737)	Complete	HMIS (Dec '2024- Aug '2025)	• 31 facilities (CHC, PHC, DH, SH) identified with no distribution/reporting of full course of IFA 180 tablets while having services of new ANC registration and 4 or more ANC checkups of Pregnant Women.	Out of 31 facilities, 26 facilities are newly identified(with reference of previous analysis)
+								Lack of awareness about the data feeding of full course of IFA 180 tablet indicator on HMIS portal - 9							
+								Data review mechanism is ineffective (i.e. data not updated due to operator mistake/MOIC contested the accuracy of data/data not provided by pharmacist/ANC data wrongly updated) - 27							
+								Data updation issue due to internet - 1							
+								Data updation done at nearby facility - 2							
+								Not responded properly (CNR/Switched off) - 6							
+51		Hospital services	Availability and service provisioning of ultrasound services (Inhouse) at CHCs - follow up	Director-CHC	Yes	• 56 CHCs have been identified for not providing in-house Ultrasound services despite having functional Ultrasound machine.	"• HMIS: Dec-24
+• UPKSK: 05 February 2025"	Trained HR not available - 25	It’s a follow-up campaign	Analysis was shared with Director-CHC for further action	Durgesh (A7527190) & Ved (A5035748)	Complete	"• HMIS: Aug-25
+• UPKSK: 27 Sept 2025"	• 47 CHCs have been identified for not providing in-house Ultrasound services despite having functional Ultrasound machine.	Out of 47 CHC, 16 CHCs are newly identified (with reference of previous analysis)
+								Functional machine not available/installed - 14							
+								MOIC committed to update data on HMIS/ start services in next upcoming months - 12							
+								Both functional machine and trained HR not available - 4							
+								Not responded properly (CNR/Switched off) - 1							
+52		Hospital services	CHC not conducting Institutional Deliveries	Director-CHC	Yes	• 64 CHCs haven’t reported any institutional deliveries during October 2024 to December 2024	"• HMIS: Dec-24
+• UPKSK: 16 January 2025"	Deliveries are conducted (Committed to update the data/ Contested about the accuracy of data/ Cases reported from another CHC) -5/1/1	It's a follow-up campaign	Analysis was shared with Director CHC for further action	Durgesh (A7527190)	Complete	"HMIS (Jan'2025-March'2025
+
+UPKSK- 01 May 2025"	• 58 CHCs haven’t reported any institutional deliveries during January-2025 to March-2025	Out of 58 CHCs, 3 CHCs are newly identified (with reference of previous analysis)
+								Deliveries not conducted (CHC not functional / Infrastructure Issue/ HR Unavailability) - 13/42							
+								Not responded properly (CNR/Switched off) - 2							
+53		Hospital services	Functionality of CHC at night	Director-CHC	Yes	• 28 CHCs were identified where no health services (institutional deliveries, referrals, emergency services, inpatient headcount) at night were reported	"• HMIS: Apr-24 to Oct-24
+• UPKSK: 17 January 2025"	Health services provided at night (Unaware of HMIS indicator for reporting in night/ Committed to update the data) - 2/6	Not tracked	Analysis was shared with Director CHC for further action	Durgesh (A7527190)	Complete	"HMIS (Jan'2025-March-2025)
+
+UPKSK-24th April 2025"	• 10 CHCs were identified where no health services (institutional deliveries, referrals, emergency services, inpatient headcount) at night were reported	Out of 10 CHCs, 3 CHCs are newly identified (with reference of previous analysis)
+								Health services not provided at night (HR unavailability/ Located in remote area/ Infrastructure Issues/ CHC not functional) - 9/3/2/3							
+								Not responded properly (CNR/Switched off) - 3							
+54		Hospital services	Identification of CHCs with unavailability of either Staff nurse or lab technician (or both)	Director-CHC	Yes	• 145 CHCs across 60 districts were identified with unavailability of either Staff Nurse or Lab Technician (or both)	• UPKSK: 29 January 2025	Committed to post the staff and update the data on Manav Sampada portal - 41	Not tracked	Analysis was shared with Director CHC for further action	Durgesh (A7527190)	Complete	• UPKSK: 05 May 2025	• 129 CHCs across 53 districts were identified with unavailability of either Staff Nurse or Lab Technician (or both)	Out of 129 CHCs, 5 CHCs are newly identified (with reference of previous analysis)
+								Unavailability of extra staff - 3							
+								CHCs not functional - 2							
+								CHC under SIT investigation - 2							
+								Not properly responded (CNR/Switched off) - 12							
+55		Hospital services	Identification of CHCs with unavailability of Pharmacist	Director-CHC	Yes	• 82 CHCs across 38 districts were identified where pharmacists were not posted	• UPKSK: 01 February 2025	Pharmacist posted in CHCs but data not updated on Manav Sampada portal - 21	Not tracked	Analysis was shared with Director CHC for further action	Durgesh (A7527190)	Complete	• UPKSK: 19 September 2025	• 64 CHCs across 31 districts were identified where pharmacists were not posted	Out of 64 CHCs, 7 CHCs are newly identified (with referrence of previous analysis) and 2 CHCs are newly established
+								Committed to post and update the data on Manav Sampada - 9							
+								Lack of Pharmacist - 2							
+								CHC under SIT investigation - 1							
+								Not properly responded (CNR/Switched off) - 5							
+56		Communicable / Non Communicable disease	Status of the Medical Officers conducting examinations on the e-Kavach portal	JD-NCD	Yes	• 39 Districts have been identified where no Medical Officers are examining members on e-Kavach portal	• E - Kavach: 3 January 2025	Medical Officer’s Id not created/need letter/training required - 8	• Now in all 39 Districts Medical Officers are examining members and update on e-Kavach portal	Analysis was shared with JD-NCD for further action	Prarthana (A8509351)	Complete	• E - Kavach: 30 April 2025	• Now in all 75 Districts Medical Officers (Avg: 47%) are examining members and update on e-Kavach portal	
+								Reporting issue/lack of awareness/ensured to check and update data - 28							
+								Not properly responded (CNR/Switched off) - 3							
+57		Maternal Health	Identification of FRU's not performing C-Section at night (DH & CHC)	Self/ UPTSU	No	• 37 FRUs (21 DH and 16 CHC) are not performing any C-Section at night during last month	• HMIS: January 2025	Unavailability of HR (Anesthetist/Gynecologist/Lab Technician) at night : 9 CHC & 7 DH	Not tracked		Akhilesh (A7438397)	Complete			
+								Data reporting issue on HMIS portal in January 2025: 1 CHC and 2 DH							
+								Upgraded in Medical college: 3 DH							
+								Not responded properly (CNR/Switched off): 11 CHC & 4 DH							
+58	1,2,3	Hospital services	Summary for Exception Report of CHCs (January 2025)	Director-CHC	Yes	• 595 CHCs across 75 districts have been identified not providing adequate health services as per UPKSK exception report	"• UPKSK: 23 January 2025
+• HMIS: December 2024"	Health service status of identified CHCs shared with CMOs: 65	Monthly followups	Summary report was shared with director CHC for further actions	Durgesh (A7527190)	Complete			
+								Not responded properly (CNR/Switched off): 10							
+59		Hospital services	Functionality of Digital X-Ray Machines in CHCs	Director-CHC	Yes	• 55 CHCs out of 174 CHCs have been identified for not providing inhouse X-Ray services where Digital X-Ray Machine was provided in 2023	"• HMIS: 21 December 2024 - 20 February 2025
+• UPKSK: 6 March 2025"	Committed to update the data : 18	Not tracked	Summary report was shared with director CHC for further action	Durgesh (A7527190)	Complete			
+								X-Ray services recently started: 4							
+								Lack of X-Ray technician: 6							
+								Machine not installed and Lack of HR: 6							
+								Machine not functional: 4							
+								Machine transferred to another Facility: 1							
+								Construction work under process: 1							
+								X-ray services not started yet: 2							
+								Not responded properly (CNR/Switched off): 13							
+60		Hospital services	Status of staff posted and health services provided in newly established CHCs (2022-2024)	Director-CHC	Yes	• 37 CHCs have been identified that were established during 2022-2024	"• HMIS: 21 December 2024 - 20 January 2025
+• UPKSK: 17 February 2025"	MOIC confirms data accuracy: 7	Not tracked	Summary report was shared with director CHC for further actions	Durgesh (A7527190)	Complete			
+								Committed to update the data on HMIS and Manav Sampada: 15							
+								Not responded properly (CNR/Switched off): 15							
+61		Communicable / Non Communicable disease	Screening for Hypertension and Diabetes in 108 Aspirational Block (April 2024- January 2025)	JD-NCD	Yes	• 42 blocks having less than 50% screening of Hypertension and Diabetes from April 2024- January 2025 on e-Kavach portal	• e-Kavach and NCD: 1 April 2024 - 31 January 2025	Lack of CHO: 11	Monthly Followups	Analysis was shared with JD-NCD for further action	Prarthana (A8509351)	Complete	"• NCD: Apr-2024 to Nov-2024
+• E-Kawach: Oct-2024 to March-2025"	07 Block having less than 50% reporting Hypertension and Diabetes screening against age (30+) population	"Montly tracking Analysis
+in December-46
+January-42
+February-20
+March-7"
+								Lack of Equipments: 2							
+								Lack of Equipments and CHO: 4							
+								Portal/Internet Issue: 6							
+								Involvement in other campaign: 2							
+								Reporting Issue: 1							
+								Committed to update data and achieve target soon: 8							
+								Other: 2							
+								Not responded properly (CNR/Switched off): 6							
+62		Communicable / Non Communicable disease	Status of Screening for Hypertension and Diabetes in Uttar Pradesh( 1 July 2024 - 23 February 2025)	JD-NCD	Yes	• Bottom 100 blocks were identified with poor performance (Less than 15%) in hypertension and diabetes screening below than target for the 30+ age group	• e-Kavach: 1 July 2024 - 23 February 2025	e-Kavach Portal issue (need technical support for data updation): 14	Monthly Followups	Analysis was shared with JD-NCD and one-to-one review to all the CMO	Prarthana (A8509351)	Complete	• e-Kavach: 1 July 2024 - 23 April 2025	• Bottom 100 blocks are now performed more than 15% in hypertension and diabetes screening 'for the 30+ age group	
+								Camps are organized, and awareness is promoted: 8							
+								e-Kavach credential was not provided: 1							
+								Lack of CHO: 4							
+								Ensure to check and update data: 4							
+								Lack of equipments:3							
+								Lack of training:3							
+								Other (Busy in other Campaign/MOIC newly appointed/Urban Block): 9							
+								Call not received/Not proper response: 55							
+63		Communicable / Non Communicable disease	Status of blocks still updating screening data on NCD instead of e-Kavach	JD-NCD	Yes	• 29 blocks were identified reporting data on NCD instead of e-Kavach	• NCD: 1 January 2025 - 31 January 2025	Committed to update on e-Kavach portal: 7	Not tracked	Analysis was shared with JD-NCD for further action	Prarthana (A8509351)	Complete	• NCD: 1 April 2025 - 30 April 2025	• 12 blocks were identified reporting data on NCD instead of e-Kavach	2 Blocks are same as old data
+								Unaware of data updates on e-Kavach portal: 4							
+								e-Kavach portal issue: 1							
+								Call not received/Not proper response: 15							
+64		Maternal Health	Analyzing factors for Non-functional FRUs (<5 C-Section for CHC & <10 C-Section for DH/SH) despite adequate HR (Anesthetist and Gynecologist) in line with previous responses received during November 2024 & December 2024	GM-MH	Yes	• 50 non-functional FRU’s (<5 C-Section for CHC & <10 C-Section for DH/SH) out of 423 FRU have been identified	• HMIS: January 2025	Less C-sections performed due to unavailability, leave, irregularity of HR (Anesthetist, Gynecologist/Surgeon/Pediatrician, Emoc trained dr.) or HR was on training: 32	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR busy in Court evidence/sterilization camp/medico legal/Kumbh mela, Gynecologist not confident to perform 2nd or 3rd procedure due to very aged, referred risky cases in other hospitals, ASHA/ANM takes people to DH/Pvt. Hospitals : 10							
+								Less C-section performed as patients preferred to go to District/Private Hospital : 1							
+								Data reporting issue on HMIS portal in January 2025 month: 1							
+								Not responded properly (CNR/Switched off): 6							
+65	9	Hospital services	PHC's not Indenting drugs on DVDMS portal in last 3 months despite conducting OPD's	Director PHC	Yes	In 72 districts, 159 Blocks where 100% PHC’s not indenting drugs on DVDMS portal during 1 December 2024 – 28 February 2025 despite conducting OPD’s.	"• HMIS: December 2024- January 2025
+• DVDMS: 1 December 2024- 28 February 2025
+• UPKSK: 4 March 2025"	Districts where PHC's not indenting drugs on DVDMS portal despite conducting OPD's: 67	Not tracked	Report is shared with Director PHC- DGMH for further action	Shubhanshu (A4989737)	Complete	"DVDMS- 1 July '2025 to 26 ASept 2025
+
+HMIS- July '2025 to Aug '2025"	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Districts which not responded properly (CNR/Switched off): 5							
+66		Maternal Health	Analyzing factors for Non-functional FRUs (<10 C-Section for CHC & <30 C-Section for DH/SH) for Feb '2025 despite adequate HR (Anesthetist and Gynecologist) in line with previous responses received in the month of Dec '2024 & Jan '2025	GM-MH	Yes	• 52 non-functional FRU’s (CHC & DH) (<5 C- Section Deliveries) despite adequate HR (Anesthetist & Gynecologist)	• HMIS: February 2025	Less C-sections performed due to unavailability, leave, irregularity of HR (Anesthetist, Gynecologist/Surgeon) or HR was on training. - 30	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR busy in Court evidence/sterilization camp/ Kumbh mela, Gynecologist not confident to perform 2nd or 3rd procedure due to very aged, Dr. not available at night as CHC is in interior area, HR showing no interest in performing C- Section, Emoc trained Anesthetist & Gynecologist Dr. not confident in performing C-Section. - 12							
+								Not responded properly (CNR/Switched off) - 10							
+						• 70 non-functional FRU’s (CHC) (>=5 & <=9 C- Section Deliveries) despite adequate HR (Anesthetist & Gynecologist)		Less C-sections performed due to unavailability, leave, irregularity of HR (Anesthetist, Gynecologist) or HR was on training. - 27							
+								Less C-sections performed due to low case volume, HR busy in family planning program, 1 of 2 Gynecologist not confident to perform C- Section delivery, HR showing no interest/cooperate in performing C-Section, referred risky cases in other hospitals, cases are not coming after an incident happened. - 23							
+								Less C-section performed as patients preferred to go to District/Private Hospital - 6							
+								Less C-Section performed due to equipment related issue. - 2							
+								Not responded properly (CNR/Switched off) - 12							
+67	28	Maternal Health	Analyzing factors for Non-functional Blood Storage Unit at FRUs	GM-MH	Yes	• 39 FRU’s with Non-functional blood storage unit even BSU License issued.	• List of Non-Functional FRU’s with Non Functional Blood Storage Unit is provided by DGM Blood Cell.	BSU license issued and blood storage unit operational - 19	Not tracked	Report is shared with General Manager- Child Health & General Manager- Maternal Health for further action	Shubhanshu (A4989737)	Complete			
+								BSU license issued but blood storage unit non-operational due to unavailability of LT or lack of training/infrastructure/ electricity/ equipment related issue. -12							
+								BSU license not issued due to non-operational Blood Storage Unit, and no response received at CMO end. - 1							
+								No Response (Not responded properly/Call not received/Switched Off) - 7							
+						• 89 FRU’s with Non-functional blood storage unit and BSU License not issued.		BSU license is available, and blood storage unit is operational. -1							
+								Facility applied for BSU license and will share the application to the concerned person in both soft and hard copy. -18							
+								ILR functional but BSU license not applied due to infrastructure issue/staff unavailability/staff was on training/CMO's not given permission or reapplication is in process/blood bank is nearby/facility is in same campus of District Male Hospital/Medical College and blood available as per need. -31							
+								Not applied for BSU license as ILR non-functional and unavailability of blood bank/facility is in same campus of District Male Hospital/ Medical College and blood available as per need. -4							
+								Converted in medical college. -10							
+								No response (Not responded properly/ Call not received/ Switched Off) -25							
+68	17	RI	Facilities (CHC, PHC & SH) having low administration of Hep B birth dose while having deliveries	GM-RI	Yes	• 10 facilities (SH and CHC) are having 0 administration of Hepatitis B birth dose	"• HMIS: April 2024 to January 2025
+• UPKSK: 28 February 2025"	Unavailability of Cold Chain / Refrigerator / Vaccine supply - 4	Not tracked	Report is shared with General Manager- (RI) Routine Immunization for further action.	Akhilesh (A7438397)	Complete	HMIS- (June' 2025)	• 8 facilities (1 SH and 7 CHC) are having 0 administration of Hepatitis B birth dose	"Out of 8 Facility , 5 Facility are newly identified
+(With reference of previous analysis)."
+								Data review mechanism is ineffective - 4							
+								Not responded (CNR/Switched off/other) - 2							
+						• 8 facilities (SH and CHC) are having < 50% administration of Hepatitis B birth dose		Unavailability of Cold Chain / Refrigerator / Vaccine supply - 2						•8 facilities (1 SH and 7 CHC) are having < 50% administration of Hepatitis B birth dose	"Out of 8 Facility , All Facility are newly identified
+(With reference of previous analysis)."
+								Data review mechanism is ineffective - 4							
+								Not responded (CNR/Switched off/other) - 2							
+						• 110 facilities (PHCs) with are having 0 administration of Hepatitis B birth dose		Unavailability of Cold Chain / Refrigerator - 17						• 94 facilities (PHCs) with are having 0 administration of Hepatitis B birth dose	"• Out of 94 Facility , 69 Facility are newly identified
+(With reference of previous analysis)."
+								Data review mechanism is ineffective - 58							
+								Due to technical issue or internet issue - 2							
+								Lack of awareness about HMIS Portal -3							
+								Lack of HR (Computer Operator) -8							
+								Not responded (CNR/Switched off/other) - 22							
+						• 108 facilities (PHCs) with are having < 50% administration of Hepatitis B birth dose		Unavailability of Cold Chain / Refrigerator / Vaccine supply - 20						• 76 facilities (PHCs) with are having < 50% administration of Hepatitis B birth dose	"• Out of 76 Facility , 52 Facility are newly identified
+(With reference of previous analysis)."""
+								Lack of HR (Computer Operator) - 11							
+								Data review mechanism is ineffective - 58							
+								Not responded (CNR/Switched off/other) - 19							
+69	31	Family planning	Availability of family planning commodities and gaps in stock on FPLMIS portal at PHCs	GM FP	Yes	• 1083 PHCs across 489 blocks have been identified with <=5 commodities based on the current stock data on FPLMIS Portal	"• FPLMIS Portal: 27 December 2024
+• UPKSK: 30 December 2024"	Unavailability of ID and Password/Due to technical or internet issue - 82	Not tracked	Summary report was shared with GM Family Planning for further actions	Akhilesh (A7438397)	Complete		• 857 PHCs and UPHC across 440 blocks have been identified with <=5 commodities based on the current stock data on FPLMIS Portal	Out of 857 PHCs and UPHC, 302 are newly identified (with reference of previous analysis) September' 2025.
+								Lack of training on FPLMIS portal - 18							
+								Due to unavailability of HR (PHARMACIST) - 172							
+								Lack of infrastructure/Low Consumption/Budget issue - 3							
+								Stock shortage at District /delays in issuing supplies -18							
+								Data review mechanism is ineffective / Lack of awareness - 679							
+								Call not received / Number not available -111							
+70		Hospital services	CHCs utilising less than 30% budget(DVDMS)	Director-CHC	Yes	• 26 CHCs have been identified that have utilized less than 30% allocated budget in DVDMS portal during FY 2024-2025	"• HMIS: January 2025 to February 2025
+• DVDMS: 01 April 2024 to 27 February 2025"	Indenting medicines from another facility’s ID - 8	Not tracked	Summary report was shared with Director CHC for further actions	Durgesh (A7527190)	Complete	DVDMS: FY2024-2025	• 10 CHCs have been identified that have utilized less than 30% allocated budget in DVDMS portal during FY 2024-2025	Out of 10 CHCs, 1 CHC is newly identified (with reference of previsous analysis)
+								Indenting not done due to ID blocked since 3 Months/CHC have 2 ID’s - 2							
+								ID newly created - 1							
+								Still have stock of medicines -1							
+								CHC in remote area -1							
+								Contested about the accuracy of data -1							
+								Other -1							
+								Not responded properly (CNR/Switched off) -11							
+71		Hospital services	Comparison between IPDs and Institutional Deliveries in CHCs.	Director-CHC	Yes	• 73 CHCs have been identified were total IPDs reported were less than Institutional Deliveries during April-2024 to February-2025	• HMIS: April 2024 to February 2025	Ensured to update the data - 42	Not tracked	Summary report was shared with Director CHC for further actions	Durgesh (A7527190)	Complete	• HMIS: April 2024 to March 2025	• 35 CHCs have been identified were total IPDs reported were less than Institutional Deliveries during April-2024 to February-2025	Out of 35 CHCs, 3 CHCs are newly identified (with reference of previous analysis)
+								Not responded properly (CNR/Switched off) - 31							
+72	33	Family planning	Non-functional SC & ASHA at FPLMIS Portal	GM FP	Yes	• 4918 SC & 49722 ASHA across 769 blocks identified Non-functional (neither indent nor issued any Family Planning commodities) at FPLMIS Portal during FY 2024-2025	"• FPLMIS: 01 April 2024 to 30 November 2024
+• UPKSK: 7 December 2024"	Data review mechanism is not effective - 323	Not tracked	Summary report was shared with GM Family Planning for further actions	Pratibha (A6321527)	Complete	FPLMIS (5 March '2025)		
+								ASHA have limited Digital Literacy -132							
+								Technical Issue/ID Password Issue/Issue with mobile -83							
+								SC Vacant/Inactive /Duplicate ID of SC/ASHA not working -22							
+								Not responded properly (CNR/Switched off) -209							
+73	32	Family planning	Female sterilization at CHC	GM FP	Yes	• 64 blocks with 65 CHCs out of 794 blocks (blocks having CHCs) not performed any female Sterilization	"• HMIS: April 2024 to January 2025
+• UPKSK: 14 February 2025"	Data review mechanism is not effective - 8	Not tracked	Summary report was shared with GM Family Planning for further actions	Pratibha (A6321527)	Complete			
+								Sterilization conducted at other Facility in same block -32							
+								Lack of HR/OT not functional -4							
+								Camp not held during 1 April to 20 Jan’2025 -1							
+								Not responded properly (CNR/Switched off) -20							
+74		Communicable / Non Communicable disease	Status of Screening for Hypertension and Diabetes of 108 Aspirational Block from April 2024 to February 2025	JD-NCD	Yes	• 20 blocks were having less than 50% screening of Hypertension and Diabetes from April 2024 - February 2025 as on e-Kavach portal	• E-Kavach & NCD: 1 April 2024 to 28 February 2025	Lack of CHO or equipment’s or both Unavailable - 6	Monthly Followups	Summary report was shared with JD- NCD for further actions	Prarthana (A8509351)	Complete	• NCD: April 2024 -March 2025	• 06 blocks were having less than 50% screening of Hypertension and Diabetes from April 2024 - March 2025 as on e-Kavach portal	
+								Portal Issue/Internet Issue -1							
+								Committed to update data and achieve target soon - 6							
+								Not responded properly (CNR/Switched off) - 7							
+75		Communicable / Non Communicable disease	Total positivity Rate of Hep C	Self/ UPTSU	Yes	• 08 District were identified where positivity rate was higher than state average (Avg: 7%).	• UDSP: September 2024 to December 2024	Aware of positive cases - 4	Not tracked	Summary report was shared with UPTSU for further actions	Prarthana (A8509351)	Complete			
+								Budget not provided for awareness camps -1							
+								Ensured to check the data -2							
+								Not responded properly (CNR/Switched off) -1							
+76	16	RI	Blocks having low Full Immunization Coverage against Estimated Infants	GM-RI	Yes	• 89 Blocks out of 892 with <85% Full Immunization Coverage against Estimated Infants.	"• HMIS: April 2024 to February 2025
+• UPKSK: 31 March 2025"	Unavailability of HR (ANM) - 38	Monthly Followups	Report is shared with General Manager- (RI) Routine Immunization for further action.	Akhilesh (A7438397)	Complete			
+								Unavailability of Vaccine - 2							
+								Mobilization challenges in remote area - 1							
+								Nearby higher facility - 1							
+								Data review mechanism is ineffective - 20							
+								Behavioral Challenges Impacting FIC - 6							
+								Call not received / Not responded properly / Switch-Off - 21							
+77	9	Hospital services	PHC's not Indenting drugs on DVDMS portal in last 4 months (1 Dec' 2024- 31 March' 2025) despite conducting OPD's	Director PHC	Yes	• 49 Blocks where 100% PHC’s not indenting drugs on DVDMS portal during 1 Dec ‘2024 – 31 March ‘2025 despite conducting OPD’s.	"• HMIS: Dec 2024- Feb 2025
+• DVDMS: 1 Dec 2024- 31 March 2025"	Data review mechanism is ineffective - 21	Monthly Followups	Report is shared with Director PHC- DGMH for further action	Shubhanshu (A4989737)	Complete	"DVDMS- 1 July '2025 to 26 Sept 2025
+
+HMIS- July '2025 to Aug '2025"	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								MOIC's committed to indenting drugs on DVDMS portal - 24							
+								Not indented during specified period as PHCs are very far from warehouse. So they are ordering drugs in bulk - 2							
+								No response (Call not received) - 2							
+78	14	Hospital services	Status of Non Functional X-Ray Machines	Deputy STO TB	Yes	• 84 facilities (DH-16, SH-14 and CHC-54) have been identified where 95 X-Ray machines were non-functional.	• UPKSK CARE: 03 April 2025	Committed to update the data on CARE Portal - 22	Not tracked	Report is shared with Deputy STO TB for further action.	Durgesh (A7527190)	Complete	• UPKSK CARE: 19 September 2025	• 85 facilities (DH-20, SH-10 and CHC-55) have been identified where 93 X-Ray machines were non-functional.	Out of 85 facilities, 31 (DH-6, SH-4 , CHC-21) facilities are newly identified (with reference of previous analysis)
+								HR Unavailable - 6							
+								Installation related issue - 5							
+								Repairing related issue - 10							
+								Machine part related issue - 7							
+								Other Issues - 6							
+								Reporting Issue - 5							
+								Improper response/ Call not received - 23							
+79		Communicable / Non Communicable disease	Status of Medical Officers not reporting patient examination data on the e-Kavach portal.	JD-NCD	Yes	• 154 MOs of identified 18 District where No Medical officers were reporting data on e- Kavach portal were reached.	• E-Kavach: 20 January 2025	Lack of training/Credential not received - 53	Not tracked	Summary report was shared with JD- NCD for further actions	Prarthana (A8509351)	Complete			Not Tracked
+								No proper information provided by higher authority to update data on e-Kavach portal - 12							
+								Committed to update data on e-Kavach portal - 7							
+								HR Unavailability (on emergency duty/leave) - 9							
+								Portal Issue - 2							
+								Improper response/ Call not received - 71							
+80	27	Maternal Health	Analyzing factors for Non-functional FRUs (<10 C-Section for CHC & <30 C-Section for DH/SH) for March '2025 despite adequate HR (Anesthetist and Gynecologist) in line with previous responses received in the month of Jan '2025 & Feb '2025	GM-MH	Yes	• 121 non-functional FRU’s having <10 C- Section in CHC’s and <30 C- Section in DH despite adequate HR (Anesthetist & Gynecologist)	• HMIS: March 2025	"Less C-sections performed due to unavailability, leave, irregularity
+of HR (Anesthetist, Gynecologist) or HR was on training - 57"	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR busy in family planning program/court evidence, Gynecologist not confident to perform C- Section delivery, HR showing no interest in performing C-Section, referred risky cases in other hospitals, cases are not coming after an incident happened - 36							
+								Less C-section performed as CHC is in same building of DH and merger is in process/ patients preferred to go to nearby Medical College/District/Private Hospital - 7							
+								Less C-Section performed due to unavailability of blood bank/ post-operative ward & CHC situated in difficult to reach area - 3							
+								Data reporting issue on HMIS portal in March ‘2025 - 1							
+								Not responded properly (CNR/Switched off) - 17							
+81		Hospital services	Identification of CHCs with unavailability of Lab Technician	Director-CHC	Yes	• 110 CHCs were identified where lab technician were not posted.	• UPKSK: 15 April 2025	Lab technician were posted and committed to update the data on Manav Sampada - 53	Not tracked	Report is shared with Director CHC for further action.	Durgesh (A7527190)	Complete	• UPKSK: 19 September 2025	• 103 CHCs were identified where lab technician were not posted.	Out of 103 CHCs, 12 CHCs are newly identified (with reference of previous analysis) and 2 CHCs are newly established
+								Confirms the data accuracy - 47							
+								Improper response/ Call not received - 10							
+82	36,37	Hospital Services	Identification of districts having >100% and <90% reporting on CRS portal against estimation	JD Vital	Yes	"• 38 District out of 75 having birth registration >100% against estimated live birth.
+• 27 District out of 75 having birth registration <90% against estimated live birth."	"• CRS: April 2025
+• UPKSK: 05 May 2025"	Calling not done by HOPE	Monthly Followups	Report has been shared with JD Vital for further action.	Pratibha (A6321527)	Complete			
+83		Family planning	Blocks of UP having >50% Sub-Centers with Under-Stocked FPLMIS Commodities	GM Family Planning	Yes	• 231 out of 858 Blocks (FPLMIS Portal) having >50% Sub Centers with availability of <5 FP commodities at FPLMIS Portal.	"• FPLMIS: 05 May 2025
+• UPKSK: 08 May 2025"	Lack of training on FPLMIS portal/technical or internet issue - 31	Not tracked	Report has been shared with the General Manager – Family Planning for necessary action.	Pratibha (A6321527)	Complete			
+								Unavailability of HR (ANM)/SC Vacant - 12							
+								Stock shortage at District /delays in issuing supplies -15							
+								Committed to update current stock - 39							
+								Data review mechanism is ineffective / Lack of awareness -44							
+								Call not received / Not responded properly / Switch-Off - 90							
+84		Hospital Services	Rural Blocks where >=60% PHC’s not indenting Drugs on DVDMS portal despite conducting OPD’s.	Director PHC	Yes	• 36 Blocks having >=60% Rural PHC's not Indenting Drugs from 1 Jan '2025 to 12 May '2025 on DVDMS portal despite conducting OPD's.	"• HMIS: Jan 2025- March 2025
+• DVDMS: 1 Jan 2025- 12 May 2025"	Data review mechanism is ineffective - 18	Not tracked	Report has been shared with Director PHC- DGMH for further action	Shubhanshu (A4989737)	Complete	"DVDMS- 1 July '2025 to 26 Sept 2025
+
+HMIS- July '2025 to Aug '2025"	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								MOIC's committed to indenting drugs on DVDMS portal - 12							
+								No response (Call not received/Disconnected/Others) - 6							
+85	60	National Program	Reporting of Leprosy data on NIKUSTH Portal	State Leprosy Officer	Yes	The issue of leprosy data not reported on NIKUSTH Portal was raised across all 75 districts	Manually received from State Leprosy Officer	DLOs committed to update the data on NIKUSTH Portal - 56	Not tracked	Report has been shared with State leprosy Officer for further action	Prarthana (A8509351)	Complete			Not Tracked
+								Credential Not provided - 1							
+								Lack of HR - 1							
+								Call not Received -17							
+86		Hospital Services	Analysis of Non-Reporting District Hospital (DH) for Lab Tests (L-Form) on UDSP Portal	State Surveillance Officer	Yes	29 out of 108 District Hospitals are not reporting on the UDSP Portal	"• UDSP: 09 June 2025 - 16 June 2025
+• UPKSK: 17 June 2025"	Not reporting Lab Tests (L-Form) due to technical issue - 2	Weekly	Report has been shared with the SSO – State Surveillance Officer for necessary action.	Akhilesh (A7438397)	Complete	• UDSP:	• 09 out of 108 District Hospitals are not reporting on the UDSP Portal as on 27-September'2025	"• Out of 09 DH's, 03 DH's are newly identified
+(With reference of previous analysis)."
+								Lack of HR (Operator) - 2							
+								Data Review Mechanism ineffective - 16							
+								Not responded properly (CNR/Switched off/Other) - 9							
+87		Communicable / Non Communicable disease	District-wise status of Child Leprosy cases, Treatment, and Precautionary actions taken (April 2025 - May 2025)	State Leprosy Officer	Yes	17 districts were identified where child cases were reported.	• MPR: April 2025 - May 2025	Committed that contact tracing, MDT (Multi-Drug Therapy) and PEP (Post-Exposure Prophylaxis) activity conducted - 9	Not Tracked	Report has been shared with State Leprosy Officer for further action	Prarthana (A8509351)	Complete			Not Tracked
+								PEP activity was not conducted due to SDR (Single Dose Rifampicin) shortage but MDT and Contact tracing conducted -1							
+								Not responded properly (CNR/Switched off/Other) - 7							
+88		Family planning	Blocks having >50% ASHA with 0 Family Planning Commodities	GM Family Planning	Yes	85 Blocks out of 822 blocks having >50% of ASHA worker with availability of 0 FP Commodities	"• FPLMIS: 09 June 2025
+• UPKSK: 20 June 2025"	Technical / Internet issue - 11	Not Tracked	Report has been shared with the General Manager – Family Planning for necessary action.	Pratibha (A6321527)	Complete			
+								ID Issue/Inactive ASHA - 18							
+								Stock shortage at District /delay in issuing supplies -3							
+								Committed to update current stock - 34							
+								Lack of awareness -12							
+								Not responded properly (CNR/Switched off/Other) -7							
+89		Maternal Health	Analyzing factors for Non-functional FRUs (<10 C-Section for CHC & <30 C-Section for DH/MC) for May '2025 despite adequate HR (Anesthetist and Gynecologist)	GM-MH	Yes	85 non-functional FRU’s having <10 C- Section in CHC’s and <30 C- Section in DH despite adequate HR (Anaesthetist & Gynaecologist)	• HMIS: May 2025	"Less C-sections performed due to unavailability, leave, irregularity
+of HR (Anesthetist, Gynecologist) or HR was on training - 42"	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR showing no interest in performing C-Section, Gynecologist not confident to perform normal/risky C- Section delivery, ASHA/ANM takes people to District Hospital/Private hospitals - 14							
+								Less C-section performed as patients preferred to go to nearby Medical College/District/Private Hospital - 3							
+								Less C-Section performed due to unavailability of proper space as Ayurvedic Dispensary shifted at CHC, unavailability of equipments, issue of Air Conditioner in Major OT, short circuit in Major OT, construction work in Major OT - 5							
+								Data reporting issue on HMIS portal in March ‘2025 - 8							
+								Not responded properly (CNR/Switched off) - 13							
+90		Hospital Services	Service provisioning at PHCs while having uneven distribution of Doctor and Pharmacist	Director PHC	Yes	Service provisioning at 35 Blocks having ≥50% of PHCs with unavailability of Doctor and >1 Pharmacist available	"• HMIS: Jan 2025- March 2025
+• UPKSK: 29 May 2025"	Doctor and Pharmacist availability status varies across PHCs and MOIC committed to update data on Manav Sampada Portal.	Not tracked	Report has been shared with Director PHC- DGMH for further action.	Shubhanshu (A4989737)	Complete			
+								Not responded properly (CNR/Switched off/Other)							
+						Service provisioning at 95 Blocks having ≥50% of PHCs with unavailability of Doctor and Pharmacist		Doctor and Pharmacist availability status varies across PHCs and MOIC committed to update data on Manav Sampada Portal.							
+								Not responded properly (CNR/Switched off/Other)							
+91		Hospital Services	Analysis of Non-Reporting Special Hospital (SH) for Lab Tests (L-Form) on UDSP Portal	State Surveillance Officer	Yes	73 out of 143 Special Hospitals are not reporting on the UDSP Portal	"• UDSP: 23 June 2025 - 01 July 2025
+• UPKSK: 10 July 2025"	Due to limited information earlier, now committed to addressing UDSP reporting- 1	Weekly	Report has been shared with the SSO – State Surveillance Officer for further action.	Akhilesh (A7438397)	Complete			
+								Reporting done by District hospital / CHC- 11							
+								Upgraded Facility – Reporting Under Medical College- 6							
+								Specialized Facility – Limited test conducted- 5							
+								Lack of HR (LT / Operator) / Computer System- 5							
+								ID and Password issue / Network issue- 3							
+								Non-Functional Facility (As per CMO confirmation)- 6							
+								No information regarding data updation on UDSP Portal- 32							
+								No response (CNR/Switched off/Others)- 4							
+92		Hospital Services	PHC's not Indenting drugs on DVDMS portal during 1 April' 2025- 8 July' 2025 despite conducting OPD's.	Director PHC	Yes	84 Blocks having >=50% Rural PHC's not Indenting Drugs from 1 April '2025 to 8 July '2025 on DVDMS portal despite conducting OPD's.	"• HMIS: April 2025- June 2025
+• DVDMS: 1 April 2025- 8 July 2025
+• UPKSK: 8 July 2025"	Data review mechanism is ineffective at MOIC level- 20	Monthly Followups	Report has been shared with Director PHC- DGMH for further action	Shubhanshu (A4989737)	Complete	"DVDMS- 1 July '2025 to 26 Sept 2025
+
+HMIS- July '2025 to Aug '2025"	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								MOIC committed to indenting drugs on DVDMS portal- 50							
+								Id & Password issue of DVDMS portal- 2							
+								No response (CNR/Switched off/Others)- 12							
+93		Maternal Health	Analyzing factors for Non-functional FRUs (<10 C-Section for CHC & <30 C-Section for DH) for June '2025 despite adequate HR (Anesthetist and Gynecologist)	GM-MH	Yes	63 non-functional FRU’s having <10 C- Section in CHC’s and <30 C- Section in DH despite adequate HR (Anaesthetist & Gynaecologist)	• HMIS: June 2025	"Less C-sections performed due to unavailability, leave, irregularity
+of HR (Anesthetist, Gynecologist) or HR was on training- 30"	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, HR showing no interest in performing C-Section, not confident to perform C- Section delivery, Gynecologist busy in Medico legal case/training/family planning camp, Gynecologist Dr. is male, highly risky cases referred in other hospital-13							
+								Less C-section performed as patients preferred to go to nearby Medical College/District/Private Hospital-5							
+								Less C-Section performed due to construction work, electricity issue, issue of Air Conditioner in Major OT, Major OT not running-6							
+								No response (CNR/Switched off/Others)-9							
+94		Hospital Services	Blocks where greater than equals to 40% of PHCs not conducting OPDs despite having HR	Director PHC	Yes	186 PHCs out of 3744 PHCs across 75 Blocks identified having >=40% PHCs conducting 0 OPDs despite having HR on June ‘2025.	"• HMIS: June 2025
+• UPKSK:30 June 2025"	MOICs committed for improvement-161	Monthly Followups	Report has been shared with Director PHC- DGMH for further action	Pratibha (A6321527)	Complete			
+								Lack of HR(Operator/MO)/Training issue-16							
+								Network Issue-4							
+								PHC merged in CHC-1							
+								No response (CNR/Switched off/Others)-4							
+95		Communicable / Non Communicable disease	District-wise status of Grade 2 Leprosy cases, Treatment, and Precautionary actions taken (April - June 2025)	State Leprosy Officer	Yes	Looking for sensitization and treatment protocols for Grade - 2 leprosy cases identified in 09 districts.	• HMIS: April 2025- June 2025	Already performed Contact tracing, MDT (Multi-Drug Therapy) and PEP (Post-Exposure Prophylaxis) activity-6	Not Tracked	Report has been shared with State Leprosy Officer for further action.	Prarthana (A8509351)	Complete			Not Tracked
+								PEP activity was not conducted due to SDR (Single Dose Rifampicin) shortage but MDT and Contact tracing conducted-2							
+								Call Not received-1							
+96		Hospital Services	Status of CHCs with <=70% of EDL availability	Director CHC		368 CHCs identified which are having less than equals to 70% of EDL availability.	"• DVDMS: 19 July 2025
+• UPKSK: 19 July 2025"	Low Footfall / Need-Based Medicine Demand-131	Monthly Follow-ups	Report has been shared with the JD CMSD for further action.	Sanjay (A5035748)	Complete			
+								Data reporting on DVDMS portal was not done due to ignorance/ lack of HR (pharmacist)/ Newly joined HR, committed to updated asap- 108							
+								Lack of Knowledge- 34							
+								Not provided from the warehouse- 26							
+								Facility was mentioned both CHC, PHC on DGMH- 01							
+								Improper Response/Call not received- 68							
+97		Hospital Services	PHC's not Indenting drugs on DVDMS portal during 1 May ‘2025- 20 Aug ‘2025 despite conducting OPD's	Director PHC	Yes	83 Blocks having >=50% Rural PHC's not Indenting Drugs from 1 May '2025 to 20 Aug '2025 on DVDMS portal despite conducting OPD's.	"• HMIS: May 2025- July 2025
+• DVDMS: 1 May 2025- 20 Aug 2025
+• UPKSK: 20 Aug 2025"	MOIC committed to indent drugs on DVDMS portal-25	Monthly Followups	Report has been shared with Director PHC- DGMH for further action	Shubhanshu (A4989737)	Complete	"DVDMS- 1 July '2025 to 26 Sept 2025
+
+HMIS- July '2025 to Aug '2025"	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Data review mechanism is ineffective at MOIC level-14							
+								Not indenting drugs due to unavailability of HR-9							
+								Not indenting drugs due to availability of stocks-8							
+								Not indenting drugs due to area specific issues-2							
+								Id & Password issue of DVDMS portal-1							
+								No response (CNR/Switched off/Others)-24							
+98		Maternal Health	Analyzing factors for Non-functional FRUs (<5 C-Section for CHC) for July '2025 despite adequate HR (Anesthetist and Gynecologist)	GM-MH	Yes	44 non-functional FRU’s having <5 C- Section in CHC’s despite adequate HR (Anaesthetist & Gynaecologist)	• HMIS: July 2025	"Less C-sections performed due to unavailability, leave, irregularity
+of HR (Anesthetist, Gynecologist) or HR was on training- 26"	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete	HMIS- (Aug' 2025)	Since this is monthly followup campaign so no need to see the current status.	Since this is monthly followup campaign so no need to see the current status.
+								Less C-sections performed due to low case volume, Gynecologist busy in court evidence/other duty/VIP duty, Gynecologist Dr. is male, Gynecologist is planning for maternity leave in few days-9							
+								Less C-section performed as patients preferred to go to nearby District Hospital-1							
+								Less C-Section performed due to space issue at CHC-1							
+								No response (CNR/Switched off/Others)-7							
+99		Hospital Services	Analysis of Community Health Center (CHC) that have not reported L-Form lab test data on the UDSP portal.	State Surveillance Officer	Yes	146 out of 975 CHC’s are not reporting on the UDSP Portal	"• UDSP: 14 July 2025 - 21 July 2025
+• UPKSK: 22 July 2025"	Due to limited information earlier, now committed to addressing UDSP reporting-64	Weekly	Report has been shared with the SSO – State Surveillance Officer for further action.	Akhilesh (A7438397)	Complete			
+								Lack of HR (LT / Operator) / Training/ login credentials / network issues-22							
+								Unavailability of Lab-1							
+								No response (CNR/Switched off/Others)-59							
+100		Family planning	Facilities Reporting Contraceptive Methods Antra (Sub-Cutaneous) & Subdermal Contraceptive Implant Methods not supplied in UP	GM Family Planning	Yes	404 facilities are reporting contraceptive methods (Apr-Jun’ 2025) not supplied by the government in UP. This includes 23 facilities (DH, SH, MC & CHCs) across 12 districts and 381 facilities (42 PHCs & 339 SCs) across 94 blocks at 22 districts, out of 32,498 facilities.	"• HMIS: April 2025- June 2025
+• UPKSK: 14 Aug 2025"	For 23 facilities (DH, SH, MC & CHCs)	Not Tracked	Report has been shared with the General Manager – Family Planning for necessary action.	Pratibha (A6321527)	Complete			
+								Data element understanding Issue/Data reporting error-19							
+								No response (CNR/Switched off/Others)-4							
+								For 381 PHCs & SCs across 94 blocks							
+								Data element understanding Issue/Data reporting error -80							
+								No response (CNR/Switched off/Others) -14							
+101		Communicable / Non Communicable disease	Screening for Hypertension and Diabetes in 108 Aspirational Block (April 2025- July 2025))	AD-NCD	Yes	• 57 Blocks were identified where percentage of screening is less than 25% in 4 months (April 2025- July 2025).	• e-Kavach (NCD): April 2025- July 2025	Lack of CHO-9	Monthly Followups	Analysis has been shared with AD-NCD (Non-Communicable Disease) for further action	Prarthana (A8509351)	Complete		• 05 Blocks were identified where percentage of screening is less than 25% (April 2025- August2025).	
+								Committed to check and update the data on portal-6							
+								Network Issue/Portal Issue-8							
+								Lack of equipment-3							
+								Other (CHO/ANM was busy in other Campaign like vaccination /Newly Appointed MOIC /Flood-Affected Area)-8							
+								No response (CNR/Switched off/Others)-23							
+102		Communicable / Non Communicable disease	District where more than 90% Medical Officer not examine members in 4 months(April 2025- July 2025)	AD-NCD	Yes	•24 District were identified where percentage of Examine Members by Medical Officers is less than 90% in 4 months (April 2025- July 2025)	•e-Kavach (NCD): April 2025- July 2025	Committed to check and Update-17	Not tracked	Analysis has been shared with AD-NCD (Non-Communicable Disease) for further action	Prarthana (A8509351)	Complete			
+								Login credentials issue-2							
+								No response (CNR/Switched off/Others)-5							
+103		RBSK	Blocks with < 70% new born screened against live birth at CHCs	GM-RBSK	Yes	• 27 out of 75 Districts CHCs did not conduct newborn screening during April 2025 to July 2025	"• HMIS: April 2025 – July 2025
+• UPKSK: 5 September 2025"	Data Review Mechanism is ineffective at DPM level/Committed to improvement-15		Analysis has been shared with GM-RBSK for further action	Akhilesh (A7438397)	Complete			
+								Data element understanding Issue-7							
+								Call not received / Switched off/ Improper Response-5							
+						• 10 out of 75 Districts CHCs conducted <70% of newborn screening (Excl. zero screening) during April 2025 to July 2025		Data Review Mechanism is ineffective at DPM level/Committed to improvement-4							
+								Data element understanding Issue-4							
+								Call not received / Switched off/ Improper Response-2							
+						• 396 out of 827 Blocks where PHC and SCs conducted <70% of newborn screening during April 2025 to July 2025		Data element understanding Issue-147							
+								Committed to improvement-127							
+								Due to Portal issue / Network issue / ID and Password issue-9							
+								Unavailability of HR / Trained Staff-12							
+								Call not received / Switched off/ Improper Response-101							
+104		Communicable / Non Communicable disease	Screening for Hypertension and Diabetes in 108 Aspirational Block (April 2025- August 2025)	AD-NCD	Yes	• 62 Blocks were identified where percentage of screening is less than 40% in 5 months (April 2025- August 2025).	• e-Kavach (NCD): April 2025- August 2025	Lack of CHO-3	Monthly Followups	Analysis has been shared with AD-NCD (Non-Communicable Disease) for further action	Prarthana (A8509351)	Complete			
+								Committed to check and update the data on portal-11							
+								Network Issue/Portal Issue-8							
+								Login credentials issue-3							
+								Other (Flood-Affected Area)-1							
+								No response (CNR/Switched off/Others)-36							
+105		Hospital Services	Targeted Analysis of Consistently Low Birth Registration Districts: 2024–2025 Insights	JD Vital	Yes	• 20 districts that recorded less than 90% birth registration coverage in 2024 have once again been identified in 2025.	• CRS: Jan to Sep 2024 & 2025			Report has been shared with JD Vital for further action.	Pratibha (A6321527)	Complete			
+106		Maternal Health	Analyzing factors for Non-functional FRUs (<5 C-Section for CHC) for Aug '2025 despite adequate HR (Anesthetist and Gynecologist)	General Manager-MH	Yes	• 39 non-functional FRU’s having <5 C- Section in CHC’s despite adequate HR (Anaesthetist & Gynaecologist)	• HMIS: Aug 2025	Less C-sections performed due to unavailability, leave, newly appointed of HR (Anesthetist, Gynecologist) -22	Monthly Followups	General Manager-MH (Maternal Health) planned one-to-one review on zoom meeting with all the CMO, ACMO, CMS and MOICs for giving immediate instructions on the basis of report.	Shubhanshu (A4989737)	Complete			
+								Less C-sections performed due to low case volume, Anesthetist or Gynecologist showing no interest, Anesthetist is on VIP duty, Gynecologist Dr. is male-6							
+								Less C-section performed due to electricity issue, CHC is situated in difficult to reach area-2							
+								Data reporting issue in Aug '2025 on HMIS portal-2							
+								No response (CNR/Switched off/Others)-7							
+Ongoing analysis to support program 															
+1		Maternal Health	Analyzing factors for Non-functional FRUs (<5 C-Section for CHC) for September'2025 despite adequate HR (Anesthetist and Gynecologist).	GM-MH											
+2		Hospital Services	PHC's not Indenting drugs on DVDMS portal during 1 June’2025- 20 September ‘2025 despite conducting OPD's.	Director PHC											
+3		Hospital Services	Facilities not updating equipments on care portal since last month.	DDE-Electricial Wing											
+4		Communicable / Non Communicable disease	Child Leprosy cases (June-2025 to September-2025).	SLO											
+5		Communicable / Non Communicable disease	Screening for Hypertension and Diabetes in 108 Aspirational Block (April 2025- September2025)	AD-NCD											
