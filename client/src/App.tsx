@@ -15,6 +15,7 @@ import CreateCampaign from "@/pages/CreateCampaign";
 import CampaignDetails from "@/pages/CampaignDetails";
 import CCEConsole from "@/pages/CCEConsole";
 import Analytics from "@/pages/Analytics";
+import CCEAnalytics from "@/pages/CCEAnalytics";
 import Reports from "@/pages/Reports";
 import MasterModule from "@/pages/MasterModule";
 
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/campaigns/:id/edit" component={CreateCampaign} />
       <Route path="/campaigns/:id" component={CampaignDetails} />
       <Route path="/cce-console" component={CCEConsole} />
+      <Route path="/cce-analytics" component={CCEAnalytics} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/reports" component={Reports} />
       <Route path="/master" component={MasterModule} />

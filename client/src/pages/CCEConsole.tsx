@@ -1,489 +1,523 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import CallQueueItem from "@/components/CallQueueItem";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import DashboardMetricCard from "@/components/DashboardMetricCard";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 export default function CCEConsole() {
   const { toast } = useToast();
+  
+  // State management
+  const [selectedCampaign, setSelectedCampaign] = useState<number | null>(null);
+  const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [activeCall, setActiveCall] = useState<any>(null);
-  const [callDuration, setCallDuration] = useState(0);
-  const [notes, setNotes] = useState("");
-  const [viewingScript, setViewingScript] = useState<any>(null);
+  const [callScript, setCallScript] = useState<any[]>([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [responses, setResponses] = useState<Record<number, any>>({});
+  const [callTimer, setCallTimer] = useState(0);
+  const [timerInterval, setTimerInterval] = useState<any>(null);
+  const [callNotes, setCallNotes] = useState("");
 
-  const { data: calls = [] } = useQuery<any[]>({
-    queryKey: ["/api/calls"],
+  // Fetch data
+  const { data: campaigns = [] } = useQuery<any[]>({ queryKey: ["/api/campaigns"] });
+  const { data: calls = [] } = useQuery<any[]>({ queryKey: ["/api/calls"] });
+
+  const activeCampaigns = campaigns.filter((c: any) => c.status === "Active");
+  const selectedCampaignData = campaigns.find((c: any) => c.id === selectedCampaign);
+
+  // Filter calls by campaign and district
+  const filteredCalls = calls.filter((c: any) => {
+    if (!selectedCampaign) return false;
+    if (c.campaignId !== selectedCampaign) return false;
+    if (selectedDistrict !== "all" && c.district !== selectedDistrict) return false;
+    return c.status === "pending";
   });
 
-  const pendingCalls = calls.filter((c: any) => c.status === "pending");
+  // Get unique districts from calls
+  const districts = Array.from(new Set(calls.filter((c: any) => c.campaignId === selectedCampaign).map((c: any) => c.district)));
+
+  // Calculate metrics
   const completedCalls = calls.filter((c: any) => c.status === "completed");
-  const avgDuration = completedCalls.length > 0
-    ? Math.round(completedCalls.reduce((sum: number, c: any) => sum + (c.actualDuration || 0), 0) / completedCalls.length / 60)
+  const todayCompletedCalls = completedCalls.filter((c: any) => {
+    const callDate = new Date(c.endTime);
+    const today = new Date();
+    return callDate.toDateString() === today.toDateString();
+  });
+  const avgHandleTime = completedCalls.length > 0
+    ? Math.floor(completedCalls.reduce((sum: number, c: any) => sum + (c.actualDuration || 0), 0) / completedCalls.length)
     : 0;
 
-  const { data: campaigns = [] } = useQuery<any[]>({
-    queryKey: ["/api/campaigns"],
-  });
+  // Fetch call script when a call is started
+  useEffect(() => {
+    if (activeCall && selectedCampaign) {
+      fetch(`/api/call-scripts/${selectedCampaign}`)
+        .then(res => res.json())
+        .then(scripts => {
+          const sortedScripts = scripts.sort((a: any, b: any) => a.questionOrder - b.questionOrder);
+          setCallScript(sortedScripts);
+        });
+    }
+  }, [activeCall, selectedCampaign]);
 
-  const startCallMutation = useMutation({
-    mutationFn: async (id: number) => {
-      return await apiRequest("POST", `/api/calls/${id}/start`);
-    },
-    onSuccess: (data) => {
+  // Timer effect
+  useEffect(() => {
+    return () => {
+      if (timerInterval) clearInterval(timerInterval);
+    };
+  }, [timerInterval]);
+
+  const startCall = (call: any) => {
+    setActiveCall(call);
+    setCallTimer(0);
+    setCurrentQuestionIndex(0);
+    setResponses({});
+    setCallNotes("");
+
+    const interval = setInterval(() => {
+      setCallTimer(prev => prev + 1);
+    }, 1000);
+    setTimerInterval(interval);
+
+    // Update call status to in-progress
+    apiRequest("PATCH", `/api/calls/${call.id}`, {
+      status: "in-progress",
+      startTime: new Date().toISOString(),
+    }).then(() => {
       queryClient.invalidateQueries({ queryKey: ["/api/calls"] });
-      setActiveCall(data);
-      setCallDuration(0);
-      
-      const interval = setInterval(() => {
-        setCallDuration(prev => prev + 1);
-      }, 1000);
-      
-      (data as any).timerInterval = interval;
-    },
-  });
-
-  const getCampaignForCall = (call: any) => {
-    return campaigns.find((c: any) => c.id === call.campaignId);
+    });
   };
 
-  const getSuggestedQuestions = (campaignType: string, campaign: any) => {
-    const baseQuestions = [
-      "Is your facility currently providing the service mentioned?",
-      "What are the main challenges you're facing in service delivery?",
-      "Do you have adequate staff and resources?",
-    ];
+  const saveResponse = (questionId: number, value: any) => {
+    setResponses(prev => ({ ...prev, [questionId]: value }));
+  };
 
-    if (campaignType === "Push") {
-      return [
-        ...baseQuestions,
-        "Are you aware of the performance indicators for this service?",
-        "What support do you need to improve service delivery?",
-        "When can you start implementing improvements?",
-      ];
-    } else if (campaignType === "Pull") {
-      return [
-        ...baseQuestions,
-        "What specific data or reporting issues are you facing?",
-        "How can we help address the identified gaps?",
-        "Do you need additional training or resources?",
-      ];
-    } else {
-      return [
-        ...baseQuestions,
-        "What improvements have been made since last contact?",
-        "Are there any remaining challenges?",
-        "What additional support is needed for sustained improvement?",
-      ];
+  const nextQuestion = () => {
+    if (currentQuestionIndex < callScript.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
     }
   };
 
-  const completeCallMutation = useMutation({
-    mutationFn: async ({ id, outcome, notes }: { id: number; outcome: string; notes: string }) => {
-      return await apiRequest("POST", `/api/calls/${id}/complete`, { outcome, notes, responses: {} });
-    },
-    onSuccess: () => {
-      if (activeCall?.timerInterval) {
-        clearInterval(activeCall.timerInterval);
-      }
-      queryClient.invalidateQueries({ queryKey: ["/api/calls"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
-      setActiveCall(null);
-      setCallDuration(0);
-      setNotes("");
-      toast({
-        title: "Call completed",
-        description: "Call has been logged successfully",
-      });
-    },
-  });
-
-  const handleStartCall = (id: string) => {
-    startCallMutation.mutate(parseInt(id));
-  };
-
-  const handleCompleteCall = (outcome: string) => {
-    if (activeCall) {
-      completeCallMutation.mutate({
-        id: activeCall.id,
-        outcome,
-        notes,
-      });
+  const previousQuestion = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(prev => prev - 1);
     }
   };
 
-  const formatDuration = (seconds: number) => {
+  const completeCall = async (outcome: string, resolutionCode: string) => {
+    if (!activeCall) return;
+
+    if (timerInterval) clearInterval(timerInterval);
+
+    await apiRequest("PATCH", `/api/calls/${activeCall.id}`, {
+      status: "completed",
+      outcome,
+      resolutionCode,
+      endTime: new Date().toISOString(),
+      actualDuration: callTimer,
+      responses,
+      notes: callNotes,
+    });
+
+    await queryClient.invalidateQueries({ queryKey: ["/api/calls"] });
+    await queryClient.invalidateQueries({ queryKey: ["/api/campaigns"] });
+
+    toast({
+      title: "Call Completed",
+      description: `Call logged successfully with outcome: ${outcome}`,
+    });
+
+    setActiveCall(null);
+    setCallScript([]);
+    setCurrentQuestionIndex(0);
+    setResponses({});
+    setCallTimer(0);
+    setCallNotes("");
+  };
+
+  const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const currentQuestion = callScript[currentQuestionIndex];
+  const progress = callScript.length > 0 ? ((currentQuestionIndex + 1) / callScript.length) * 100 : 0;
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold text-foreground">CCE Console</h1>
-        <p className="text-muted-foreground mt-1">Call execution and response capture</p>
+    <div className="flex gap-6 h-[calc(100vh-120px)]">
+      {/* Left Column - Campaign Selection & Call Queue */}
+      <div className="w-80 space-y-4 overflow-y-auto">
+        <Card className="p-4">
+          <h3 className="text-lg font-semibold mb-3 text-foreground">Campaign Selection</h3>
+          <div className="space-y-3">
+            <div>
+              <Label className="text-sm mb-2">Select Campaign</Label>
+              <Select value={selectedCampaign?.toString()} onValueChange={(v) => setSelectedCampaign(parseInt(v))}>
+                <SelectTrigger data-testid="select-campaign">
+                  <SelectValue placeholder="Choose a campaign" />
+                </SelectTrigger>
+                <SelectContent>
+                  {activeCampaigns.map((campaign: any) => (
+                    <SelectItem key={campaign.id} value={campaign.id.toString()}>
+                      {campaign.title}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {selectedCampaign && (
+              <div>
+                <Label className="text-sm mb-2">Filter by District</Label>
+                <Select value={selectedDistrict} onValueChange={setSelectedDistrict}>
+                  <SelectTrigger data-testid="select-district">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Districts</SelectItem>
+                    {districts.map((district: any) => (
+                      <SelectItem key={district} value={district}>{district}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+          </div>
+        </Card>
+
+        {selectedCampaign && (
+          <Card className="p-4">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-lg font-semibold text-foreground">Call Queue</h3>
+              <Badge variant="outline">{filteredCalls.length} Pending</Badge>
+            </div>
+            <div className="space-y-2 max-h-96 overflow-y-auto">
+              {filteredCalls.length === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-4">No pending calls</p>
+              ) : (
+                filteredCalls.map((call: any) => (
+                  <Card key={call.id} className="p-3 hover-elevate cursor-pointer" data-testid={`call-card-${call.id}`}>
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex-1">
+                        <h4 className="text-sm font-medium text-foreground">{call.facilityName}</h4>
+                        <p className="text-xs text-muted-foreground mt-1">{call.facilityType} • {call.district}</p>
+                      </div>
+                      <Badge variant={call.priority === "High" ? "destructive" : "outline"} className="text-xs">
+                        {call.priority}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="text-xs text-muted-foreground">Est. {call.expectedDuration}</span>
+                      <Button 
+                        size="sm"
+                        onClick={() => startCall(call)}
+                        disabled={!!activeCall}
+                        data-testid={`button-start-call-${call.id}`}
+                      >
+                        <span className="material-icons text-sm mr-1">phone</span>
+                        Start Call
+                      </Button>
+                    </div>
+                  </Card>
+                ))
+              )}
+            </div>
+          </Card>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <DashboardMetricCard
-          title="Today's Calls"
-          value={calls.length}
-          icon="phone"
-        />
-        <DashboardMetricCard
-          title="Completed"
-          value={completedCalls.length}
-          icon="check_circle"
-          trend={{ value: `${calls.length > 0 ? Math.round((completedCalls.length / calls.length) * 100) : 0}%`, isPositive: true }}
-        />
-        <DashboardMetricCard
-          title="In Queue"
-          value={pendingCalls.length}
-          icon="pending"
-        />
-        <DashboardMetricCard
-          title="Avg Duration"
-          value={`${avgDuration}m`}
-          icon="schedule"
-        />
-      </div>
+      {/* Middle Column - Active Call Workspace */}
+      <div className="flex-1 overflow-y-auto">
+        {!activeCall ? (
+          <Card className="p-12 text-center">
+            <span className="material-icons text-6xl text-muted-foreground mb-4">phone_disabled</span>
+            <h3 className="text-xl font-semibold text-foreground mb-2">No Active Call</h3>
+            <p className="text-muted-foreground">Select a campaign and start a call to begin</p>
+          </Card>
+        ) : (
+          <Card className="p-6">
+            {/* Call Header */}
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-2xl font-semibold text-foreground">{activeCall.facilityName}</h2>
+                <p className="text-sm text-muted-foreground mt-1">{activeCall.facilityType} • {activeCall.district}</p>
+              </div>
+              <div className="text-right">
+                <div className="text-3xl font-mono font-bold text-primary">{formatTime(callTimer)}</div>
+                <p className="text-xs text-muted-foreground mt-1">Call Duration</p>
+              </div>
+            </div>
 
-      <Card className="p-6">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-xl font-semibold text-foreground">Call Queue</h2>
-            <p className="text-sm text-muted-foreground mt-1">Assigned calls for today</p>
-          </div>
-          <div className="flex gap-2">
-            <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
-              <span className="material-icons text-sm mr-1">priority_high</span>
-              {pendingCalls.filter((c: any) => c.priority === "High").length} High Priority
-            </Badge>
-          </div>
-        </div>
+            <Separator className="mb-6" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {pendingCalls.map((call: any) => (
-            <Card key={call.id} className="p-4 hover-elevate" data-testid={`card-call-${call.id}`}>
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-foreground">{call.facilityName}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{call.district} • {call.facilityType}</p>
-                  </div>
-                  <Badge variant="outline" className={
-                    call.priority === "High" ? "bg-red-50 text-red-700 border-red-200" :
-                    call.priority === "Medium" ? "bg-orange-50 text-orange-700 border-orange-200" :
-                    "bg-blue-50 text-blue-700 border-blue-200"
-                  }>
-                    {call.priority}
-                  </Badge>
+            {/* Campaign Info */}
+            {selectedCampaignData && (
+              <div className="bg-muted/50 rounded-lg p-4 mb-6">
+                <h3 className="text-sm font-semibold text-foreground mb-2">{selectedCampaignData.title}</h3>
+                <p className="text-xs text-muted-foreground mb-2">{selectedCampaignData.problemStatement}</p>
+                <Badge variant="outline" className="text-xs">{selectedCampaignData.type} Campaign</Badge>
+              </div>
+            )}
+
+            {/* Progress */}
+            {callScript.length > 0 && (
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium text-foreground">Question {currentQuestionIndex + 1} of {callScript.length}</span>
+                  <span className="text-sm text-muted-foreground">{Math.round(progress)}%</span>
                 </div>
-                
-                <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-1">
-                    <span className="material-icons text-sm">campaign</span>
-                    <span>{call.campaignType}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="material-icons text-sm">schedule</span>
-                    <span>{call.expectedDuration}m</span>
+                <Progress value={progress} className="h-2" />
+              </div>
+            )}
+
+            {/* Current Question */}
+            {currentQuestion && (
+              <div className="space-y-4 mb-6">
+                <div className="bg-background border rounded-lg p-4">
+                  <div className="flex items-start gap-3">
+                    <span className="material-icons text-primary mt-1">help_outline</span>
+                    <div className="flex-1">
+                      <p className="text-base font-medium text-foreground mb-1">{currentQuestion.questionText}</p>
+                      {currentQuestion.helpText && (
+                        <p className="text-sm text-muted-foreground">{currentQuestion.helpText}</p>
+                      )}
+                      {currentQuestion.required && (
+                        <Badge variant="outline" className="text-xs mt-2">Required</Badge>
+                      )}
+                    </div>
                   </div>
                 </div>
 
+                {/* Response Input */}
+                <div className="bg-muted/30 rounded-lg p-4">
+                  <Label className="text-sm font-medium mb-3 block">Response</Label>
+                  
+                  {currentQuestion.responseType === "yes-no" && (
+                    <RadioGroup value={responses[currentQuestion.id]?.toString()} onValueChange={(v) => saveResponse(currentQuestion.id, v)}>
+                      <div className="flex gap-4">
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="yes" id="yes" data-testid="radio-yes" />
+                          <Label htmlFor="yes">Yes</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="no" id="no" data-testid="radio-no" />
+                          <Label htmlFor="no">No</Label>
+                        </div>
+                      </div>
+                    </RadioGroup>
+                  )}
+
+                  {currentQuestion.responseType === "single-choice" && currentQuestion.options && (
+                    <RadioGroup value={responses[currentQuestion.id]?.toString()} onValueChange={(v) => saveResponse(currentQuestion.id, v)}>
+                      <div className="space-y-2">
+                        {currentQuestion.options.map((option: string, idx: number) => (
+                          <div key={idx} className="flex items-center space-x-2">
+                            <RadioGroupItem value={option} id={`option-${idx}`} data-testid={`radio-option-${idx}`} />
+                            <Label htmlFor={`option-${idx}`}>{option}</Label>
+                          </div>
+                        ))}
+                      </div>
+                    </RadioGroup>
+                  )}
+
+                  {currentQuestion.responseType === "multi-choice" && currentQuestion.options && (
+                    <div className="space-y-2">
+                      {currentQuestion.options.map((option: string, idx: number) => (
+                        <div key={idx} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={`checkbox-${idx}`}
+                            checked={responses[currentQuestion.id]?.includes(option)}
+                            onCheckedChange={(checked) => {
+                              const current = responses[currentQuestion.id] || [];
+                              if (checked) {
+                                saveResponse(currentQuestion.id, [...current, option]);
+                              } else {
+                                saveResponse(currentQuestion.id, current.filter((v: string) => v !== option));
+                              }
+                            }}
+                            data-testid={`checkbox-option-${idx}`}
+                          />
+                          <Label htmlFor={`checkbox-${idx}`}>{option}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {currentQuestion.responseType === "number" && (
+                    <Input
+                      type="number"
+                      value={responses[currentQuestion.id] || ""}
+                      onChange={(e) => saveResponse(currentQuestion.id, e.target.value)}
+                      placeholder="Enter number"
+                      data-testid="input-number"
+                    />
+                  )}
+
+                  {currentQuestion.responseType === "text" && (
+                    <Textarea
+                      value={responses[currentQuestion.id] || ""}
+                      onChange={(e) => saveResponse(currentQuestion.id, e.target.value)}
+                      placeholder="Enter response"
+                      rows={3}
+                      data-testid="textarea-response"
+                    />
+                  )}
+                </div>
+
+                {/* Navigation */}
                 <div className="flex gap-2">
                   <Button
-                    size="sm"
                     variant="outline"
-                    onClick={() => setViewingScript(call)}
-                    data-testid={`button-view-script-${call.id}`}
+                    onClick={previousQuestion}
+                    disabled={currentQuestionIndex === 0}
+                    data-testid="button-previous"
                   >
-                    <span className="material-icons text-sm mr-1">description</span>
-                    View Script
+                    <span className="material-icons text-sm mr-1">arrow_back</span>
+                    Previous
                   </Button>
                   <Button
-                    size="sm"
-                    variant="default"
-                    onClick={() => handleStartCall(call.id.toString())}
-                    data-testid={`button-start-${call.id}`}
+                    onClick={nextQuestion}
+                    disabled={currentQuestionIndex === callScript.length - 1}
+                    className="flex-1"
+                    data-testid="button-next"
                   >
-                    <span className="material-icons text-sm mr-1">phone</span>
-                    Start Call
+                    Next Question
+                    <span className="material-icons text-sm ml-1">arrow_forward</span>
                   </Button>
                 </div>
               </div>
-            </Card>
-          ))}
-        </div>
-
-        {pendingCalls.length === 0 && (
-          <div className="text-center py-12">
-            <span className="material-icons text-6xl text-muted-foreground mb-4">check_circle</span>
-            <h3 className="text-lg font-medium text-foreground mb-2">All calls completed!</h3>
-            <p className="text-muted-foreground">Great work! No pending calls in the queue.</p>
-          </div>
-        )}
-      </Card>
-
-      <Dialog open={!!activeCall} onOpenChange={(open) => !open && setActiveCall(null)}>
-        <DialogContent className="max-w-3xl">
-          <DialogHeader>
-            <DialogTitle>Active Call</DialogTitle>
-            <DialogDescription>
-              {activeCall?.facilityName} • {formatDuration(callDuration)}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4">
-            {activeCall && (
-              <>
-                <Card className="p-4 bg-purple-50 border-purple-200">
-                  <h3 className="font-semibold mb-1 text-purple-900">Campaign Context</h3>
-                  <p className="text-sm font-medium text-purple-800">
-                    {getCampaignForCall(activeCall)?.title || "Campaign"}
-                  </p>
-                  <p className="text-xs text-purple-600 mt-1">
-                    Type: {activeCall.campaignType} • Domain: {getCampaignForCall(activeCall)?.domain}
-                  </p>
-                </Card>
-
-                <Card className="p-4 bg-blue-50 border-blue-200">
-                  <h3 className="font-semibold mb-2">Call Script</h3>
-                  <p className="text-sm text-muted-foreground">
-                    "Hello, this is calling from the State Health Office regarding your facility's service delivery. 
-                    We would like to understand the current status and any challenges you might be facing..."
-                  </p>
-                </Card>
-
-                <Card className="p-4 bg-green-50 border-green-200">
-                  <h3 className="font-semibold mb-2 text-green-900">Suggested Questions</h3>
-                  <ul className="text-sm text-green-800 space-y-1 list-decimal list-inside">
-                    {getSuggestedQuestions(activeCall.campaignType, getCampaignForCall(activeCall)).map((q, idx) => (
-                      <li key={idx}>{q}</li>
-                    ))}
-                  </ul>
-                </Card>
-
-                <Card className="p-4 bg-yellow-50 border-yellow-200">
-                  <h3 className="font-semibold mb-3 text-yellow-900">Quick Response Options</h3>
-                  <div className="space-y-3">
-                    <div>
-                      <p className="text-sm font-medium text-yellow-800 mb-2">Service Status:</p>
-                      <div className="flex flex-wrap gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Service Currently Active. ")}
-                          data-testid="option-service-active"
-                        >
-                          ✓ Active
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Service Not Available. ")}
-                          data-testid="option-service-not-available"
-                        >
-                          ✗ Not Available
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Service Temporarily Suspended. ")}
-                          data-testid="option-service-suspended"
-                        >
-                          ⏸ Suspended
-                        </Button>
-                      </div>
-                    </div>
-                    
-                    <div>
-                      <p className="text-sm font-medium text-yellow-800 mb-2">Primary Barrier:</p>
-                      <div className="flex flex-wrap gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "HR Shortage. ")}
-                          data-testid="option-hr-shortage"
-                        >
-                          HR Shortage
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Equipment Issues. ")}
-                          data-testid="option-equipment"
-                        >
-                          Equipment
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Training Needed. ")}
-                          data-testid="option-training"
-                        >
-                          Training
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Supply Constraints. ")}
-                          data-testid="option-supply"
-                        >
-                          Supply
-                        </Button>
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-sm font-medium text-yellow-800 mb-2">Facility Commitment:</p>
-                      <div className="flex flex-wrap gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Facility Committed to Improvement. ")}
-                          data-testid="option-committed"
-                        >
-                          ✓ Committed
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Facility Needs Support. ")}
-                          data-testid="option-needs-support"
-                        >
-                          ⚠ Needs Support
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setNotes(notes + "Follow-up Required. ")}
-                          data-testid="option-followup"
-                        >
-                          → Follow-up
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </>
             )}
 
-            <div>
-              <label className="text-sm font-medium mb-2 block">Call Notes</label>
+            {/* Call Notes */}
+            <div className="mb-6">
+              <Label className="text-sm font-medium mb-2 block">Call Notes</Label>
               <Textarea
-                placeholder="Enter call notes and responses..."
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
+                value={callNotes}
+                onChange={(e) => setCallNotes(e.target.value)}
+                placeholder="Add any additional notes about this call..."
                 rows={4}
+                data-testid="textarea-notes"
               />
             </div>
-          </div>
 
-          <DialogFooter className="flex gap-2">
-            <Button
-              variant="outline"
-              onClick={() => handleCompleteCall("No Answer")}
-            >
-              No Answer
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => handleCompleteCall("Busy")}
-            >
-              Busy
-            </Button>
-            <Button
-              onClick={() => handleCompleteCall("Completed")}
-            >
-              Complete Call
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            {/* Complete Call Actions */}
+            <Separator className="mb-6" />
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-3">Complete Call</h3>
+              <div className="grid grid-cols-2 gap-3">
+                <Button
+                  onClick={() => completeCall("Completed", "Issue Resolved")}
+                  className="bg-green-600 hover:bg-green-700"
+                  data-testid="button-complete-resolved"
+                >
+                  <span className="material-icons text-sm mr-1">check_circle</span>
+                  Issue Resolved
+                </Button>
+                <Button
+                  onClick={() => completeCall("Completed", "Information Provided")}
+                  data-testid="button-complete-info"
+                >
+                  <span className="material-icons text-sm mr-1">info</span>
+                  Info Provided
+                </Button>
+                <Button
+                  onClick={() => completeCall("Pending", "Callback Required")}
+                  variant="outline"
+                  data-testid="button-complete-callback"
+                >
+                  <span className="material-icons text-sm mr-1">phone_callback</span>
+                  Callback Required
+                </Button>
+                <Button
+                  onClick={() => completeCall("Failed", "No Answer")}
+                  variant="outline"
+                  data-testid="button-complete-no-answer"
+                >
+                  <span className="material-icons text-sm mr-1">phone_missed</span>
+                  No Answer
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
+      </div>
 
-      <Dialog open={!!viewingScript} onOpenChange={(open) => !open && setViewingScript(null)}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Call Script</DialogTitle>
-            <DialogDescription>
-              {viewingScript?.facilityName} • {viewingScript?.campaignType} Campaign
-            </DialogDescription>
-          </DialogHeader>
-
+      {/* Right Column - Metrics & AI Insights */}
+      <div className="w-80 space-y-4 overflow-y-auto">
+        <Card className="p-4" data-testid="card-todays-metrics">
+          <h3 className="text-lg font-semibold mb-4 text-foreground">Today's Metrics</h3>
           <div className="space-y-4">
-            <Card className="p-4 bg-blue-50 border-blue-200">
-              <h3 className="font-semibold mb-2 text-blue-900">Introduction Script</h3>
-              <p className="text-sm text-blue-800">
-                "Hello, this is calling from the State Health Office regarding your facility's service delivery. 
-                We would like to understand the current status and any challenges you might be facing with {getCampaignForCall(viewingScript)?.domain || 'healthcare'} services."
-              </p>
-            </Card>
-
-            <Card className="p-4 bg-green-50 border-green-200">
-              <h3 className="font-semibold mb-2 text-green-900">Suggested Questions ({viewingScript?.campaignType})</h3>
-              <ul className="text-sm text-green-800 space-y-2 list-decimal list-inside">
-                {viewingScript && getSuggestedQuestions(viewingScript.campaignType, getCampaignForCall(viewingScript)).map((q: string, idx: number) => (
-                  <li key={idx}>{q}</li>
-                ))}
-              </ul>
-            </Card>
-
-            <Card className="p-4 bg-purple-50 border-purple-200">
-              <h3 className="font-semibold mb-2 text-purple-900">Key Points to Cover</h3>
-              <ul className="text-sm text-purple-800 space-y-1 list-disc list-inside">
-                <li>Current service availability and delivery status</li>
-                <li>Primary challenges or barriers faced</li>
-                <li>Resource gaps (HR, equipment, supplies)</li>
-                <li>Facility's commitment to improvement</li>
-                <li>Timeline for addressing identified issues</li>
-              </ul>
-            </Card>
-
-            <Card className="p-4 bg-orange-50 border-orange-200">
-              <h3 className="font-semibold mb-2 text-orange-900">Closing Script</h3>
-              <p className="text-sm text-orange-800">
-                "Thank you for your time and cooperation. We will follow up on the issues discussed and provide necessary support. 
-                Please feel free to reach out if you need immediate assistance."
-              </p>
-            </Card>
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-sm text-muted-foreground">Calls Completed</span>
+                <span className="text-2xl font-bold text-foreground" data-testid="text-calls-completed-today">{todayCompletedCalls.length}</span>
+              </div>
+            </div>
+            <Separator />
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-sm text-muted-foreground">Pending Calls</span>
+                <span className="text-2xl font-bold text-primary" data-testid="text-pending-calls">{filteredCalls.length}</span>
+              </div>
+            </div>
+            <Separator />
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-sm text-muted-foreground">Avg Handle Time</span>
+                <span className="text-2xl font-bold text-foreground" data-testid="text-avg-handle-time">{Math.floor(avgHandleTime / 60)}m</span>
+              </div>
+            </div>
           </div>
+        </Card>
 
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setViewingScript(null)}>
-              Close
-            </Button>
-            <Button onClick={() => {
-              setViewingScript(null);
-              handleStartCall(viewingScript?.id.toString());
-            }}>
-              Start Call Now
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Card className="p-6">
-        <div className="flex items-start gap-4">
-          <span className="material-icons text-2xl text-blue-500">info</span>
-          <div>
-            <h3 className="text-base font-semibold text-foreground mb-2">Call Guidelines</h3>
-            <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-              <li>Review the campaign script before starting each call</li>
-              <li>Log call outcomes accurately (Connected, Not Answered, Busy, etc.)</li>
-              <li>Capture detailed notes about facility responses and issues</li>
-              <li>Upload supporting documents or photos when relevant</li>
-              <li>Mark priority calls within 2 hours of assignment</li>
-            </ul>
+        <Card className="p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="material-icons text-primary">lightbulb</span>
+            <h3 className="text-lg font-semibold text-foreground">AI Coaching Tips</h3>
           </div>
-        </div>
-      </Card>
+          <div className="space-y-2">
+            <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+              <p className="text-sm text-foreground">Follow the script sequentially for better data quality and consistency.</p>
+            </div>
+            <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+              <p className="text-sm text-foreground">Use the notes section to capture facility-specific insights for follow-up.</p>
+            </div>
+            <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
+              <p className="text-sm text-foreground">For complex issues, escalate using "Callback Required" outcome.</p>
+            </div>
+          </div>
+        </Card>
+
+        {selectedCampaignData && (
+          <Card className="p-4">
+            <h3 className="text-sm font-semibold text-foreground mb-2">Campaign Info</h3>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Domain:</span>
+                <Badge variant="outline">{selectedCampaignData.domain}</Badge>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Type:</span>
+                <Badge variant="outline">{selectedCampaignData.type}</Badge>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Progress:</span>
+                <span className="font-medium">{selectedCampaignData.callsCompleted || 0}/{selectedCampaignData.totalCalls || 0}</span>
+              </div>
+            </div>
+          </Card>
+        )}
+      </div>
     </div>
   );
 }

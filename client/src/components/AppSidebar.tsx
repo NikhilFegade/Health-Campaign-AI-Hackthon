@@ -40,6 +40,11 @@ const menuItems = [
     icon: "phone_in_talk",
   },
   {
+    title: "CCE Analytics",
+    url: "/cce-analytics",
+    icon: "bar_chart",
+  },
+  {
     title: "Analytics",
     url: "/analytics",
     icon: "insights",
