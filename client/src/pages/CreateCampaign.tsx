@@ -504,6 +504,28 @@ export default function CreateCampaign() {
                     <p className="text-xs text-muted-foreground">Auto-generated within 24 hours of completion</p>
                   </div>
                 </div>
+
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-md">
+                  <h3 className="font-semibold text-blue-900 mb-3">Report Actions</h3>
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="default" data-testid="button-generate-report">
+                      <span className="material-icons text-sm mr-1">description</span>
+                      Generate Report
+                    </Button>
+                    <Button variant="outline" data-testid="button-preview-report-stage6">
+                      <span className="material-icons text-sm mr-1">visibility</span>
+                      Preview Report
+                    </Button>
+                    <Button variant="outline" data-testid="button-download-report">
+                      <span className="material-icons text-sm mr-1">download</span>
+                      Download PDF
+                    </Button>
+                    <Button variant="outline" data-testid="button-view-analytics">
+                      <span className="material-icons text-sm mr-1">analytics</span>
+                      View Analytics
+                    </Button>
+                  </div>
+                </div>
               </div>
             </>
           )}

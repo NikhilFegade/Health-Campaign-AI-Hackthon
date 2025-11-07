@@ -17,7 +17,7 @@ const DATA_SOURCE_PORTALS = {
 
 export default function DataIntegration() {
   const { toast } = useToast();
-  const { data: uploads = [] } = useQuery({
+  const { data: uploads = [] } = useQuery<any[]>({
     queryKey: ["/api/uploads"],
   });
 
@@ -159,7 +159,7 @@ export default function DataIntegration() {
             />
             <div className="flex items-center justify-center">
               <Button
-                variant="link"
+                variant="ghost"
                 size="sm"
                 onClick={() => window.open(DATA_SOURCE_PORTALS[source.name as keyof typeof DATA_SOURCE_PORTALS], '_blank')}
                 data-testid={`link-portal-${source.name.toLowerCase()}`}
@@ -171,6 +171,55 @@ export default function DataIntegration() {
           </div>
         ))}
       </div>
+
+      {uploads && uploads.length > 0 && (
+        <Card className="p-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-lg font-semibold text-foreground">Uploaded Data Files</h3>
+              <p className="text-sm text-muted-foreground">Recent uploads ready for analysis</p>
+            </div>
+            <Button variant="default" data-testid="button-ai-suggestions">
+              <span className="material-icons text-sm mr-1">auto_awesome</span>
+              Generate AI Suggestions
+            </Button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="border-b">
+                <tr className="text-left">
+                  <th className="py-3 px-4 font-medium text-muted-foreground">Data Source</th>
+                  <th className="py-3 px-4 font-medium text-muted-foreground">File Name</th>
+                  <th className="py-3 px-4 font-medium text-muted-foreground">Records</th>
+                  <th className="py-3 px-4 font-medium text-muted-foreground">Uploaded</th>
+                  <th className="py-3 px-4 font-medium text-muted-foreground">Uploaded By</th>
+                </tr>
+              </thead>
+              <tbody>
+                {uploads.slice(0, 10).map((upload: any) => (
+                  <tr key={upload.id} className="border-b hover-elevate" data-testid={`row-upload-${upload.id}`}>
+                    <td className="py-3 px-4">
+                      <Badge variant="outline">{upload.source}</Badge>
+                    </td>
+                    <td className="py-3 px-4 font-medium">{upload.fileName}</td>
+                    <td className="py-3 px-4">{upload.recordCount?.toLocaleString()}</td>
+                    <td className="py-3 px-4 text-muted-foreground">
+                      {new Date(upload.uploadedAt).toLocaleDateString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric', 
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                      })}
+                    </td>
+                    <td className="py-3 px-4 text-muted-foreground">{upload.uploadedBy}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
 
       <Card className="p-6">
         <div className="flex items-start gap-4">
